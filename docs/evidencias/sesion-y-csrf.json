@@ -1,0 +1,194 @@
+{
+  "tarea": "SP03-T03",
+  "fecha_cliente": "2026-11-10",
+  "estado": "Completada; SP03 abierto 3/13",
+  "trazabilidad": {
+    "WI": [
+      "WI07"
+    ],
+    "API": [
+      "API001",
+      "API003",
+      "API004",
+      "API005"
+    ],
+    "RF": [
+      "RF02",
+      "RF06",
+      "RF56"
+    ],
+    "CU": [
+      "CU02",
+      "CU11",
+      "CU12"
+    ],
+    "RNF": [
+      "RNF02",
+      "RNF04"
+    ],
+    "aporte": [
+      "AT02",
+      "CT01"
+    ],
+    "modulo_principal": "M01",
+    "lectura_de_respaldo": "M03",
+    "auditoria_transversal": "M10"
+  },
+  "rutas_publicadas": [
+    "GET /api/v1/auth/csrf/",
+    "POST /api/v1/auth/logout/",
+    "GET /api/v1/me/"
+  ],
+  "entrada": {
+    "caso_y_adaptador_implementados": true,
+    "ruta_publica_activada": false,
+    "habilitacion_anonima_solo_en_URLConf_de_pruebas": true,
+    "pendiente": "SP03-T09: límites compartidos; SP03-T10: integración de pantallas",
+    "error_uniforme": "FORBIDDEN 403 para ausente/inactiva/contraseña incorrecta"
+  },
+  "garantias_comprobadas": {
+    "CSRF": [
+      "Host/origen comprobados",
+      "Máscara nativa",
+      "Secreto rotado tras login",
+      "Token anterior rechazado sin cambios",
+      "Cookie CSRF no es autenticación"
+    ],
+    "sesion": [
+      "Identificador rotado incluso al repetir cuenta",
+      "Datos privados vaciados al cambiar cuenta",
+      "Sesión actual descartada con POST; GET no cierra",
+      "Cambio de contraseña invalida sesión previa",
+      "No identificadores de sesión/hash/capacidades en JSON"
+    ],
+    "identidad": [
+      "Ancla antes de autenticar",
+      "Reread después de espera de contraseña/habilitación",
+      "Cuenta propia desde sesión; no actor de consulta/encabezado",
+      "Confirmación de correo separada del respaldo personal",
+      "Bloqueo de producto no bloquea identidad propia",
+      "Superusuario no concede respaldo o facultades de producto"
+    ],
+    "atomicidad": [
+      "Middleware nativo extendido incluye guardado final",
+      "Cuenta, auditoría y sesión en PostgreSQL",
+      "Respuestas fallidas revierten y no sustituyen cookies",
+      "Falta de límite o motor distinto falla cerrada",
+      "Acuse perdido tras commit no se describe como rollback; se ocultan cookies nuevas"
+    ]
+  },
+  "comprobaciones": {
+    "nuevas": {
+      "total": 73,
+      "sin_base": 22,
+      "postgresql": 51,
+      "fallos": 0,
+      "omisiones": 0,
+      "informe_privado": ".cache/sp03-t03-definitivas.xml",
+      "duracion_segundos": 48.3
+    },
+    "regresion_general": {
+      "tests": {
+        "python": {
+          "tests": 551,
+          "failed": 0,
+          "skipped": 0
+        },
+        "frontend": {
+          "tests": 91,
+          "failed": 0,
+          "skipped": 0
+        },
+        "postgresql": {
+          "tests": 1156,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "pasos": [
+        "version-node",
+        "version-npm",
+        "version-uv",
+        "arquitectura",
+        "bloqueo-python",
+        "compatibilidad-python",
+        "dependencias-python",
+        "analisis-python",
+        "formato-python",
+        "pruebas-python",
+        "dependencias-node",
+        "muestra-vue",
+        "pruebas-vue",
+        "tipos-y-build-vue",
+        "preparar-web",
+        "django-check",
+        "collectstatic",
+        "integracion-postgresql",
+        "migraciones"
+      ],
+      "informe_privado": ".cache/comprobaciones/20261110T051316Z-91e38f71/informe.json"
+    },
+    "carreras_con_espera_real": 2,
+    "fallos_ensayados": [
+      "Auditoría antes y después de escribir",
+      "Guardado final de sesión",
+      "Flush completado",
+      "Rehash nativo en cuenta inactiva",
+      "Commit antes de confirmar",
+      "Pérdida de acuse después de commit"
+    ],
+    "arquitectura": {
+      "fuentes_propietarias_core": 111,
+      "infracciones": []
+    },
+    "desarrollo": {
+      "antes_despues_iguales": true,
+      "tablas_totales": 45,
+      "tablas_negocio": 37,
+      "filas_negocio": 0,
+      "migraciones": 31,
+      "vistas": 4,
+      "FK_compuestas": 7,
+      "bases_persistentes": [
+        "entrepares_development",
+        "entrepares_test"
+      ],
+      "base_efimera_eliminada": true,
+      "check_database": "Correcto (un chequeo sustituido por comprobación propia)",
+      "migrate_check": "Sin pendientes"
+    }
+  },
+  "proveniencia": {
+    "fuentes_originales_verificadas": 7,
+    "huellas_originales_intactas": true,
+    "bloqueos_sin_cambios": {
+      "uv.lock": "e45db5ed8ea4c9b42a5b2e46e82a556ff24bf00b4f9584062f891eea87119609",
+      "frontend/package-lock.json": "7c644d40a66d6583b22c59aec9e061dbf5f726a16147e7b44761526789bcc2a8"
+    },
+    "artefactos_sha256": {
+      "backend/modules/identity/contracts/sessions.py": "538401a6523c9a03d1b8e258ac2648bb0b19d8a20dc5b64ad6d4d50a1707f1a2",
+      "backend/modules/identity/selectors/sessions.py": "36b151d75432b3eb15ba5633dedd52d4d0ab4eb61d46c08af81e6e9d6a76aa50",
+      "backend/application/identity/sessions.py": "7ba3817458990de96f0ade51396bade2deb9ca4010b16bb234e87199a4126e79",
+      "backend/config/session_gateway.py": "a491c3e65bfe95ce8f97b3f5f6f11e7b85a92bcb117b26c29bb0f6f50703a7e1",
+      "backend/config/session_transactions.py": "16fab53d010d7c0ddc7912802c781655e9d4ab52ad2621dc07c584c6e3d1fcaf",
+      "backend/api/v1/sessions.py": "b805b719c7574217eab3fcef70aa4ed87cd3c03ac378744716f759070724be42",
+      "backend/api/v1/urls.py": "3ac03575a404554e0ce1eb96b4cc7193a6695eb8f6d3b88222a67c5a5533f5cd",
+      "backend/config/settings/base.py": "2f736a3a3453113f15e4811f6cd2f3369c06a570b900daa3504ebfa844dca324",
+      "backend/api/tests/test_sessions.py": "1ee86ca011627a41669f67c56dcd2bec0c0d9a7f93cddcda98ced2cb622c70db",
+      "backend/api/tests/test_sessions_postgresql.py": "9b9d38246e5f1ff7190917cf94362a38cecf00817d66967769cc279cd0b88ca0",
+      "docs/sesion-y-csrf.md": "b7e375749fcd9c4367cef7a92350e76d5b56ddc6229d509e2cf73aa5a67be189",
+      "docs/cliente-vue.md": "8f7a731873bdd6b66c160acf6a48c69eb6f76615f907fd63415e572626d3f0cb",
+      "docs/registro-cuentas.md": "ee77a48ac6cc77a7e524434d0b3973f0a17e3bb811471d58a8988e88063d3733"
+    }
+  },
+  "limites": [
+    "No firma o consumo de comprobación: SP03-T04",
+    "No acceso anónimo de login antes de límites T09",
+    "No conexión de pantallas o limpieza de estado visual: T10",
+    "No modelos/migraciones/dependencias o datos reales nuevos",
+    "Sesiones reales sobre base efímera; no piloto o validación institucional",
+    "No cierre del WI completo o todos los requisitos de seguridad",
+    "Commit local; publicación por sprint"
+  ],
+  "siguiente": "SP03-T04: confirmar correo de forma atómica"
+}

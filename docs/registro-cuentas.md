@@ -67,3 +67,5 @@ El resumen y las huellas se conservan en [registro-cuentas.json](evidencias/regi
 Trazabilidad: **WI07/WI09/WI10; API002; RF01/RF03; CU01/CU02; RNF02/03/04/14; T01/T02/T35, auditoría transversal T37; DL04/DL17; CT05/CT10 parciales**. No se declara el cierre de estos WI, de API002 como operación pública o del piloto. T03/T09 completarán sus protecciones de entrada; T04 la confirmación firmada; T10 la integración visual.
 
 Siguiente: **SP03-T03 · Implementar sesión y CSRF**, con arranque CSRF, entrada, salida y consulta propia conforme al contrato.
+
+Actualización SP03-T03: el [arranque CSRF](sesion-y-csrf.md) está implementado y publicado. El registro conserva su cierre hasta los límites compartidos de T09; esta guía mantiene los resultados y el alcance de T02.

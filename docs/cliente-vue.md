@@ -67,6 +67,8 @@ Los resultados están en [cliente-vue.json](evidencias/cliente-vue.json). Son ev
 
 ## Referencias
 
+Actualización SP03-T03: [sesión y CSRF](sesion-y-csrf.md) publica ahora el arranque real `auth/csrf/`, el cierre de sesión y la consulta propia. La entrada sigue cerrada hasta configurar los límites compartidos de T09; los recorridos de pantalla se conectarán en T10. Las observaciones de 404 de T07 anteriores conservan su fecha y describen ese incremento histórico.
+
 Actualización posterior: SP01-T08 completa los componentes comunes descritos en [Componentes visuales](componentes-visuales.md). Los resultados de T07 anteriores conservan su fecha y alcance; la evidencia del nuevo incremento se registra por separado.
 
 SP01-T09 incorpora la [entrega compilada con Django](entrega-web.md), el manifiesto de Vite y los recursos bajo `/static/entrepares/`. `npm run preview` inicia ahora Django después de preparar los artefactos; Vite de desarrollo conserva su base `/` y el proxy local.
