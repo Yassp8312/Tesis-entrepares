@@ -375,7 +375,8 @@ def test_two_claimers_skip_locked_row_and_never_share_claim(source):
     assert DeliveryAttempt.objects.count() == 1
 
 
-def test_cli_emits_only_counters_and_rejects_invalid_limit(source):
+def test_cli_emits_only_counters_and_rejects_invalid_limit(source, settings):
+    settings.EMAIL_CONFIRMATION_PUBLIC_ORIGIN = "https://entrepares.example.invalid"
     output = StringIO()
     call_command("deliver_outbox", limit=1, stdout=output)
     assert "failed" in output.getvalue() and "example.invalid" not in output.getvalue()

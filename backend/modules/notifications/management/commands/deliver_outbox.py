@@ -5,8 +5,10 @@ from collections import Counter
 
 from django.core.management.base import BaseCommand, CommandError
 
+from application.delivery.confirmation import email_confirmation_template
 from application.delivery.transports import DjangoEmailTransport
 from application.delivery.worker import OutboxWorker
+from config.email_confirmation import confirmation_origin, confirmation_signer
 from core.clock import SystemClock
 from core.correlation import OperationContext
 
@@ -21,10 +23,13 @@ class Command(BaseCommand):
         limit = options["limit"]
         if not 1 <= limit <= 1000:
             raise CommandError("El límite debe estar entre 1 y 1000.")
-        # Registro cerrado vacío hasta integrar cada plantilla/flujo con sus propias pruebas.
-        worker = OutboxWorker(transport=DjangoEmailTransport())
         counts = Counter()
         try:
+            # Validar antes de reclamar: una configuración ausente no arruina la cola.
+            template = email_confirmation_template(
+                signer=confirmation_signer(), origin=confirmation_origin()
+            )
+            worker = OutboxWorker(transport=DjangoEmailTransport(), templates=(template,))
             for _ in range(limit):
                 outcome = worker.run_once(operation=OperationContext.start(clock=SystemClock()))
                 counts["recovered"] += outcome.recovered

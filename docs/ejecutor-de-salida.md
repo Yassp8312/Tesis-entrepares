@@ -79,3 +79,5 @@ Los ensayos con conexiones independientes comprueban dos reclamantes, dos ejecut
 Comandos de comprobación: `scripts/probar.ps1 -Modo unitarias backend/application/tests/test_delivery_contracts.py`, `scripts/probar.ps1 -Modo integracion backend/application/tests/test_delivery_postgresql.py` y `scripts/comprobar.ps1 -ConPostgreSQL`. Para conservar resultados, usar `--junitxml` y un `--basetemp` nuevo de `.cache/sprint02`. Las cifras, huellas, límites y estado de desarrollo quedan en [la evidencia de T15](evidencias/ejecutor-de-salida.json).
 
 La siguiente tarea es **SP02-T16: comprobar esquema y datos sintéticos**, contrastando las tablas/campos/FK de referencia. Las plantillas de funciones, el envío externo y el piloto siguen pendientes de sus incrementos.
+
+Actualización SP03-T04: el comando registra ahora la [plantilla de confirmación](confirmacion-correo.md). Exige origen explícito y claves válidas antes de reclamar la cola; la configuración ausente conserva los mensajes pendientes. Las plantillas desconocidas siguen fallando de forma controlada. Los resultados anteriores corresponden al ejecutor base de SP02-T15; no acreditan un envío externo.

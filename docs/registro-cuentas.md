@@ -69,3 +69,5 @@ Trazabilidad: **WI07/WI09/WI10; API002; RF01/RF03; CU01/CU02; RNF02/03/04/14; T0
 Siguiente: **SP03-T03 · Implementar sesión y CSRF**, con arranque CSRF, entrada, salida y consulta propia conforme al contrato.
 
 Actualización SP03-T03: el [arranque CSRF](sesion-y-csrf.md) está implementado y publicado. El registro conserva su cierre hasta los límites compartidos de T09; esta guía mantiene los resultados y el alcance de T02.
+
+Actualización SP03-T04: se implementan [firma, consumo y plantilla de confirmación](confirmacion-correo.md). El comando valida firma/origen antes de reclamar mensajes; su registro ya incluye identity.email_confirmation.v1. T02 conserva sus resultados históricos; las rutas de confirmación y su integración visual siguen en T09/T10.

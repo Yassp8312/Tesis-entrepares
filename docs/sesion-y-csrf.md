@@ -71,3 +71,5 @@ Los resultados y huellas se recogen en [sesion-y-csrf.json](evidencias/sesion-y-
 Trazabilidad: **WI07; API001/003/004/005; RF02/06/56; CU02/CU11/CU12; RNF02/RNF04; AT02/CT01**. Se aporta evidencia de sesión y CSRF, sin declarar todos los requisitos de seguridad o el WI completo terminados.
 
 Siguiente: **SP03-T04 · Confirmar correo de forma atómica**, con firma, finalidad, vencimiento, consumo único y coordinación del respaldo cuando proceda.
+
+Actualización SP03-T04: la [confirmación de correo](confirmacion-correo.md) está implementada y probada por separado de la sesión; consumir un enlace no inicia sesión ni sustituye la cuenta abierta. La habilitación de sus adaptadores mantiene las condiciones T09/T10. Esta guía conserva los resultados históricos de T03.

@@ -1,0 +1,199 @@
+{
+  "tarea": "SP03-T04",
+  "fecha_cliente": "2026-11-10",
+  "estado": "Completada; SP03 abierto 4/13",
+  "trazabilidad": {
+    "WI": [
+      "WI09",
+      "WI11"
+    ],
+    "API": [
+      "API006",
+      "API007"
+    ],
+    "modulos": [
+      "M01",
+      "M03",
+      "M09",
+      "M10"
+    ],
+    "RF": [
+      "RF03",
+      "RF04",
+      "RF06",
+      "RF56"
+    ],
+    "CU": [
+      "CU02"
+    ],
+    "RNF": [
+      "RNF14"
+    ],
+    "DL": [
+      "DL04",
+      "DL06",
+      "DL17"
+    ],
+    "aporte": [
+      "AT08",
+      "CT10"
+    ],
+    "tablas": [
+      "T01",
+      "T02",
+      "T11",
+      "T12",
+      "T35",
+      "T37"
+    ]
+  },
+  "funciones": {
+    "solicitud": "Cuenta/destino desde sesión; cuerpo cerrado; 202 Message; reutilización técnica 60 segundos sin prolongación; nueva comprobación invalida pendientes anteriores de igual finalidad",
+    "consumo": "Firma Django, finalidad exclusiva, UUID/cuenta/dirección/vencimiento/versión ligados; un consumo; CSRF; sin login ni cambio de sesión abierta",
+    "vigencia": "created_at <= now < expires_at; reloj posterior a las esperas; dirección actual exacta",
+    "transaccion": "Cuenta, dominio si aplica, comprobación, respaldo y auditoría coordinados; no escrituras ajenas desde módulos",
+    "respaldo": "Solo reconocimiento exacto acreditado y referencia PB03 explícita; configuración inicial sin concesión automática; méritos/afiliación/representación separados",
+    "claves": "Fuera de BD/Git, salt por finalidad/versión, anillo explícito, sin SECRET_KEY_FALLBACKS implícito",
+    "correo": "Firma/render efímeros en plantilla funcional; payload solo challenge_id; fragmento token y origen explícito; sin Host del solicitante",
+    "CLI": "Configuración se valida antes de reclamar; backend locmem en pruebas; transporte fuera de atomic; solo contadores"
+  },
+  "publicacion": {
+    "adaptadores_implementados": true,
+    "rutas_publicas_activadas": false,
+    "habilitacion_solo_URLConf_de_pruebas": true,
+    "pendientes": [
+      "SP03-T09: límites compartidos",
+      "SP03-T10: integración de pantallas y retirada del fragmento del historial"
+    ],
+    "push_realizado": false
+  },
+  "comprobaciones": {
+    "nuevas": {
+      "total": 108,
+      "sin_base": 47,
+      "postgresql": 61,
+      "fallos": 0,
+      "omisiones": 0,
+      "por_archivo": {
+        "backend.application.tests.test_confirmation_postgresql": 39,
+        "backend.api.tests.test_confirmation_postgresql": 22,
+        "backend.application.tests.test_confirmation": 47
+      },
+      "informe_dirigido_106_casos": ".cache/sp03-t04-definitivas.xml",
+      "ultimas_47_sin_base_incluidas_en": ".cache\\comprobaciones\\20261110T201707Z-b8a67c1e\\python.xml"
+    },
+    "regresion_general": {
+      "tests": {
+        "python": {
+          "tests": 598,
+          "failed": 0,
+          "skipped": 0
+        },
+        "frontend": {
+          "tests": 91,
+          "failed": 0,
+          "skipped": 0
+        },
+        "postgresql": {
+          "tests": 1217,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "pasos": [
+        "version-node",
+        "version-npm",
+        "version-uv",
+        "arquitectura",
+        "bloqueo-python",
+        "compatibilidad-python",
+        "dependencias-python",
+        "analisis-python",
+        "formato-python",
+        "pruebas-python",
+        "dependencias-node",
+        "muestra-vue",
+        "pruebas-vue",
+        "tipos-y-build-vue",
+        "preparar-web",
+        "django-check",
+        "collectstatic",
+        "integracion-postgresql",
+        "migraciones"
+      ],
+      "informe_completo_con_PG": ".cache/comprobaciones/20261110T195034Z-54d560ff/informe.json",
+      "informe_final_sin_PG": ".cache/comprobaciones/20261110T201707Z-b8a67c1e/informe.json",
+      "alcance_final": "Tras la suite completa se rechazaron también delimitadores vacíos ? y # en el origen. La comprobación sin base se repitió completa con dos casos nuevos; no se modificó lógica transaccional, firma o persistencia después de la suite PG."
+    },
+    "carreras_observadas_pg_blocking_pids": 5,
+    "fallos_ensayados": [
+      "Después de consumir",
+      "Después de crear respaldo",
+      "Después de auditar",
+      "Rollback exterior",
+      "Solicitud tras encolar o auditar"
+    ],
+    "primer_ensayo": "149 correctas y una expectativa HTTP incorrecta (FORBIDDEN frente a AUTH_REQUIRED); corregida. Se añadió cobertura de sesión ajena y respaldo previo. Cache pytest nueva evita ACL de otro usuario Windows.",
+    "desarrollo": {
+      "antes_despues_iguales": true,
+      "tablas": 45,
+      "tablas_negocio": 37,
+      "filas_negocio": 0,
+      "migraciones": 31,
+      "vistas": 4,
+      "FK_compuestas": 7,
+      "bases_persistentes": [
+        "entrepares_development",
+        "entrepares_test"
+      ],
+      "efimera_eliminada": true,
+      "check_database": "Correcto",
+      "migrate_check": "Sin pendientes"
+    }
+  },
+  "proveniencia": {
+    "fuentes_originales_verificadas": 7,
+    "huellas_originales_intactas": true,
+    "bloqueos_sin_cambios": {
+      "uv.lock": "e45db5ed8ea4c9b42a5b2e46e82a556ff24bf00b4f9584062f891eea87119609",
+      "frontend/package-lock.json": "7c644d40a66d6583b22c59aec9e061dbf5f726a16147e7b44761526789bcc2a8"
+    },
+    "artefactos_sha256": {
+      "backend/api/tests/test_confirmation_postgresql.py": "c81313ce18eaf9acbc6c768a4b65f874b03a3d6cda327f319ff884ffde25d562",
+      "backend/api/v1/confirmation.py": "bbac12c808ae46734a015e2b723ff71bdbf0c82a69fc3c50323597f9ea779f2c",
+      "backend/application/delivery/confirmation.py": "5956e6b4f45a67a808837d3bbaaf3e88940e13b59e0e583ef3556638bc8e3686",
+      "backend/application/identity/confirmation.py": "e660ada9a44fb9b471f097d377e59a9f82bc669ad9e34b702ec2081ad2ceb507",
+      "backend/application/tests/test_confirmation.py": "b5fa13ffa28685a8ab56ab21c9ee4a8d63ab44c2a39317c08bede5e3630c7763",
+      "backend/application/tests/test_confirmation_postgresql.py": "5d85c9d19f77bea0f53bbbc1a2942d92da15863416423030538dc899db526d9f",
+      "backend/config/email_confirmation.py": "471f2ce2f89ac8a48545b0979161a067bb1bb67486a3eec14c69ba2a1fb8b3c1",
+      "backend/modules/academics/commands/confirmation.py": "4a9a7b55e7604740294743e6e3ec6d2ba80868382dd143a5ca421e968559f661",
+      "backend/modules/academics/contracts/confirmation.py": "69b193636ce8cc8ae217c43e35088986b094f32b7eb7c0bc5d52bdce7cba25d8",
+      "backend/modules/academics/selectors/confirmation.py": "1ccfd30feb43ff6c94ff5133e1726dce70d9237e21a22aab63145d49127cc942",
+      "backend/modules/identity/commands/confirmation.py": "d3b39abe022b2b84523cca1b20ce7c664306c00549049216a8b17c8bff4733db",
+      "backend/modules/identity/contracts/confirmation.py": "8d4a19d2d77b056f140f345127ed74f056ed7b41102921037b2259e103a20355",
+      "backend/modules/identity/selectors/confirmation.py": "60cd64d00ef7ec3424e87a0644e18a40d9db71eae9eb4f8db400b7ec35e30c1f",
+      "backend/modules/identity/signing.py": "56f31f22716a02a03f345fb8b907b66ab0042f11f649f24d325cd9a6fe121011",
+      "docs/confirmacion-correo.md": "cd147c336f4f38c5511da6973ab0bbe69b45ea7b0c14ab07eb3b872519ccb1a5",
+      ".env.example": "485726c51965d4de111c1c2a35c2ffc63e47c00ad1e20225412cebdf9d962dc2",
+      "README.md": "206ced1a5241395b2032ffd68509663f0e5b3aaa19242f216b6bc651effddec6",
+      "backend/application/tests/test_delivery_postgresql.py": "120ca4e487b57fda4439d53d55c06e49c7ecfcb31850133656c73f147973d550",
+      "backend/config/settings/base.py": "769d082af067e73fb2210142dfea42ddd7a38d87d750352e31ce4bcfefd69945",
+      "backend/modules/notifications/management/commands/deliver_outbox.py": "30771785704faca7aad5a3d11765396176d7c51f6dc37c20f65cca85a761cf74",
+      "docs/ejecutor-de-salida.md": "a13bdf7725191e25aab1b7c25670ce8f3a394bc08faef6df185efea04960be03",
+      "docs/registro-cuentas.md": "71e0975bacf24ee20fce888e9c6c26e0a25244ea08ff17ebb6e4dfbbab86b466",
+      "docs/seguimiento.md": "113cd3a5b948d5e1c8762918fa7e8311e9dd2b94c9680ac6f977ceeff85e60b0",
+      "docs/sesion-y-csrf.md": "8d9f06a72b7a7b76ab717667041947083a3cbaa677e43cec99f28f18889541b9"
+    }
+  },
+  "limites": [
+    "Sin nuevas dependencias, modelos, migraciones o datos reales",
+    "Sin aprobación PB03, MES, facultad o piloto inventados",
+    "Enlace firmado no cifrado: tratar como secreto",
+    "No recepción externa ni envío exactamente una vez acreditados",
+    "Sin aprobación retroactiva por reconocimiento posterior de dominio",
+    "El registro inicial usa v1; coordinar antes de rotar su política",
+    "No cierre de WI completos, AT08/CT10 integrales ni de SP03",
+    "Commit local; publicación por sprint"
+  ],
+  "siguiente": "SP03-T05: restablecer contraseña por correo"
+}

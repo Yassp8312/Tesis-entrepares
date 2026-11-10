@@ -120,3 +120,11 @@ WHITENOISE_ALLOW_ALL_ORIGINS = False
 WHITENOISE_IMMUTABLE_FILE_TEST = immutable_frontend_file
 WHITENOISE_ADD_HEADERS_FUNCTION = frontend_static_headers
 EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"
+
+# Claves solo en memoria/configuración. Cambiar SECRET_KEY invalida los enlaces v1
+# pendientes salvo que se configure un anillo explícito con la clave anterior.
+EMAIL_CONFIRMATION_SIGNING_KEYS = {"v1": SECRET_KEY}
+EMAIL_CONFIRMATION_ACTIVE_KEY_VERSION = "v1"
+EMAIL_CONFIRMATION_PUBLIC_ORIGIN = env_string("EMAIL_CONFIRMATION_PUBLIC_ORIGIN")
+# PB03 pendiente: no se concede respaldo por el mero texto del dominio.
+EMAIL_CONFIRMATION_DOMAIN_PROCEDURE = env_string("EMAIL_CONFIRMATION_DOMAIN_PROCEDURE")
