@@ -1,0 +1,204 @@
+{
+  "tarea": "SP03-T02",
+  "fecha_cliente": "2026-11-09",
+  "estado": "Completada; SP03 abierto 2/13",
+  "trazabilidad": {
+    "WI": [
+      "WI07",
+      "WI09",
+      "WI10"
+    ],
+    "API": [
+      "API002"
+    ],
+    "RF": [
+      "RF01",
+      "RF03"
+    ],
+    "CU": [
+      "CU01",
+      "CU02"
+    ],
+    "RNF": [
+      "RNF02",
+      "RNF03",
+      "RNF04",
+      "RNF14"
+    ],
+    "tablas": [
+      "T01",
+      "T02",
+      "T35"
+    ],
+    "auditoria_transversal": "T37",
+    "modulos_fuente": [
+      "M01",
+      "M03",
+      "M09"
+    ],
+    "soporte_transversal": "M10",
+    "DL": [
+      "DL04",
+      "DL17"
+    ],
+    "aporte_parcial": [
+      "CT05",
+      "CT10"
+    ]
+  },
+  "comportamiento": {
+    "transaccion": [
+      "Cuenta M01",
+      "Comprobación M01",
+      "Auditoría M10",
+      "Intención M09"
+    ],
+    "recibo_uniforme": {
+      "status": 202,
+      "campos": [
+        "message"
+      ],
+      "sin_UUID_firma_enlace_existencia": true
+    },
+    "duplicado_sin_cambios_en_cuenta_y_relacionados": true,
+    "hash_por_cada_entrada_valida": true,
+    "sin_sesion_perfil_verificacion_concesion": true,
+    "dominio_reconocido_sin_verificacion_por_escribirlo": true,
+    "solo_uq_t01_01_SQLSTATE23505_interpretada_como_duplicado": true,
+    "intencion_persistente_sin_envio_antes_del_commit": true
+  },
+  "configuracion_tecnica": {
+    "ttl_segundos": 86400,
+    "ttl_limites_segundos": [
+      60,
+      604800
+    ],
+    "key_version": "v1",
+    "version_no_es_material_criptografico": true,
+    "template_key": "identity.email_confirmation.v1",
+    "payload_campos": [
+      "challenge_id"
+    ],
+    "configuracion_no_aceptada_por_HTTP": true
+  },
+  "limite_publicacion": {
+    "registro_en_urlconf_produccion": false,
+    "respuesta_actual_produccion": "404 JSON",
+    "adaptador_por_defecto": "DenyUnconfiguredAccess; anónimo recibe AUTH_REQUIRED 403",
+    "acceso_anonimo_solo_en_URLConf_de_pruebas": true,
+    "pendiente": [
+      "SP03-T03: arranque CSRF/sesiones",
+      "SP03-T09: límites compartidos",
+      "SP03-T04: firma y plantilla funcional",
+      "SP03-T10: integración de pantallas"
+    ],
+    "SMTP_real_o_firma_utilizable_ensayados": false
+  },
+  "comprobaciones": {
+    "nuevas": {
+      "total": 76,
+      "sin_base": 28,
+      "postgresql": 48,
+      "fallos": 0,
+      "omisiones": 0,
+      "informe_privado": ".cache/sp03-t02-final.xml"
+    },
+    "carreras_con_espera_real": 2,
+    "rollback_tras_cada_propietario": true,
+    "transporte_sintetico_solo_tras_commit": true,
+    "CSRF_origen_referer_reales_en_test": true,
+    "error_validador_y_excepcion_sanitizados": true,
+    "regresion_general": {
+      "tests": {
+        "python": {
+          "tests": 529,
+          "failed": 0,
+          "skipped": 0
+        },
+        "frontend": {
+          "tests": 91,
+          "failed": 0,
+          "skipped": 0
+        },
+        "postgresql": {
+          "tests": 1105,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "pasos": [
+        "version-node",
+        "version-npm",
+        "version-uv",
+        "arquitectura",
+        "bloqueo-python",
+        "compatibilidad-python",
+        "dependencias-python",
+        "analisis-python",
+        "formato-python",
+        "pruebas-python",
+        "dependencias-node",
+        "muestra-vue",
+        "pruebas-vue",
+        "tipos-y-build-vue",
+        "preparar-web",
+        "django-check",
+        "collectstatic",
+        "integracion-postgresql",
+        "migraciones"
+      ],
+      "informe_privado": ".cache/comprobaciones/20261110T042719Z-16293d39/informe.json"
+    },
+    "desarrollo": {
+      "antes_despues_iguales": true,
+      "tablas_totales": 45,
+      "tablas_negocio": 37,
+      "filas_negocio": 0,
+      "migraciones": 31,
+      "vistas": 4,
+      "FK_compuestas": 7,
+      "bases_persistentes": [
+        "entrepares_development",
+        "entrepares_test"
+      ],
+      "base_efimera_eliminada": true,
+      "django_check_database": "Correcto",
+      "migrate_check": "Sin pendientes"
+    },
+    "incidencias_corregidas": [
+      "Expectativa AUTH_REQUIRED de denegación anónima existente",
+      "Nombres de auxiliares HTTP para evitar colección como tests"
+    ],
+    "entorno": "Cluster privado arrancado con su propietario; pruebas dirigidas con guardas SQL y cache bajo .cache"
+  },
+  "proveniencia": {
+    "fuentes_originales_verificadas": 7,
+    "huellas_originales_intactas": true,
+    "bloqueos_sin_cambios": {
+      "uv.lock": "e45db5ed8ea4c9b42a5b2e46e82a556ff24bf00b4f9584062f891eea87119609",
+      "frontend/package-lock.json": "7c644d40a66d6583b22c59aec9e061dbf5f726a16147e7b44761526789bcc2a8"
+    },
+    "artefactos_sha256": {
+      "backend/application/identity/__init__.py": "733b7ec49d43d55e0c7d653b7f60473cd620202f1fbf2ccad654ab61035b443a",
+      "backend/application/identity/registration.py": "629e8431a74c7f0bc7d6b23edc82f1f5831efca98f83e9e1d4758a9082c0c53e",
+      "backend/modules/identity/contracts/registration.py": "5ba6a74e5f2a8c46c04921b8981aa4de7f10139cdb6b0d46c6266aacc9fa38de",
+      "backend/modules/identity/commands/registration.py": "53e87bab56de30a63c862be7af46e99560d1f9557286f677293934b6e9a2fb8f",
+      "backend/modules/notifications/contracts/identity.py": "fc959193aa6aeeab54864752f4c30de6c5396ba8ea9d5259340104b786f51f45",
+      "backend/modules/notifications/commands/identity.py": "b2ba55d08269f6905d12a5b7cc9a09b87e3c956aaf5e3e0de6e371088cdc43bd",
+      "backend/api/v1/identity.py": "f2a154a41825a0468c6ac5aac506cf81f06a47386081c032591197020889afbb",
+      "backend/application/tests/test_registration.py": "d4eca9968f956e2bbe9457feff9a3ffe792c82647b9664ad1ddc875ea8b3567b",
+      "backend/application/tests/test_registration_postgresql.py": "bcb0094bf352fb239e7e04aa41c1f12e9fa57791f0f0bca9c0e7cc7a44b356fb",
+      "backend/api/tests/test_registration_postgresql.py": "8c6f4a353330bc0bbc08c9dcca0dbfdc02fd70e0cb4053a3b8b893b7bf53f97b",
+      "docs/registro-cuentas.md": "4ce96661783086abbf90deabf5991a62c7fdc1d307e15545b96f5eea5d30a50c"
+    }
+  },
+  "limites": [
+    "Sin identidad pública o frontend conectado en T02",
+    "Sin entrega o lectura de correo real",
+    "Uniformidad de respuesta no equivale a tiempo constante",
+    "No modifica modelos/migraciones/dependencias o datos de desarrollo",
+    "No termina WI/CT completos ni acredita validación institucional o piloto",
+    "Commit local; publicación por sprint"
+  ],
+  "siguiente": "SP03-T03: implementar sesión y CSRF"
+}
