@@ -12,6 +12,13 @@ test('el router resuelve inicio, presentación, anclas y una página inexistente
   assert.equal(router.resolve('/no-existe').name, 'not-found');
 });
 
+test('las pantallas de diseño no habilitan recorridos de identidad en la aplicación pública', () => {
+  const router = createAppRouter(createMemoryHistory());
+  for (const path of ['/registro', '/entrar', '/confirmar-correo', '/recuperar-acceso', '/restablecer-contrasena', '/recuperacion-sin-correo']) {
+    assert.equal(router.resolve(path).name, 'not-found');
+  }
+});
+
 test('el proxy es local, mantiene el origen y excluye espacios del servidor del fallback Vue', () => {
   const options = frontendConfig('serve');
   assert.equal(options.envDir, false);

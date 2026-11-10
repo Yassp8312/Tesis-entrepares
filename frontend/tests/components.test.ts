@@ -7,7 +7,7 @@ let server: ViteDevServer;
 let render: (name: string, props: Record<string, unknown>) => Promise<string>;
 let renderFields: () => Promise<string>;
 before(async () => {
-  server = await createServer({ server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom' });
+  server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false, watch: null }, appType: 'custom' });
   ({ render, renderFields } = await server.ssrLoadModule('/tests/render-components.ts'));
 });
 after(async () => { await server?.close(); });

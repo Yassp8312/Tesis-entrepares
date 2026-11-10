@@ -1,8 +1,8 @@
 # Seguimiento de implementación
 
-## Estado actual: 8 de noviembre de 2026
+## Estado actual: 9 de noviembre de 2026
 
-SP01 está cerrado y publicado en GitHub mediante la etiqueta `SP01`, sobre `87f710a`. SP02 está cerrado, con **sus 17 tareas completadas**, y conservado localmente para publicación por sprint. WI05 satisface su criterio de cierre de implementación. El siguiente trabajo es **SP03: cuenta, sesión y recuperación**, todavía sin iniciar. Los apartados siguientes registran el historial; el cierre más reciente se detalla al final.
+SP01 está cerrado y publicado en GitHub mediante la etiqueta `SP01`, sobre `87f710a`. SP02 está cerrado y publicado mediante la etiqueta `SP02`, sobre `7331a8e`, con sus 17 tareas completadas. WI05 satisface su criterio de cierre de implementación. SP03 está en curso con **T01 completada de sus 13 tareas**. El siguiente trabajo es **SP03-T02: registrar cuentas y comprobaciones**. Los apartados siguientes registran el historial; el cierre más reciente se detalla al final.
 
 ## 30 de octubre de 2026
 
@@ -383,3 +383,21 @@ El flujo general sin PostgreSQL pasó **501 pruebas del servidor y 68 del client
 Se consultó el criterio real de WI05 en Lista de trabajo OpenUP.json: base vacía creada mediante migraciones y comprobación de relaciones, unicidad y datos sintéticos, distinguiendo el modelo conceptual del esquema final. WI04 figura terminado como resultado documental. Las tareas propietarias, T16 y la reproducción de T17 satisfacen ese criterio; **WI05 y SP02 quedan cerrados en implementación**. Los planes originales conservan sus estados históricos y las siete fuentes sus huellas. Los trabajos funcionales, WI08/WI09 transversales, las condiciones PB/Q y RF45/RF59 y el piloto mantienen su alcance pendiente.
 
 La guía es [Migraciones y cierre de SP02](migraciones-y-cierre-sp02.md) y la evidencia [migraciones-y-cierre-sp02.json](evidencias/migraciones-y-cierre-sp02.json). El avance se conserva localmente para publicación por sprint. El siguiente trabajo es **SP03: cuenta, sesión y recuperación**, sin iniciar sus tareas en este cierre.
+
+## 9 de noviembre de 2026
+
+### Pantallas de identidad: SP03-T01
+
+SP02 se publicó previamente mediante push atómico de main y la etiqueta anotada SP02. Ambas referencias apuntan a 7331a8e; SP01 conserva 87f710a. Este incremento inicia SP03 y mantiene la publicación por sprint.
+
+Se completan seis pantallas de presentación: registro, entrada, confirmación de correo, solicitud de restablecimiento, nueva contraseña y recuperación sin correo. IdentityFrame/IdentityScreen reutilizan marca, tipografías y componentes comunes. presentation.ts delimita flujos, campos, intenciones internas, validación local y mensajes compatibles con API002/003/007/008/009/010. La repetición de contraseña es local; se conserva el secreto exactamente, sin recortar espacios. El evento flow sirve al coordinador y no es un campo del cuerpo de API.
+
+Las pantallas ofrecen etiquetas, ayuda, errores asociados, foco al primer campo inválido, resumen enfocable, anuncios y espera con controles deshabilitados. La confirmación exige una acción explícita; sin enlace o con un enlace inválido/caducado/no disponible no se ofrece consumo. Un STATE_CONFLICT genérico no se presenta como caducidad demostrada. Los acuses son uniformes y condicionales, sin revelar cuentas o prometer entrega. La vía sin correo está cerrada por defecto y su bandera visual no sustituye el procedimiento ni las comprobaciones de PB02/Q13 en servidor.
+
+La vista previa identificada en tests/fixtures permite recorrer pantallas y simular estados con datos ficticios. No consulta API, crea cuentas o envía correo. Sus resultados y las pantallas todavía no conectadas quedan fuera del manifiesto de producción; las rutas públicas no habilitan identidad anticipadamente. La integración real corresponde a SP03-T10. La portada mantiene su estado de preparación y el pie conserva Apoyar a Jorge.
+
+Pasaron **91 pruebas del cliente —23 nuevas—**, tipos Vue/TypeScript, compilación, comprobación de dependencias y arquitectura —105 archivos, sin infracciones—. Se desactivó ws en los dos renderizadores SSR para evitar competir por el puerto de Vite 8. El primer chequeo detectó el tipado del renderizador de prueba y se corrigió; las pruebas finales no tienen fallos u omisiones. El manifiesto final no incluye la maqueta o pantallas sin integrar. JUnit privado .cache/sp03-t01/cliente.xml; tipos/build/dependencias tienen registros en el mismo directorio.
+
+La revisión real en navegador observó las seis pantallas sin desbordamiento a 390/320, composición a 1280/727, corrección del espacio entre palabras al ocultar saltos de línea en móvil, salto al contenido, primer campo inválido y discrepancia de contraseñas con foco, mostrar/ocultar, bloqueo de envío, acuse simulado con foco, cuatro estados de enlace sin formulario y recuperación manual cerrada/abierta simulada. No hubo advertencias o errores de consola en los recorridos observados. Capturas y notas privadas .cache/sp03-t01-desktop.png, sp03-t01-mobile.png y sp03-t01-browser.json. Se restableció el viewport y se detuvo el Vite de revisión.
+
+La guía es [Pantallas de identidad](pantallas-identidad.md) y la evidencia [pantallas-identidad.json](evidencias/pantallas-identidad.json). Las siete fuentes y ambos bloqueos conservan sus huellas. No se modifica servidor, modelo, migración, dato real o dependencia; no se repiten las suites del servidor por este cambio de presentación. Aporte a WI07/WI30, DV03–DV06, M01 y RNF02/04/07/08/11, sin cerrar esos WI completos, integrar sesiones reales o acreditar piloto/conformidad WCAG exhaustiva. SP03 sigue abierto con **una de 13 tareas**. El avance queda local para publicación por sprint. Siguiente **SP03-T02: registrar cuentas y comprobaciones**.

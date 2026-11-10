@@ -1,0 +1,224 @@
+{
+  "tarea": "SP03-T01",
+  "fecha_cliente": "2026-11-09",
+  "estado": "Completada: presentación; SP03 abierto 1/13",
+  "trazabilidad": {
+    "WI": [
+      "WI07",
+      "WI30"
+    ],
+    "DV": [
+      "DV03",
+      "DV04",
+      "DV05",
+      "DV06"
+    ],
+    "modulos": [
+      "M01"
+    ],
+    "RNF": [
+      "RNF02",
+      "RNF04",
+      "RNF07",
+      "RNF08",
+      "RNF11"
+    ],
+    "API": [
+      "API002",
+      "API003",
+      "API007",
+      "API008",
+      "API009",
+      "API010"
+    ]
+  },
+  "alcance": {
+    "pantallas": [
+      "register",
+      "login",
+      "confirm-email",
+      "request-reset",
+      "reset-password",
+      "recover-account"
+    ],
+    "presentacion": "Componentes controlados y eventos internos; flow no pertenece al JSON de API",
+    "rutas_publicas_nuevas": false,
+    "API_real_conectada": false,
+    "recuperacion_sin_correo_por_defecto": false,
+    "condiciones_sin_resolver": [
+      "PB02",
+      "Q13"
+    ],
+    "integracion_real_planificada": "SP03-T10",
+    "fuera_del_manifiesto_de_produccion": true,
+    "servidor_modelos_migraciones_dependencias_modificados": false
+  },
+  "comprobaciones": {
+    "cliente": {
+      "casos": 91,
+      "nuevos": 23,
+      "fallos": 0,
+      "omisiones": 0,
+      "informe_privado": ".cache/sp03-t01/cliente.xml"
+    },
+    "tipos": "Correctos",
+    "build": "Correcto",
+    "dependencias": "Correctas",
+    "arquitectura": {
+      "archivos": 105,
+      "infracciones": []
+    },
+    "limites_seguridad": [
+      "Respuesta uniforme al entrar y solicitar recuperación",
+      "Campos de error limitados al formulario",
+      "Repetición local; contraseña sin recortar",
+      "No tokens en DOM o almacenamiento web",
+      "No consumo automático al mostrar un enlace",
+      "Vía manual cerrada por defecto",
+      "Formulario POST y acciones duplicadas bloqueadas durante espera"
+    ],
+    "regresion_servidor_repetida": false,
+    "incidencias_corregidas": [
+      "Tipado del renderizador SSR",
+      "WebSocket de renderizadores paralelos Vite 8",
+      "Espacios al ocultar saltos de línea en móvil",
+      "Adaptación del salto al contenido al hash de la maqueta"
+    ]
+  },
+  "revision_visual": {
+    "mobile390": [
+      {
+        "form": true,
+        "overflow": false,
+        "title": "Qué bueno encontrarnos.",
+        "width": 390
+      },
+      {
+        "form": true,
+        "overflow": false,
+        "title": "Una cuenta. Tu correo.",
+        "width": 390
+      },
+      {
+        "form": true,
+        "overflow": false,
+        "title": "Retoma la conversación.",
+        "width": 390
+      },
+      {
+        "form": true,
+        "overflow": false,
+        "title": "Vuelve a empezar aquí.",
+        "width": 390
+      },
+      {
+        "form": false,
+        "overflow": false,
+        "title": "Busquemos otra vía.",
+        "width": 390
+      }
+    ],
+    "mobile320": [
+      {
+        "overflow": false,
+        "title": "Crea tu cuenta",
+        "width": 320
+      },
+      {
+        "overflow": false,
+        "title": "Qué bueno encontrarnos.",
+        "width": 320
+      },
+      {
+        "overflow": false,
+        "title": "Una cuenta. Tu correo.",
+        "width": 320
+      },
+      {
+        "overflow": false,
+        "title": "Retoma la conversación.",
+        "width": 320
+      },
+      {
+        "overflow": false,
+        "title": "Vuelve a empezar aquí.",
+        "width": 320
+      },
+      {
+        "overflow": false,
+        "title": "Busquemos otra vía.",
+        "width": 320
+      }
+    ],
+    "tablet": {
+      "columns": "662.667px",
+      "overflow": false,
+      "width": 727
+    },
+    "links": [
+      {
+        "state": "Sin enlace",
+        "form": 0
+      },
+      {
+        "state": "Enlace inválido (simulado)",
+        "form": 0
+      },
+      {
+        "state": "Enlace caducado (simulado)",
+        "form": 0
+      },
+      {
+        "state": "Enlace ya no disponible (simulado)",
+        "form": 0
+      }
+    ],
+    "keyboard": {
+      "skip": "contenido",
+      "firstInvalid": "identity-email",
+      "mismatch": "identity-repeat_password",
+      "acceptedFocus": "status"
+    },
+    "logs": [],
+    "screenshots": [
+      ".cache/sp03-t01-desktop.png",
+      ".cache/sp03-t01-mobile.png"
+    ],
+    "limits": "Vista previa y respuestas sintéticas; no API ni correo real"
+  },
+  "capturas_privadas_sha256": {
+    ".cache/sp03-t01-desktop.png": "f7b997a15f43af2e0fd7bda7fe898a870093a803c064fd59f6d447380081957f",
+    ".cache/sp03-t01-mobile.png": "b4c5b58278ceb4b40643eb7fdcb01bc5280971ac7793697ba164e484707acfb6"
+  },
+  "proveniencia": {
+    "fuentes_originales_verificadas": 7,
+    "huellas_originales_intactas": true,
+    "bloqueos_sin_cambios": {
+      "uv.lock": "e45db5ed8ea4c9b42a5b2e46e82a556ff24bf00b4f9584062f891eea87119609",
+      "frontend/package-lock.json": "7c644d40a66d6583b22c59aec9e061dbf5f726a16147e7b44761526789bcc2a8"
+    },
+    "artefactos_sha256": {
+      "frontend/src/features/identity/IdentityFrame.vue": "3d1854c00a0a7d6b47ea04832e80cecb52f706827eb45762777ab6acd19f0ef4",
+      "frontend/src/features/identity/IdentityScreen.vue": "1e95921e0db95f5fb9e2bef2452856aa9e8db55de4c5cacce036b69b97702097",
+      "frontend/src/features/identity/identity.css": "842bb624799eaad784ee169b56ad259d248b3c92568af1bb6f475be55755528c",
+      "frontend/src/features/identity/presentation.ts": "d0608c2ff9b28d5c120f1739383c1d67e7508a9cc0cf72173f564d3d3b7118f5",
+      "frontend/tests/identity.test.ts": "0b7cfa824b13dd77fa4281bd8db6c330b365ea49b213da3eee174e7a5755969d",
+      "frontend/tests/render-identity.ts": "4a8701e997219fd383a69410c766c90ae3e2f899f8f2d69f6b9493e6c7f372e5",
+      "frontend/tests/navigation.test.ts": "4c0c90238e50b7cfa49729a4b64634ce824c7a81f4f12bcc8bd3641c8835f774",
+      "frontend/tests/components.test.ts": "1b703a65b265a6ed3f65987a596f209d25316d035de461bb3fe265689b64b787",
+      "frontend/tests/fixtures/IdentityPreview.vue": "4ab66bbf4705a95390e976ceb183c0a4153269d0e01b835686eb854a9e28bad1",
+      "frontend/tests/fixtures/IdentityReviewApp.vue": "9c9fc059261ee4f46b1ab50808885c87d575f9d06df0f6eea7f42e46195bd550",
+      "frontend/tests/fixtures/identity.ts": "54bb6cda0549550febf3ced4812988861ee462ed9abfaae510074d3e1d3bda1f",
+      "frontend/tests/fixtures/identity.html": "dcbbf047f452143c615463dde21a324e69e8d78828c1d0741153deac513c6ed0",
+      "docs/pantallas-identidad.md": "4c4928ab5034966ef2164f6d9963085798aef72df7b07a28370e0010a5644e0a"
+    }
+  },
+  "limites": [
+    "Respuestas y disponibilidad de la maqueta son simuladas",
+    "No cuentas, correos reales o datos de participantes",
+    "Sin resultado de piloto, validación institucional o conformidad WCAG exhaustiva",
+    "No termina WI07/WI30 completos ni adelanta el cierre de SP03",
+    "Commit local; publicación por sprint"
+  ],
+  "siguiente": "SP03-T02: registrar cuentas y comprobaciones"
+}
