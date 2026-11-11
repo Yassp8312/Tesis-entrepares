@@ -1,0 +1,378 @@
+{
+  "tarea": "SP03-T05",
+  "fecha_cliente": "2026-11-11",
+  "estado": "Completada; SP03 abierto 5/13",
+  "base_git": "7a93353ab454d1479a21861225f7e3c78a3f8d53",
+  "trazabilidad": {
+    "WI": [
+      "WI07"
+    ],
+    "API": [
+      "API008",
+      "API009"
+    ],
+    "modulos": [
+      "M01",
+      "M09",
+      "M10"
+    ],
+    "RF": [
+      "RF07",
+      "RF56"
+    ],
+    "CU": [
+      "CU12"
+    ],
+    "RNF": [
+      "RNF02",
+      "RNF04"
+    ],
+    "aporte": [
+      "CT10"
+    ],
+    "tablas": [
+      "T01",
+      "T02",
+      "T35",
+      "T37"
+    ]
+  },
+  "funciones": {
+    "solicitud": "202 uniforme para correo válido; cuenta activa con contraseña utilizable y destino actual exacto de BD, sin identificadores o enlace en respuesta; el enlace recupera también cuentas aún no confirmadas sin conceder respaldo",
+    "vigencia": "30 minutos, política interna acotada; dentro de 60 segundos no prolonga ni reenvía; después invalida pendientes de password_reset sin afectar email_confirmation",
+    "firma": "Signer de Django, finalidad/salt/versiones propios; UUID, titular, dirección, vencimiento y versión ligados; comprobante nativo PasswordResetTokenGenerator ligado a credencial y last_login",
+    "consumo": "created_at <= now < expires_at tras esperas y derivación del hash; cambio, consumo, invalidación de otros pendientes y auditoría atómicos; 204 sin cuerpo ni login",
+    "sesiones": "No se preserva hash de autenticación; sesiones anteriores de esa cuenta se invalidan al siguiente acceso nativo; sesiones ajenas conservadas",
+    "aislamiento": "Respaldos personales, afiliación, mérito, perfil, representación y capacidades no se alteran",
+    "entrega": "identity.password_reset.v1 en deliver_outbox; payload solo challenge_id; enlace efímero /nueva-contrasena#token=...; sin SMTP real en pruebas"
+  },
+  "limites": [
+    "Adaptadores con denegación predeterminada y fuera del URLConf público hasta SP03-T09; subclases habilitadas solo en pruebas aisladas con CSRF",
+    "Integración visual y retirada del fragmento del historial pendientes de SP03-T10",
+    "PB02/Q13 conservan condición para recuperación sin correo, no se aprueban por inferencia",
+    "No se acredita igualdad exacta de tiempos de respuesta, recepción o entrega SMTP exactamente una vez",
+    "Escritores futuros de credenciales deben mantener anclas e invalidación de comprobaciones, también para mensajes pendientes de renderizar",
+    "Sin cambios de modelos, migraciones o dependencias y sin datos de participantes o resultados del piloto"
+  ],
+  "comprobaciones": {
+    "dirigidas": {
+      "total_en_suite_definitiva": 226,
+      "nuevas": 118,
+      "por_clase_nueva": {
+        "backend.application.tests.test_password_reset_postgresql": 41,
+        "backend.api.tests.test_password_reset_postgresql": 23,
+        "backend.application.tests.test_password_reset": 54
+      },
+      "junit_privado": ".cache/sp03-t05-run3.xml",
+      "primer_ensayo": "218 correctas, dos expectativas de prueba corregidas: enlace anterior a last_login y fields como lista de contrato",
+      "ensayo_previo": ".cache/sp03-t05-run2.xml, 226 correctas; después se añadió el caso positivo de cuenta aún no confirmada en lugar del rechazo no exigido por contrato",
+      "margen_ejecucion": "El primer flujo general excedió el límite de 900 segundos de integración sin fallos de caso registrados; margen de la etapa ampliado a 1200 segundos"
+    },
+    "general_actual_sin_base": {
+      "informe_privado": ".cache/comprobaciones/20261111T150322Z-2617b00d/informe.json",
+      "pruebas": {
+        "python": {
+          "tests": 652,
+          "failed": 0,
+          "skipped": 0
+        },
+        "frontend": {
+          "tests": 91,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "etapas": [
+        {
+          "name": "version-node",
+          "exit_code": 0,
+          "seconds": 0.272
+        },
+        {
+          "name": "version-npm",
+          "exit_code": 0,
+          "seconds": 1.027
+        },
+        {
+          "name": "version-uv",
+          "exit_code": 0,
+          "seconds": 0.078
+        },
+        {
+          "name": "arquitectura",
+          "exit_code": 0,
+          "seconds": 1.238
+        },
+        {
+          "name": "bloqueo-python",
+          "exit_code": 0,
+          "seconds": 0.059
+        },
+        {
+          "name": "compatibilidad-python",
+          "exit_code": 0,
+          "seconds": 0.192
+        },
+        {
+          "name": "dependencias-python",
+          "exit_code": 0,
+          "seconds": 1.959
+        },
+        {
+          "name": "analisis-python",
+          "exit_code": 0,
+          "seconds": 0.307
+        },
+        {
+          "name": "formato-python",
+          "exit_code": 0,
+          "seconds": 0.326
+        },
+        {
+          "name": "pruebas-python",
+          "exit_code": 0,
+          "seconds": 57.883
+        },
+        {
+          "name": "dependencias-node",
+          "exit_code": 0,
+          "seconds": 3.876
+        },
+        {
+          "name": "muestra-vue",
+          "exit_code": 0,
+          "seconds": 6.113
+        },
+        {
+          "name": "pruebas-vue",
+          "exit_code": 0,
+          "seconds": 2.37
+        },
+        {
+          "name": "tipos-y-build-vue",
+          "exit_code": 0,
+          "seconds": 8.454
+        },
+        {
+          "name": "preparar-web",
+          "exit_code": 0,
+          "seconds": 0.838
+        },
+        {
+          "name": "django-check",
+          "exit_code": 0,
+          "seconds": 3.462
+        },
+        {
+          "name": "collectstatic",
+          "exit_code": 0,
+          "seconds": 3.466
+        }
+      ]
+    },
+    "integracion_anterior": {
+      "junit_privado": ".cache/comprobaciones/20261111T143751Z-024efffa/postgresql.xml",
+      "correctas": 1281,
+      "nota": "La suite terminó después de que el flujo general marcara timeout a 900 s; fue ejecutada antes del ajuste que permite recuperar cuentas aún no confirmadas. La versión final se comprobó con 226 casos afectados, incluidos los 118 nuevos, y el flujo completo sin base.",
+      "flujo": "No completado por margen; no se presenta como flujo general PostgreSQL repetido después del ajuste"
+    },
+    "carreras_observadas": [
+      "doble consumo",
+      "primer rollback",
+      "caducidad durante espera",
+      "cambio de dirección",
+      "cambio de contraseña",
+      "nueva solicitud invalida anterior",
+      "dos comprobaciones distintas"
+    ],
+    "fallos_y_reversion": [
+      "salida tras encolar",
+      "auditoría tras escribir",
+      "consumo tras sus escrituras",
+      "guardado de contraseña",
+      "rollback exterior",
+      "caducidad durante derivación"
+    ]
+  },
+  "proveniencia": {
+    "fuentes_intactas": [
+      {
+        "archivo": "DSRM/03 - Diseno y desarrollo/07 - Arquitectura de la solucion/Registro de arquitectura.json",
+        "sha256": "c45eb8f21ad084f72996287688c3c29b2a375a77e553c7f69017dd3cfa125f4b",
+        "version_declarada": "2026-10-29 arquitectura v1"
+      },
+      {
+        "archivo": "DSRM/03 - Diseno y desarrollo/08 - Modelo logico de datos/Diccionario logico de datos.json",
+        "sha256": "94ce2f274e5b2ebe38b95941a839e102800833cb357d5e2b08d1949ebef59132",
+        "version_declarada": "2026-10-29 logico v1"
+      },
+      {
+        "archivo": "DSRM/03 - Diseno y desarrollo/09 - Contratos de API/Registro de contratos API.json",
+        "sha256": "aefa4713471fda3aeab7befd0149b79f6a18f96b3ceda78054abded32a948b05",
+        "version_declarada": "2026-10-29 API diseño 1"
+      },
+      {
+        "archivo": "DSRM/03 - Diseno y desarrollo/09 - Contratos de API/openapi.json",
+        "sha256": "aab95f98cbdc4451e003280021bf23938790fc20d7793ce0a3fa43670a10494d",
+        "version_declarada": null
+      },
+      {
+        "archivo": "DSRM/03 - Diseno y desarrollo/04 - Matriz de permisos/Matriz de permisos para revision.json",
+        "sha256": "66edb90ce00fc19c815775afb2e93d6c2766a62ba2ced3f77196099ec907411e",
+        "version_declarada": "2026-10-29"
+      },
+      {
+        "archivo": "DSRM/03 - Diseno y desarrollo/06 - Validacion de requisitos/Registro de validacion de requisitos.json",
+        "sha256": "6fd181ba6d623883c1e7ae59a29d38bdd9f9d903c26abc4a307dc33bef441467",
+        "version_declarada": "2026-10-29 v1"
+      },
+      {
+        "archivo": "DSRM/03 - Diseno y desarrollo/05 - Planificacion de iteraciones/Desglose por sprints/Plan de sprints y tareas.json",
+        "sha256": "3b3252ba77bcf64621b290cb1f4387b029e2b28b6f1959c38ae627376b562d9a",
+        "version_declarada": "2026-10-29 desglose v1"
+      }
+    ],
+    "bloqueos_sin_cambios": {
+      "uv.lock": "e45db5ed8ea4c9b42a5b2e46e82a556ff24bf00b4f9584062f891eea87119609",
+      "frontend/package-lock.json": "7c644d40a66d6583b22c59aec9e061dbf5f726a16147e7b44761526789bcc2a8"
+    },
+    "desarrollo_sin_cambios": {
+      "tables": 45,
+      "views": 4,
+      "composite_fks": 7,
+      "databases": [
+        "entrepares_development",
+        "entrepares_test"
+      ],
+      "rows": {
+        "identity_account": 0,
+        "identity_email_challenge": 0,
+        "identity_recovery_request": 0,
+        "profiles_profile": 0,
+        "profiles_education": 0,
+        "profiles_contact": 0,
+        "profiles_merit": 0,
+        "academics_institution": 0,
+        "academics_scope": 0,
+        "academics_discipline": 0,
+        "academics_domain": 0,
+        "academics_personal_verification": 0,
+        "academics_researcher_request": 0,
+        "academics_researcher_award": 0,
+        "organizations_organization": 0,
+        "organizations_verification": 0,
+        "organizations_representation": 0,
+        "opportunities_opportunity": 0,
+        "opportunities_lifecycle_event": 0,
+        "opportunities_need": 0,
+        "opportunities_funding": 0,
+        "opportunities_contact": 0,
+        "publications_publication": 0,
+        "publications_event_detail": 0,
+        "publications_highlight": 0,
+        "moderation_report": 0,
+        "moderation_decision": 0,
+        "moderation_measure": 0,
+        "moderation_restriction": 0,
+        "moderation_review_request": 0,
+        "moderation_review_decision": 0,
+        "access_capability": 0,
+        "access_grant": 0,
+        "notifications_notice": 0,
+        "notifications_outbox": 0,
+        "notifications_delivery_attempt": 0,
+        "audit_event": 0
+      }
+    },
+    "migraciones": 31,
+    "estado_privado_antes": ".cache/sp03-t05/antes.json",
+    "estado_privado_despues": ".cache/sp03-t05/despues.json",
+    "artefactos": [
+      {
+        "archivo": "backend/api/tests/test_password_reset_postgresql.py",
+        "sha256": "71bc76fa43e816788fb757743b6791974b6380d4cc24cc4adec166347512527b"
+      },
+      {
+        "archivo": "backend/api/v1/password_reset.py",
+        "sha256": "7391a60d5b21b066a25dab4699111ecce0abc0fd1b1a3988de56493bdfd4a80b"
+      },
+      {
+        "archivo": "backend/application/delivery/password_reset.py",
+        "sha256": "1ac425b7cea05e8ff6f16c8987fa1169d2b34df52af5acc2be9803c973a947c3"
+      },
+      {
+        "archivo": "backend/application/identity/password_reset.py",
+        "sha256": "57a61777229ab188af3e45223c75ddd4b246987e83aff11e2a91ff00a8411bbe"
+      },
+      {
+        "archivo": "backend/application/tests/test_password_reset.py",
+        "sha256": "905be08778b43bf1f80d7fa164f23eaf133d7f47def3152560034135f3f32f34"
+      },
+      {
+        "archivo": "backend/application/tests/test_password_reset_postgresql.py",
+        "sha256": "3955e201095538d05f7040f1bf210f0e19fdf6a543c537944256c7785c726192"
+      },
+      {
+        "archivo": "backend/config/password_reset.py",
+        "sha256": "60703fdae73d41696b28e453d7d185efd70799bc7f940ee6dd059ef02490630c"
+      },
+      {
+        "archivo": "backend/modules/identity/commands/password_reset.py",
+        "sha256": "c96248f577150a7fa75007a1232fa7fe4d4962797c5c08c44d76112e7116b60e"
+      },
+      {
+        "archivo": "backend/modules/identity/contracts/password_reset.py",
+        "sha256": "9cd8b535d5171b7f1c4102bfb33b5a6776731246bb241a67967f7786cb74c01e"
+      },
+      {
+        "archivo": "backend/modules/identity/password_reset_signing.py",
+        "sha256": "89b67459156880bd645f2cf60383a3a9816d64e1917eae83c892a7661c4ba576"
+      },
+      {
+        "archivo": "backend/modules/identity/selectors/password_reset.py",
+        "sha256": "8245b9f62cbb9e7fb54bb48bf4d5f8f85908c9f9effe1b06309bbf6181e2c436"
+      },
+      {
+        "archivo": "docs/restablecimiento-contrasena.md",
+        "sha256": "91886ce7319028557f2bc4dc767aaf135adab7506ff985284cac0f37c89c1524"
+      },
+      {
+        "archivo": ".env.example",
+        "sha256": "63c793e17a75b658e4d769cb383af7a5d2ea068eb46dcf6ce7861a97e4c975e5"
+      },
+      {
+        "archivo": "README.md",
+        "sha256": "6aa50842e897a0be4f8fa68cb502538c66465d58c6978b91760560b21a24b845"
+      },
+      {
+        "archivo": "backend/config/settings/base.py",
+        "sha256": "0e94e06f1614e056b690cbb1f84dda8e3ba880d05d7570bd2111f7b822fb030e"
+      },
+      {
+        "archivo": "backend/modules/notifications/commands/identity.py",
+        "sha256": "6d341a9c250f0ac2c96e7ad3861aa398cf2b0d2ebb2d941e7ca5a8938d830236"
+      },
+      {
+        "archivo": "backend/modules/notifications/contracts/identity.py",
+        "sha256": "d539bcab7b0f5ee6ad8d4317ec40e2e5cb3bb9143b357785e9fa0a81bb9600ed"
+      },
+      {
+        "archivo": "backend/modules/notifications/management/commands/deliver_outbox.py",
+        "sha256": "3be34d78388e063e0c395fc6e1ed563cfa0cb303914222e688028e8301e40e3f"
+      },
+      {
+        "archivo": "docs/confirmacion-correo.md",
+        "sha256": "c91f9db09b6961c9e4ba488902f8e03a501c332e716f8c8817824dcbdf3ab8eb"
+      },
+      {
+        "archivo": "docs/seguimiento.md",
+        "sha256": "465ad1932af622fadd369213365b2d509c6efed39a02407bccc8447a157aa743"
+      },
+      {
+        "archivo": "scripts/comprobar_proyecto.py",
+        "sha256": "5a8186dd1a9edfabe75232fee30351af16d67a27e05340b5d5326e185453719f"
+      }
+    ]
+  },
+  "siguiente": "SP03-T06: recuperar acceso sin correo disponible; PB02 y Q13 según vía aplicable"
+}

@@ -6,9 +6,11 @@ from collections import Counter
 from django.core.management.base import BaseCommand, CommandError
 
 from application.delivery.confirmation import email_confirmation_template
+from application.delivery.password_reset import password_reset_template
 from application.delivery.transports import DjangoEmailTransport
 from application.delivery.worker import OutboxWorker
 from config.email_confirmation import confirmation_origin, confirmation_signer
+from config.password_reset import password_reset_origin, password_reset_signer
 from core.clock import SystemClock
 from core.correlation import OperationContext
 
@@ -26,10 +28,15 @@ class Command(BaseCommand):
         counts = Counter()
         try:
             # Validar antes de reclamar: una configuración ausente no arruina la cola.
-            template = email_confirmation_template(
-                signer=confirmation_signer(), origin=confirmation_origin()
+            templates = (
+                email_confirmation_template(
+                    signer=confirmation_signer(), origin=confirmation_origin()
+                ),
+                password_reset_template(
+                    signer=password_reset_signer(), origin=password_reset_origin()
+                ),
             )
-            worker = OutboxWorker(transport=DjangoEmailTransport(), templates=(template,))
+            worker = OutboxWorker(transport=DjangoEmailTransport(), templates=templates)
             for _ in range(limit):
                 outcome = worker.run_once(operation=OperationContext.start(clock=SystemClock()))
                 counts["recovered"] += outcome.recovered

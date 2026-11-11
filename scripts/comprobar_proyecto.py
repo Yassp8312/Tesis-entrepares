@@ -43,6 +43,7 @@ def isolated_environment():
         "DJANGO_",
         "POSTGRES_",
         "EMAIL_",
+        "PASSWORD_RESET_",
         "PYTEST_",
         "VITE_",
         "ENTREPARES_",
@@ -225,7 +226,8 @@ def main():
                     "--junitxml=" + (output / "postgresql.xml").relative_to(ROOT).as_posix(),
                     "--basetemp=" + (output / "pytest-postgresql").relative_to(ROOT).as_posix(),
                 ],
-                timeout=900,
+                # La suite transaccional y de concurrencia ya supera los 1 200 casos.
+                timeout=1200,
             )
             report["tests"]["postgresql"] = test_counts(output / "postgresql.xml")
             run(

@@ -43,3 +43,5 @@ El enlace usa `/confirmar-correo#token=...`: el fragmento no viaja en la petici�
 ## Comprobaciones
 
 La evidencia versionada se conserva en [confirmacion-correo.json](evidencias/confirmacion-correo.json). Los ensayos emplean datos sintéticos, transporte en memoria y la base efímera identificada; no se envía a participantes reales ni se acreditan resultados del piloto. Se preservan las siete fuentes originales de diseño y los bloqueos de dependencias. El siguiente trabajo es SP03-T05, restablecimiento de contraseña por correo.
+
+Continuidad: SP03-T05 incorpora [restablecimiento de contraseña](restablecimiento-contrasena.md), con finalidad, firma, claves e intención separadas. `deliver_outbox` reconoce ambas plantillas funcionales y valida su configuración antes de reclamar; la evidencia de T04 se conserva como resultado histórico.
