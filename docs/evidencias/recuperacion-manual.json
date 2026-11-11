@@ -1,0 +1,389 @@
+{
+  "tarea": "SP03-T06",
+  "fecha_cliente": "2026-11-11",
+  "estado": "Completada; SP03 abierto 6/13",
+  "base_git": "dbf62b05e5b74647d3b001fee903a29356ce1dd0",
+  "trazabilidad": {
+    "WI": [
+      "WI07",
+      "WI13"
+    ],
+    "API": [
+      "API010",
+      "API095",
+      "API096",
+      "API097"
+    ],
+    "RF": [
+      "RF07",
+      "RF56"
+    ],
+    "CU": [
+      "CU12"
+    ],
+    "RNF": [
+      "RNF02",
+      "RNF04"
+    ],
+    "aporte_parcial": [
+      "AP20",
+      "AT08",
+      "CT10"
+    ],
+    "modulos": [
+      "M01",
+      "M08",
+      "M09",
+      "M10"
+    ],
+    "lectura_adicional": "M07: restricciones actuales, sin escrituras de moderación",
+    "tablas": [
+      "T01",
+      "T02",
+      "T03",
+      "T33",
+      "T35",
+      "T37"
+    ]
+  },
+  "decision": {
+    "referencia": "DR-SP03-T06-01",
+    "origen": "Adopción expresa de Jorge como promotor; no validación institucional ni de un encargado real",
+    "condiciones": "PB02/Q13 concretadas para revisión humana de identidad y control del nuevo correo, con motivo privado y enlace de un solo uso",
+    "concrecion_contacto": "reply_contact se concreta como nuevo correo, hasta 254 caracteres; entrada histórica genérica hasta 1000 no se admite como destino sin comprobar",
+    "atestacion": "Aprobar atestigua las dos comprobaciones humanas del expediente; el software no acredita una reunión o un intercambio de correo externos",
+    "activacion": "RECOVERY_PROCEDURE exacto y RECOVERY_TRUSTED_ROOT_IDS de concesiones raíz, vacíos por defecto; sin inferencias por is_staff/is_superuser"
+  },
+  "funciones": [
+    "Recepción privada uniforme 202, sin resolución de cuenta, correo automático, ID público o sesión",
+    "Bandeja y expediente restringidos por capacidad global vigente y cadena de delegación confiada",
+    "Decisión cerrada approved/rejected y reason; no acepta cuenta ni destino alternativo en HTTP",
+    "Aprobación cambia dirección y hash transitorio no entregado, invalida comprobaciones pendientes y coordina expediente, comprobación de 30 minutos, salida y auditoría atómicos",
+    "Sesiones y contraseña anteriores revocadas mediante hash nativo; encargado conserva exclusivamente su propia sesión",
+    "Consumo de enlace por T05, sin login ni respaldo académico automático; respaldos previos conservados",
+    "Motivo y correos solo en registros privados propietarios; auditoría por códigos y UUID",
+    "Rechazo sin cambiar identidad o enviar correo; decisiones terminales no se repiten o invierten"
+  ],
+  "limites": [
+    "Comprobaciones de identidad y control del nuevo correo manuales fuera de la plataforma; no hay validación automatizada de evidencias o veracidad del encargado",
+    "Adaptadores preparados con denegación predeterminada y fuera del URLConf público hasta T09; apertura solo en pruebas aisladas con CSRF",
+    "Interfaz de identidad se conecta en T10; futura consola debe explicar que aprobar atestigua ambas comprobaciones",
+    "Autoridades reales, concesiones raíz y otros aspectos de PB03 requieren acreditación explícita; T07 habilitará el comando protegido",
+    "Serialización conservadora de la capacidad global; sin acreditación de rendimiento nacional, tiempo constante, entrega exactamente una vez o recepción SMTP",
+    "Sin cambios de modelos, migraciones, dependencias, fuentes DSRM originales o datos reales; sin resultados de piloto",
+    "No se repitió la suite PostgreSQL completa de todo el servidor: se ejecutó la regresión afectada final y el flujo general sin base"
+  ],
+  "comprobaciones": {
+    "final_dirigida": {
+      "junit_privado": ".cache/sp03-t06/final.xml",
+      "total": 235,
+      "nuevas": 117,
+      "por_clase_nueva": {
+        "backend.application.tests.test_recovery_postgresql": 43,
+        "backend.api.tests.test_recovery_postgresql": 26,
+        "backend.application.tests.test_recovery": 48
+      }
+    },
+    "general_sin_base": {
+      "informe_privado": ".cache/comprobaciones/20261111T231123Z-3ef27e6b/informe.json",
+      "pruebas": {
+        "python": {
+          "tests": 700,
+          "failed": 0,
+          "skipped": 0
+        },
+        "frontend": {
+          "tests": 91,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "etapas": [
+        {
+          "name": "version-node",
+          "exit_code": 0,
+          "seconds": 0.135
+        },
+        {
+          "name": "version-npm",
+          "exit_code": 0,
+          "seconds": 1.568
+        },
+        {
+          "name": "version-uv",
+          "exit_code": 0,
+          "seconds": 0.035
+        },
+        {
+          "name": "arquitectura",
+          "exit_code": 0,
+          "seconds": 0.359
+        },
+        {
+          "name": "bloqueo-python",
+          "exit_code": 0,
+          "seconds": 0.028
+        },
+        {
+          "name": "compatibilidad-python",
+          "exit_code": 0,
+          "seconds": 0.293
+        },
+        {
+          "name": "dependencias-python",
+          "exit_code": 0,
+          "seconds": 1.525
+        },
+        {
+          "name": "analisis-python",
+          "exit_code": 0,
+          "seconds": 0.235
+        },
+        {
+          "name": "formato-python",
+          "exit_code": 0,
+          "seconds": 0.194
+        },
+        {
+          "name": "pruebas-python",
+          "exit_code": 0,
+          "seconds": 49.835
+        },
+        {
+          "name": "dependencias-node",
+          "exit_code": 0,
+          "seconds": 6.336
+        },
+        {
+          "name": "muestra-vue",
+          "exit_code": 0,
+          "seconds": 4.565
+        },
+        {
+          "name": "pruebas-vue",
+          "exit_code": 0,
+          "seconds": 1.786
+        },
+        {
+          "name": "tipos-y-build-vue",
+          "exit_code": 0,
+          "seconds": 6.034
+        },
+        {
+          "name": "preparar-web",
+          "exit_code": 0,
+          "seconds": 1.09
+        },
+        {
+          "name": "django-check",
+          "exit_code": 0,
+          "seconds": 3.201
+        },
+        {
+          "name": "collectstatic",
+          "exit_code": 0,
+          "seconds": 2.715
+        }
+      ]
+    },
+    "carreras_observadas": [
+      "doble aprobación",
+      "aprobación y rechazo",
+      "primer rollback",
+      "retirada de concesión",
+      "inhabilitación del encargado",
+      "cambio de cuenta candidata",
+      "cambio del contacto propuesto",
+      "vencimiento durante espera"
+    ],
+    "rollback": [
+      "destino y credencial",
+      "comprobación nueva",
+      "intención de salida",
+      "decisión del expediente",
+      "auditoría",
+      "atomic exterior",
+      "vencimiento durante derivación del hash"
+    ],
+    "controles_adicionales": [
+      "makemigrations --check --dry-run",
+      "check --database default --fail-level WARNING",
+      "migrate --check"
+    ],
+    "incidencias_resueltas": [
+      "Primer intento PG rechazado por la protección de destino al faltar --ds=config.settings.test; no creó la base de pruebas",
+      "Primera integración: 31 correctas y una prueba de entrega con origen de confirmación ausente; se corrigió el fixture sin relajar configuración",
+      "Conjunto previo: 115 correctas; después se completaron el caso de contacto concurrente y lectura de restricción, y se verificó la versión final",
+      "Prelectura de decisión sin bloqueos para conservar orden de anclas también en atomic exterior"
+    ]
+  },
+  "proveniencia": {
+    "fuentes_intactas": [
+      {
+        "archivo": "DSRM/03 - Diseno y desarrollo/07 - Arquitectura de la solucion/Registro de arquitectura.json",
+        "sha256": "c45eb8f21ad084f72996287688c3c29b2a375a77e553c7f69017dd3cfa125f4b",
+        "version_declarada": "2026-10-29 arquitectura v1"
+      },
+      {
+        "archivo": "DSRM/03 - Diseno y desarrollo/08 - Modelo logico de datos/Diccionario logico de datos.json",
+        "sha256": "94ce2f274e5b2ebe38b95941a839e102800833cb357d5e2b08d1949ebef59132",
+        "version_declarada": "2026-10-29 logico v1"
+      },
+      {
+        "archivo": "DSRM/03 - Diseno y desarrollo/09 - Contratos de API/Registro de contratos API.json",
+        "sha256": "aefa4713471fda3aeab7befd0149b79f6a18f96b3ceda78054abded32a948b05",
+        "version_declarada": "2026-10-29 API diseño 1"
+      },
+      {
+        "archivo": "DSRM/03 - Diseno y desarrollo/09 - Contratos de API/openapi.json",
+        "sha256": "aab95f98cbdc4451e003280021bf23938790fc20d7793ce0a3fa43670a10494d",
+        "version_declarada": null
+      },
+      {
+        "archivo": "DSRM/03 - Diseno y desarrollo/04 - Matriz de permisos/Matriz de permisos para revision.json",
+        "sha256": "66edb90ce00fc19c815775afb2e93d6c2766a62ba2ced3f77196099ec907411e",
+        "version_declarada": "2026-10-29"
+      },
+      {
+        "archivo": "DSRM/03 - Diseno y desarrollo/06 - Validacion de requisitos/Registro de validacion de requisitos.json",
+        "sha256": "6fd181ba6d623883c1e7ae59a29d38bdd9f9d903c26abc4a307dc33bef441467",
+        "version_declarada": "2026-10-29 v1"
+      },
+      {
+        "archivo": "DSRM/03 - Diseno y desarrollo/05 - Planificacion de iteraciones/Desglose por sprints/Plan de sprints y tareas.json",
+        "sha256": "3b3252ba77bcf64621b290cb1f4387b029e2b28b6f1959c38ae627376b562d9a",
+        "version_declarada": "2026-10-29 desglose v1"
+      }
+    ],
+    "bloqueos_sin_cambios": {
+      "uv.lock": "e45db5ed8ea4c9b42a5b2e46e82a556ff24bf00b4f9584062f891eea87119609",
+      "frontend/package-lock.json": "7c644d40a66d6583b22c59aec9e061dbf5f726a16147e7b44761526789bcc2a8"
+    },
+    "desarrollo_sin_cambios": {
+      "tables": 45,
+      "views": 4,
+      "composite_fks": 7,
+      "databases": [
+        "entrepares_development",
+        "entrepares_test"
+      ],
+      "rows": {
+        "identity_account": 0,
+        "identity_email_challenge": 0,
+        "identity_recovery_request": 0,
+        "profiles_profile": 0,
+        "profiles_education": 0,
+        "profiles_contact": 0,
+        "profiles_merit": 0,
+        "academics_institution": 0,
+        "academics_scope": 0,
+        "academics_discipline": 0,
+        "academics_domain": 0,
+        "academics_personal_verification": 0,
+        "academics_researcher_request": 0,
+        "academics_researcher_award": 0,
+        "organizations_organization": 0,
+        "organizations_verification": 0,
+        "organizations_representation": 0,
+        "opportunities_opportunity": 0,
+        "opportunities_lifecycle_event": 0,
+        "opportunities_need": 0,
+        "opportunities_funding": 0,
+        "opportunities_contact": 0,
+        "publications_publication": 0,
+        "publications_event_detail": 0,
+        "publications_highlight": 0,
+        "moderation_report": 0,
+        "moderation_decision": 0,
+        "moderation_measure": 0,
+        "moderation_restriction": 0,
+        "moderation_review_request": 0,
+        "moderation_review_decision": 0,
+        "access_capability": 0,
+        "access_grant": 0,
+        "notifications_notice": 0,
+        "notifications_outbox": 0,
+        "notifications_delivery_attempt": 0,
+        "audit_event": 0
+      }
+    },
+    "migraciones": 31,
+    "estado_privado_antes": ".cache/sp03-t06/antes.json",
+    "estado_privado_despues": ".cache/sp03-t06/despues.json",
+    "artefactos": [
+      {
+        "archivo": "backend/api/tests/test_recovery_postgresql.py",
+        "sha256": "a9a55e1b53b58580a91deb9983a46df44b7f88c2c0c95b53ef97eb3598b90603"
+      },
+      {
+        "archivo": "backend/api/v1/recovery.py",
+        "sha256": "4f2e1360741666a789c9ea09bb1f60f3e2a77cca551b53a50a17e0fbc0019740"
+      },
+      {
+        "archivo": "backend/application/identity/recovery.py",
+        "sha256": "7679a039253ea74ca8aba40506ac26028cd42e7baefe77ecff26f3a435ee9ff5"
+      },
+      {
+        "archivo": "backend/application/tests/test_recovery.py",
+        "sha256": "d5e6afc3af14f37f1978024bd25dc1b459a00288940f4a28778d02b9e661af51"
+      },
+      {
+        "archivo": "backend/application/tests/test_recovery_postgresql.py",
+        "sha256": "21c1ccc56fac17cee40595312d1692df57c3ab3ff7c9529216f17997c79d9dcf"
+      },
+      {
+        "archivo": "backend/config/recovery.py",
+        "sha256": "5936a04043337e890b77ab164b569c413d167b1d65f0fa87dd1423d610ea1e07"
+      },
+      {
+        "archivo": "backend/modules/access/selectors/recovery.py",
+        "sha256": "04b3c815a13bbed67ba0a4516472d121ba2a28e6ae13557cf54fdd86103b8bb1"
+      },
+      {
+        "archivo": "backend/modules/identity/commands/recovery.py",
+        "sha256": "b9652f11ed4a3e0891cd0948b125828783ca64605cb862db55ee6976314f7637"
+      },
+      {
+        "archivo": "backend/modules/identity/contracts/recovery.py",
+        "sha256": "5fa8134117829c2da1c5fcec08546f6ceb893a5633fc9d2b1bebeeb89a41f5cb"
+      },
+      {
+        "archivo": "backend/modules/identity/selectors/recovery.py",
+        "sha256": "057f842d1d79b7f33afde8c0afcb06e8fa92c32d5a19cc132fbfeb1d5f5d85ec"
+      },
+      {
+        "archivo": "docs/decisiones/DR-SP03-T06-01-recuperacion-manual.md",
+        "sha256": "9808615377565004a75acf46c7fcd3306058d13d5a77f910fdf15e3eaf96e019"
+      },
+      {
+        "archivo": "docs/recuperacion-manual.md",
+        "sha256": "950e614a2a513f7b078d50af070d0917e34588de38dd58bee33c5eb0bffea4ef"
+      },
+      {
+        "archivo": ".env.example",
+        "sha256": "f715f8ca44552327972c9b03c0ba0820dcde04c5faac96ff78b40b0d1c613a30"
+      },
+      {
+        "archivo": "README.md",
+        "sha256": "1f81a1fdb73e26d9f39a7921219bb87be0f30d86160e3a034170acee73c00f60"
+      },
+      {
+        "archivo": "backend/config/settings/base.py",
+        "sha256": "703a12fb4f39b416db8ad2fc4c85cf29d5a4de2309616c4872c3bcbb28450c10"
+      },
+      {
+        "archivo": "docs/politicas-de-acceso.md",
+        "sha256": "fa9816545197275ffdf0c767e8df068f954be144171cebc01956d8287cea7634"
+      },
+      {
+        "archivo": "docs/seguimiento.md",
+        "sha256": "5e951c3fbd4aa42011a81bcca9f76777832c04ade22f6b5417b28e40deb4cf29"
+      },
+      {
+        "archivo": "scripts/comprobar_proyecto.py",
+        "sha256": "857642a5777cb20064d0609d5f658cf6d771db2dd86a5922bc139b89836b6166"
+      }
+    ]
+  },
+  "siguiente": "SP03-T07: habilitar autoridad inicial protegida, aplicando PB03 a operador, ámbito y respaldo"
+}

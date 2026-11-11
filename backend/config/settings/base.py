@@ -133,3 +133,8 @@ EMAIL_CONFIRMATION_DOMAIN_PROCEDURE = env_string("EMAIL_CONFIRMATION_DOMAIN_PROC
 PASSWORD_RESET_SIGNING_KEYS = {"v1": SECRET_KEY}
 PASSWORD_RESET_ACTIVE_KEY_VERSION = "v1"
 PASSWORD_RESET_PUBLIC_ORIGIN = env_string("PASSWORD_RESET_PUBLIC_ORIGIN")
+
+# Adopción del procedimiento manual y UUID de concesiones raíz confiadas.
+# Vacío por defecto; no crea facultades por título, correo o banderas técnicas.
+RECOVERY_PROCEDURE = env_string("RECOVERY_PROCEDURE")
+RECOVERY_TRUSTED_ROOT_IDS = env_list("RECOVERY_TRUSTED_ROOT_IDS")

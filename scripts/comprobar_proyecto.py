@@ -44,6 +44,7 @@ def isolated_environment():
         "POSTGRES_",
         "EMAIL_",
         "PASSWORD_RESET_",
+        "RECOVERY_",
         "PYTEST_",
         "VITE_",
         "ENTREPARES_",

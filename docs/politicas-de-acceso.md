@@ -84,6 +84,8 @@ Los marcadores siguientes están vacíos por defecto. Son precondiciones técnic
 | PB02/Q13 | Revisión de recuperación excepcional; no bloquea otros caminos de identidad. |
 | PB01/Q07 | Interpretación del bloqueo por acción/contexto y vía propia de revisión operativa antes de aplicarlo. |
 
+Actualización SP03-T06: el promotor adoptó expresamente [DR-SP03-T06-01](decisiones/DR-SP03-T06-01-recuperacion-manual.md) para PB02/Q13. La configuración del despliegue puede declarar esa versión para la recuperación manual; las raíces y concesiones reales siguen requiriendo acreditación explícita. No se modifica el estado histórico de las fuentes ni se aprueban otras condiciones de la tabla.
+
 Una restricción vigente de tipo ban afecta solo a la cuenta, acción exacta y contexto personal/organizacional/both indicados. No se usa coincidencia por prefijos ni comodines. Si falta definir su alcance PB01/Q07, esa operación se deniega indicando la condición; configurado el alcance, se deniega por restricción. Las advertencias, restricciones de otra acción/contexto y medidas vencidas/revocadas no bloquean esa acción.
 
 La lectura pública no recibe un bloqueo global que no se haya acordado. La consulta de la medida propia y la petición de revisión se evalúan antes de restricciones, incluso ante hechos sintéticos que intenten restringirlas. Esto no habilita todavía el procedimiento real de revisión ni permite aplicar un bloqueo antes de que funcione. PB04, decisiones de expedientes, retirada de respaldos, RF45/RF59 y otras condiciones de cada operación conservan su validación funcional pendiente; no se cierran al configurar un marcador.
