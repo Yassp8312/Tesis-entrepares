@@ -138,3 +138,7 @@ PASSWORD_RESET_PUBLIC_ORIGIN = env_string("PASSWORD_RESET_PUBLIC_ORIGIN")
 # Vacío por defecto; no crea facultades por título, correo o banderas técnicas.
 RECOVERY_PROCEDURE = env_string("RECOVERY_PROCEDURE")
 RECOVERY_TRUSTED_ROOT_IDS = env_list("RECOVERY_TRUSTED_ROOT_IDS")
+
+# SYS03: ruta absoluta a registro privado y huella de sus bytes aprobados.
+INITIAL_AUTHORITY_MANIFEST = env_string("INITIAL_AUTHORITY_MANIFEST")
+INITIAL_AUTHORITY_SHA256 = env_string("INITIAL_AUTHORITY_SHA256")

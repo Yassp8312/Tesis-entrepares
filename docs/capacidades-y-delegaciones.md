@@ -41,6 +41,8 @@ Las reglas que dependen de ahora se evaluarán al operar, conforme a DL20. La ba
 
 T32 no se carga con capacidades reales ni se crean concesiones en desarrollo. Poblar ese catálogo no concede permiso. M08 conserva la separación respecto a verificación personal, representación de organizaciones y restricciones de moderación; una concesión aislada no evita esas condiciones. La habilitación inicial protegida SYS03 y las políticas PB03/Q05/Q11 mantienen sus condiciones; API089–API091 se implementarán en sus incrementos. No se infiere autoridad de `is_staff` ni se aceptan `bootstrap` o `administrative` desde una entrada pública por implementar estas tablas.
 
+Actualización SP03-T07: [Autoridad inicial protegida](autoridad-inicial.md) incorpora el comando SYS03 con registro privado fijado, operador autenticado, ámbito, referencia de respaldo y auditoría atómica. Su configuración sigue vacía por defecto y desarrollo no recibe designaciones reales. No modifica la política de delegabilidad existente ni resuelve por inferencia las demás condiciones de PB03/Q05/Q11.
+
 La trazabilidad es **WI05, M08, T32/T33, DL15/DL20, RNF12 y VD18 parcial**. SP02-T12 deberá conservar la FK compuesta de procedencia al consolidar las restantes.
 
 ## Comprobar y aplicar

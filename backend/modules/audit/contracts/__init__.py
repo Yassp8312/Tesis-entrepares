@@ -68,11 +68,21 @@ class AuditProjection:
     status: AuditState | None = None
     related_resource_id: UUID | None = None
     revision: int | None = None
+    authorization_id: UUID | None = None
+    authorization_sha256: str | None = field(default=None, repr=False)
 
     def __post_init__(self):
         if self.status is not None and type(self.status) is not AuditState:
             raise TypeError("El estado de auditoría debe proceder del catálogo cerrado.")
         require_uuid(self.related_resource_id, optional=True)
+        require_uuid(self.authorization_id, optional=True)
+        if (self.authorization_id is None) != (self.authorization_sha256 is None):
+            raise ValueError("La procedencia de autorización requiere referencia y huella.")
+        if self.authorization_sha256 is not None and (
+            type(self.authorization_sha256) is not str
+            or re.fullmatch(r"[0-9a-f]{64}", self.authorization_sha256) is None
+        ):
+            raise ValueError("La autorización requiere una huella SHA256 válida.")
         if self.revision is not None and (
             type(self.revision) is not int or not 0 <= self.revision <= 2_147_483_647
         ):
@@ -87,6 +97,9 @@ class AuditProjection:
             result["related_resource_id"] = str(self.related_resource_id)
         if self.revision is not None:
             result["revision"] = self.revision
+        if self.authorization_id is not None:
+            result["authorization_id"] = str(self.authorization_id)
+            result["authorization_sha256"] = self.authorization_sha256
         return result
 
 

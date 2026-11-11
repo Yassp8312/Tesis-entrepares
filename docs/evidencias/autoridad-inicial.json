@@ -1,0 +1,383 @@
+{
+  "tarea": "SP03-T07",
+  "fecha_cliente": "2026-11-11",
+  "estado": "Completada; SP03 abierto 7/13",
+  "base_git": "74382c9e3176d61488a063e720e3ae3af192d707",
+  "trazabilidad": {
+    "SYS": [
+      "SYS03"
+    ],
+    "WI": [
+      "WI01",
+      "WI08",
+      "WI09"
+    ],
+    "modulos": [
+      "M01",
+      "M03",
+      "M08",
+      "M10"
+    ],
+    "aporte_parcial": [
+      "AT01",
+      "AT06",
+      "AT18"
+    ],
+    "RNF": [
+      "RNF01",
+      "RNF03",
+      "RNF06",
+      "RNF14"
+    ],
+    "condicion": "PB03: cada designación debe identificar operador, ámbito y respaldo; no se acredita autoridad real por este incremento"
+  },
+  "decision": "DA06-E02-autoridad-inicial: registro privado fijado, operador autenticado, concesión exacta y auditoría atómica",
+  "funciones": [
+    "Comando bootstrap_authority sin endpoint HTTP; solo selecciona el UUID de una designación del registro revisado del servidor",
+    "Registro JSON UTF-8 cerrado y acotado, ruta absoluta y SHA256 configuradas, claves repetidas/ambiguas rechazadas",
+    "Contraseña nativa del operador mediante getpass sin eco y sin argumento de contraseña; falta de lectura protegida cierra la operación",
+    "Cuentas activas existentes y ámbito global o académico; ámbito académico de institución curada con ascendencia válida",
+    "Catálogo de gobierno explícito, delegación deshabilitada al crear, sin modificar políticas existentes",
+    "Concesión bootstrap exacta e idempotente; repetición autenticada añade auditoría sin refrescar ventana o adoptar una fila ajena",
+    "Auditoría tipada añade únicamente referencia UUID de evidencia y digest canónico emparejados, sin documentos/contraseñas/correos",
+    "M01/M03/M08/M10 coordinados en atomic, incluido rehash nativo; errores y rollback exterior revierten todo",
+    "Creación de raíz separada de confianza explícita del consumidor; integración con recuperación T06 comprobada"
+  ],
+  "limites": [
+    "No se designa operador, destinatario o respaldo real en desarrollo; activación vacía por defecto",
+    "Referencias UUID y hashes no certifican la veracidad institucional del procedimiento o documento externo; conservar registro privado y versiones aprobadas",
+    "No se infiere autoridad de is_staff/is_superuser, correo, representación o verificación personal",
+    "No resuelve por inferencia PB03 de dominios, Q05 de investigador, condiciones de moderación/destacados o acceso a tipos de auditoría",
+    "Sin cambios de modelos, migraciones, dependencias, fuentes originales o datos reales; sin sesiones web o efectos externos",
+    "Gestión de delegaciones y sustitución/cierre de concesiones continúan en SP05; no se reabren raíces cerradas por esta vía",
+    "No se repite la suite PostgreSQL completa: regresión afectada 241 casos y caso adicional dirigido de catálogo con cuentas disjuntas",
+    "No se acreditan resultados de piloto o carga nacional"
+  ],
+  "comprobaciones": {
+    "dirigidas": {
+      "total_casos_distintos": 242,
+      "nuevas": 76,
+      "por_clase_nueva": {
+        "backend.application.tests.test_bootstrap_postgresql": 39,
+        "backend.application.tests.test_bootstrap": 37
+      },
+      "junit_privados": [
+        ".cache/sp03-t07/final.xml",
+        ".cache/sp03-t07/catalog.xml"
+      ],
+      "regresion_principal": 241,
+      "catalogo_adicional": 1,
+      "primera_integracion_correctas": 26
+    },
+    "general_sin_base": {
+      "informe_privado": ".cache/comprobaciones/20261111T233341Z-c941e219/informe.json",
+      "pruebas": {
+        "python": {
+          "tests": 737,
+          "failed": 0,
+          "skipped": 0
+        },
+        "frontend": {
+          "tests": 91,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "etapas": [
+        {
+          "name": "version-node",
+          "exit_code": 0,
+          "seconds": 0.052
+        },
+        {
+          "name": "version-npm",
+          "exit_code": 0,
+          "seconds": 0.34
+        },
+        {
+          "name": "version-uv",
+          "exit_code": 0,
+          "seconds": 0.028
+        },
+        {
+          "name": "arquitectura",
+          "exit_code": 0,
+          "seconds": 0.72
+        },
+        {
+          "name": "bloqueo-python",
+          "exit_code": 0,
+          "seconds": 0.032
+        },
+        {
+          "name": "compatibilidad-python",
+          "exit_code": 0,
+          "seconds": 0.048
+        },
+        {
+          "name": "dependencias-python",
+          "exit_code": 0,
+          "seconds": 1.76
+        },
+        {
+          "name": "analisis-python",
+          "exit_code": 0,
+          "seconds": 0.215
+        },
+        {
+          "name": "formato-python",
+          "exit_code": 0,
+          "seconds": 0.253
+        },
+        {
+          "name": "pruebas-python",
+          "exit_code": 0,
+          "seconds": 34.214
+        },
+        {
+          "name": "dependencias-node",
+          "exit_code": 0,
+          "seconds": 2.924
+        },
+        {
+          "name": "muestra-vue",
+          "exit_code": 0,
+          "seconds": 2.796
+        },
+        {
+          "name": "pruebas-vue",
+          "exit_code": 0,
+          "seconds": 1.959
+        },
+        {
+          "name": "tipos-y-build-vue",
+          "exit_code": 0,
+          "seconds": 5.616
+        },
+        {
+          "name": "preparar-web",
+          "exit_code": 0,
+          "seconds": 0.639
+        },
+        {
+          "name": "django-check",
+          "exit_code": 0,
+          "seconds": 3.144
+        },
+        {
+          "name": "collectstatic",
+          "exit_code": 0,
+          "seconds": 2.469
+        }
+      ]
+    },
+    "carreras_observadas": [
+      "misma designación",
+      "primer rollback",
+      "distinto UUID en misma posición",
+      "destinatario inactivo",
+      "cambio de contraseña del operador",
+      "vencimiento durante espera",
+      "retirada de curación institucional",
+      "primera inserción del catálogo por cuentas disjuntas"
+    ],
+    "fallos_y_reversion": [
+      "después de concesión",
+      "después de auditoría",
+      "atomic exterior",
+      "vencimiento durante comprobación de contraseña",
+      "rehash revertido si falla auditoría"
+    ],
+    "comprobaciones_adicionales": [
+      "makemigrations --check --dry-run",
+      "check --database default --fail-level WARNING",
+      "migrate --check",
+      "Ruff/formato final"
+    ]
+  },
+  "proveniencia": {
+    "fuentes_intactas": [
+      {
+        "archivo": "DSRM/03 - Diseno y desarrollo/07 - Arquitectura de la solucion/Registro de arquitectura.json",
+        "sha256": "c45eb8f21ad084f72996287688c3c29b2a375a77e553c7f69017dd3cfa125f4b",
+        "version_declarada": "2026-10-29 arquitectura v1"
+      },
+      {
+        "archivo": "DSRM/03 - Diseno y desarrollo/08 - Modelo logico de datos/Diccionario logico de datos.json",
+        "sha256": "94ce2f274e5b2ebe38b95941a839e102800833cb357d5e2b08d1949ebef59132",
+        "version_declarada": "2026-10-29 logico v1"
+      },
+      {
+        "archivo": "DSRM/03 - Diseno y desarrollo/09 - Contratos de API/Registro de contratos API.json",
+        "sha256": "aefa4713471fda3aeab7befd0149b79f6a18f96b3ceda78054abded32a948b05",
+        "version_declarada": "2026-10-29 API diseño 1"
+      },
+      {
+        "archivo": "DSRM/03 - Diseno y desarrollo/09 - Contratos de API/openapi.json",
+        "sha256": "aab95f98cbdc4451e003280021bf23938790fc20d7793ce0a3fa43670a10494d",
+        "version_declarada": null
+      },
+      {
+        "archivo": "DSRM/03 - Diseno y desarrollo/04 - Matriz de permisos/Matriz de permisos para revision.json",
+        "sha256": "66edb90ce00fc19c815775afb2e93d6c2766a62ba2ced3f77196099ec907411e",
+        "version_declarada": "2026-10-29"
+      },
+      {
+        "archivo": "DSRM/03 - Diseno y desarrollo/06 - Validacion de requisitos/Registro de validacion de requisitos.json",
+        "sha256": "6fd181ba6d623883c1e7ae59a29d38bdd9f9d903c26abc4a307dc33bef441467",
+        "version_declarada": "2026-10-29 v1"
+      },
+      {
+        "archivo": "DSRM/03 - Diseno y desarrollo/05 - Planificacion de iteraciones/Desglose por sprints/Plan de sprints y tareas.json",
+        "sha256": "3b3252ba77bcf64621b290cb1f4387b029e2b28b6f1959c38ae627376b562d9a",
+        "version_declarada": "2026-10-29 desglose v1"
+      }
+    ],
+    "bloqueos_sin_cambios": {
+      "uv.lock": "e45db5ed8ea4c9b42a5b2e46e82a556ff24bf00b4f9584062f891eea87119609",
+      "frontend/package-lock.json": "7c644d40a66d6583b22c59aec9e061dbf5f726a16147e7b44761526789bcc2a8"
+    },
+    "desarrollo_sin_cambios": {
+      "tables": 45,
+      "views": 4,
+      "composite_fks": 7,
+      "databases": [
+        "entrepares_development",
+        "entrepares_test"
+      ],
+      "rows": {
+        "identity_account": 0,
+        "identity_email_challenge": 0,
+        "identity_recovery_request": 0,
+        "profiles_profile": 0,
+        "profiles_education": 0,
+        "profiles_contact": 0,
+        "profiles_merit": 0,
+        "academics_institution": 0,
+        "academics_scope": 0,
+        "academics_discipline": 0,
+        "academics_domain": 0,
+        "academics_personal_verification": 0,
+        "academics_researcher_request": 0,
+        "academics_researcher_award": 0,
+        "organizations_organization": 0,
+        "organizations_verification": 0,
+        "organizations_representation": 0,
+        "opportunities_opportunity": 0,
+        "opportunities_lifecycle_event": 0,
+        "opportunities_need": 0,
+        "opportunities_funding": 0,
+        "opportunities_contact": 0,
+        "publications_publication": 0,
+        "publications_event_detail": 0,
+        "publications_highlight": 0,
+        "moderation_report": 0,
+        "moderation_decision": 0,
+        "moderation_measure": 0,
+        "moderation_restriction": 0,
+        "moderation_review_request": 0,
+        "moderation_review_decision": 0,
+        "access_capability": 0,
+        "access_grant": 0,
+        "notifications_notice": 0,
+        "notifications_outbox": 0,
+        "notifications_delivery_attempt": 0,
+        "audit_event": 0
+      }
+    },
+    "migraciones": 31,
+    "estado_privado_antes": ".cache/sp03-t07/antes.json",
+    "estado_privado_despues": ".cache/sp03-t07/despues.json",
+    "artefactos": [
+      {
+        "archivo": "backend/application/bootstrap.py",
+        "sha256": "3027002a3c79a53e83d984ef99758dc5b79d8986fd266bda92e67f3802b4339f"
+      },
+      {
+        "archivo": "backend/application/tests/test_bootstrap.py",
+        "sha256": "c19be69c8d527dbac65b5377014b89b87def64cf3da4b340d7852470cbd758c4"
+      },
+      {
+        "archivo": "backend/application/tests/test_bootstrap_postgresql.py",
+        "sha256": "0da025c0e9569f57d454c7a055c672053fd62e2ba68e7d5182c3bb1b8e539e2a"
+      },
+      {
+        "archivo": "backend/config/bootstrap.py",
+        "sha256": "d0a79decac3dd32a64459476724ed3adc018bbb9363ed9d7bd0d6127f12fe256"
+      },
+      {
+        "archivo": "backend/modules/academics/selectors/bootstrap.py",
+        "sha256": "98e52b911c8030e15afdd69adebfeed81d65c0e1155052cc49ee80ec078e9944"
+      },
+      {
+        "archivo": "backend/modules/access/commands/bootstrap.py",
+        "sha256": "5f409f229071051a85d3ed1c37865b7d7fa7733eb84de13986e5f1fb690f125c"
+      },
+      {
+        "archivo": "backend/modules/access/contracts/bootstrap.py",
+        "sha256": "f90394d7963bbe7493c8f8920efaa97845e910ab0c4de6667dc099739de3188b"
+      },
+      {
+        "archivo": "backend/modules/access/management/__init__.py",
+        "sha256": "f3a6873e19d8b38e1a6f61d878041080193126be0ecf0436cc22a4fd7f30d8ce"
+      },
+      {
+        "archivo": "backend/modules/access/management/commands/__init__.py",
+        "sha256": "ee93cfc3f5fe1d23711972d352d18908e94af81e45d817b9a33601102a19eae6"
+      },
+      {
+        "archivo": "backend/modules/access/management/commands/bootstrap_authority.py",
+        "sha256": "c08c354f5b4e4519e7ae588932816e8c879bc6e24a96458aee63d99e8f507c8d"
+      },
+      {
+        "archivo": "backend/modules/audit/selectors/bootstrap.py",
+        "sha256": "590fef220a54df923e9caaef92698704f3e3bcc4e9ea125800c43c31f5ae7788"
+      },
+      {
+        "archivo": "backend/modules/identity/commands/bootstrap.py",
+        "sha256": "e853b24c34ff50d49b2f949cbec6cc9843c2ac31edaca938d68875d88936dd6e"
+      },
+      {
+        "archivo": "docs/autoridad-inicial.md",
+        "sha256": "179542739183794b0651a4ac5fdb74f2b14045e89d3274a5d6afc5d54d13dbcb"
+      },
+      {
+        "archivo": "docs/decisiones/DA06-E02-autoridad-inicial.md",
+        "sha256": "9f88aba153b63f007bf50d8c8e023aa08b0d55fe742b103a47bebe1dd3cb912d"
+      },
+      {
+        "archivo": ".env.example",
+        "sha256": "7b3548ba46057de48356a5950a4b4daf4bb0a8e7ca9997baf82928d07f657af4"
+      },
+      {
+        "archivo": "README.md",
+        "sha256": "049e8a126d874f605fb8b631e154446f5fb8e08728865c526f335f4487c300a5"
+      },
+      {
+        "archivo": "backend/config/settings/base.py",
+        "sha256": "9839be6111ebc2f4a518544df5b18eca7994a0f3e0343834a4b9a28788a73c05"
+      },
+      {
+        "archivo": "backend/modules/audit/contracts/__init__.py",
+        "sha256": "d36c755571df80b279868acb117f1ab77c1d376dd63ce37353b3112fc5d0a8af"
+      },
+      {
+        "archivo": "docs/auditoria-minima.md",
+        "sha256": "c6c08a2c9d73104db64bdd184c771530e23e0a4133eae8f687d822384a347efc"
+      },
+      {
+        "archivo": "docs/capacidades-y-delegaciones.md",
+        "sha256": "3a7fa5405e311002cb5bc151c9e646fd584a4130a83fff6a728b5c856475cced"
+      },
+      {
+        "archivo": "docs/seguimiento.md",
+        "sha256": "bf260efcbbc5a593501ed00733e4230aeda19386c9f5ec227e55c13c95bcf93c"
+      },
+      {
+        "archivo": "scripts/comprobar_proyecto.py",
+        "sha256": "886e3ecd93ebc928010be0cbb34f9234e145bb3cf77a2096c56283231730317d"
+      }
+    ]
+  },
+  "siguiente": "SP03-T08: consultar derechos propios; API011 /me/access/ con hechos actuales"
+}
