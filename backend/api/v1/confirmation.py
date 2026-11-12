@@ -1,4 +1,4 @@
-"""Adaptadores API006/007, cerrados hasta los límites compartidos de SP03-T09."""
+"""Bases API006/007 cerradas; identity_routes añade permisos y límites compartidos."""
 
 from dataclasses import asdict
 

@@ -178,7 +178,7 @@ def test_routes_stay_closed_and_production_does_not_publish_them_before_limits(
         (REQUEST, {"email": source[0].email}),
         (CONSUME, {"token": source[2], "new_password": NEW_PASSWORD}),
     ]:
-        problem(post(browser, url, body, **headers), "NOT_FOUND", 404)
+        problem(post(browser, url, body), "CSRF_FAILED", 403)
 
 
 @pytest.mark.parametrize(

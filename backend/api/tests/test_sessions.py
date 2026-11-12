@@ -82,9 +82,10 @@ def test_only_post_to_an_implemented_session_mutator_gets_the_outer_transaction(
     settings.ROOT_URLCONF = "config.urls"
     factory = RequestFactory()
     assert is_session_mutation(factory.post("/api/v1/auth/logout/"))
+    assert is_session_mutation(factory.post("/api/v1/auth/login/"))
     for request in [
         factory.get("/api/v1/auth/logout/"),
-        factory.post("/api/v1/auth/login/"),
+        factory.get("/api/v1/auth/login/"),
         factory.get("/api/v1/auth/csrf/"),
         factory.get("/api/v1/me/"),
         factory.post("/api/v1/not-implemented/"),

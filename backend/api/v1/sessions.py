@@ -1,4 +1,4 @@
-"""API001/003/004/005; el login permanece cerrado hasta límites SP03-T09."""
+"""API001/003/004/005; identity_routes publica el login con admisión compartida."""
 
 from django.middleware.csrf import get_token
 from rest_framework import serializers
@@ -57,8 +57,8 @@ class LoginInput(RegisterInput):
 
 
 class LoginView(JSONAPIView):
-    # Conserva la denegación predeterminada; habilitación anónima solo en pruebas
-    # hasta configurar los límites compartidos, sin cambiar la semántica del caso.
+    # Conserva la denegación predeterminada; la variante de identity_routes
+    # añade acceso anónimo y límites sin cambiar la semántica de la sesión.
     input_serializer_class = LoginInput
     authentication_classes = []
     session_mutation = True

@@ -1,0 +1,495 @@
+{
+  "tarea": "SP03-T09",
+  "fecha_cliente": "2026-11-11",
+  "estado": "Completada; SP03 abierto 9/13",
+  "base_git": "8df5a1d1f769b698133202f83d8d24c19f5c5515",
+  "trazabilidad": {
+    "WI": [
+      "WI07",
+      "WI09"
+    ],
+    "modulos": [
+      "M01"
+    ],
+    "aporte_parcial": [
+      "AT02",
+      "AT18",
+      "CT10"
+    ],
+    "RNF": [
+      "RNF02",
+      "RNF04",
+      "RNF14"
+    ],
+    "tabla_tecnica_fuera_T01_T37": "identity_rate_bucket"
+  },
+  "decision": "DA06-E04-limites-identidad",
+  "funciones": [
+    "Contadores PostgreSQL HMAC compartidos entre procesos con conexión y transacción independientes del caso de identidad",
+    "Fase conjunta red global/operación antes de autenticación/JSON y fase de sujeto después de permisos/validación",
+    "Los cargos admitidos sobreviven a fallos y rollback de negocio; una fase denegada no deja incrementos parciales o expiración prorrogada",
+    "Upsert con bloqueo continuo frente a limpieza, claves ordenadas, reloj después de esperar, lock_timeout 2s y statement_timeout 4s",
+    "429 con Retry-After y errores comunes sin credenciales, contactos completos o referencias del contador",
+    "64 KiB máximos de cuerpo en los POST limitados antes de la autenticación DRF y análisis JSON",
+    "Origen directo por defecto, XFF solo tras proxies CIDR explícitos, IPv4 normalizada e IPv6 agrupada por /64",
+    "Reglas positivas cerradas y secreto común configurable; HMAC por finalidad sin IP/correo/token en claro en la tabla",
+    "Limpieza por lotes de vencidos hace más de una hora, sin esperar filas bloqueadas ni imprimir valores privados",
+    "Publicación de variantes protegidas de T02-T06, revisión manual con sesión nativa y autorización vigente; bases conservan denegación predeterminada",
+    "Registro con origen y firmante configurados, usando la versión activa de clave; salida y consultas propias disponibles ante agotamiento"
+  ],
+  "limites": [
+    "Cuotas técnicas iniciales pendientes de ajuste con mediciones del despliegue/piloto; NAT puede compartir presupuesto",
+    "La protección no sustituye autorización o defensa completa contra denegación de servicio y no acredita capacidad de carga nacional",
+    "Base, secreto y reglas deben coincidir entre procesos; rotar el secreto reinicia referencias y presupuestos posteriores",
+    "Las solicitudes por correo compartido pueden agotarse temporalmente por terceros; login usa par origen/correo",
+    "HMAC es seudonimización; la tabla y el secreto requieren protección; no se afirma anonimato absoluto",
+    "Las filas vencidas no limitan pero su borrado físico requiere programar el comando de limpieza en despliegue",
+    "Políticas institucionales y configuración de cada operación siguen vigentes; sin designaciones o comprobaciones humanas ficticias",
+    "Interfaz aún sin conectar, tarea SP03-T10; sin SMTP externo, datos reales o resultados del piloto",
+    "No se repitió toda la suite PostgreSQL; se ejecutaron 230 casos afectados y el flujo general sin base"
+  ],
+  "comprobaciones": {
+    "dirigidas": {
+      "junit_privado": ".cache/sp03-t09/final2.xml",
+      "total": 230,
+      "nuevas": 60,
+      "por_clase_nueva": {
+        "backend.application.tests.test_attempt_limits_postgresql": 13,
+        "backend.api.tests.test_identity_limits_postgresql": 17,
+        "backend.application.tests.test_attempt_limits": 30
+      },
+      "segundos": 352.54,
+      "ensayos_previos": "55 dirigidas correctas antes de añadir login correcto e integridad. Se corrigieron una importación faltante de test y expectativas históricas de rutas/login; Regresión inicial 229 correcta antes del ajuste del upsert frente a limpieza; se añade la carrera y se repite la versión final con 230."
+    },
+    "general_sin_base": {
+      "informe_privado": ".cache/comprobaciones/20261112T040500Z-e4aec870/informe.json",
+      "pruebas": {
+        "python": {
+          "tests": 794,
+          "failed": 0,
+          "skipped": 0
+        },
+        "frontend": {
+          "tests": 91,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "etapas": [
+        {
+          "name": "version-node",
+          "exit_code": 0,
+          "seconds": 0.073
+        },
+        {
+          "name": "version-npm",
+          "exit_code": 0,
+          "seconds": 1.583
+        },
+        {
+          "name": "version-uv",
+          "exit_code": 0,
+          "seconds": 0.039
+        },
+        {
+          "name": "arquitectura",
+          "exit_code": 0,
+          "seconds": 0.615
+        },
+        {
+          "name": "bloqueo-python",
+          "exit_code": 0,
+          "seconds": 0.043
+        },
+        {
+          "name": "compatibilidad-python",
+          "exit_code": 0,
+          "seconds": 0.425
+        },
+        {
+          "name": "dependencias-python",
+          "exit_code": 0,
+          "seconds": 2.43
+        },
+        {
+          "name": "analisis-python",
+          "exit_code": 0,
+          "seconds": 0.231
+        },
+        {
+          "name": "formato-python",
+          "exit_code": 0,
+          "seconds": 0.278
+        },
+        {
+          "name": "pruebas-python",
+          "exit_code": 0,
+          "seconds": 59.318
+        },
+        {
+          "name": "dependencias-node",
+          "exit_code": 0,
+          "seconds": 7.925
+        },
+        {
+          "name": "muestra-vue",
+          "exit_code": 0,
+          "seconds": 5.513
+        },
+        {
+          "name": "pruebas-vue",
+          "exit_code": 0,
+          "seconds": 2.019
+        },
+        {
+          "name": "tipos-y-build-vue",
+          "exit_code": 0,
+          "seconds": 7.207
+        },
+        {
+          "name": "preparar-web",
+          "exit_code": 0,
+          "seconds": 0.753
+        },
+        {
+          "name": "django-check",
+          "exit_code": 0,
+          "seconds": 2.944
+        },
+        {
+          "name": "collectstatic",
+          "exit_code": 0,
+          "seconds": 3.05
+        }
+      ]
+    },
+    "concurrencia": [
+      "Ocho conexiones admiten exactamente tres solicitudes para presupuesto tres",
+      "Dos PID HTTP distintos suman dos admisiones 403 de credencial inválida y cuatro 429, sin exceder presupuesto dos",
+      "Reloj PostgreSQL después de bloqueo observado: admite al vencer la ventana durante espera",
+      "La limpieza desde otra conexión omite la fila vencida reservada por upsert antes de renovar su ventana"
+    ],
+    "migraciones": {
+      "informe_privado": ".cache/sp03-t09/migraciones.json",
+      "sha256": "b47c53b0948f855cec5c8c25585df07cdd80cad220be39155b400fc93601f2a7",
+      "installed": {
+        "matched": true,
+        "counts": {
+          "tables": 37,
+          "fields": 345,
+          "foreign_keys": 85,
+          "checks": 143,
+          "views": 4,
+          "infrastructure_tables": 9,
+          "primary_keys": 37,
+          "composite_foreign_keys": 7,
+          "unique_constraints": 19,
+          "indexes": 153
+        },
+        "business_rows_before_corpus": 0,
+        "predicate_cases": 8568
+      },
+      "second_application_unchanged": true,
+      "reverse_all": {
+        "inventory": {
+          "tables": [
+            "django_migrations"
+          ],
+          "views": []
+        },
+        "applied_migrations": 0
+      },
+      "reapply": {
+        "matched": true,
+        "counts": {
+          "tables": 37,
+          "fields": 345,
+          "foreign_keys": 85,
+          "checks": 143,
+          "views": 4,
+          "infrastructure_tables": 9,
+          "primary_keys": 37,
+          "composite_foreign_keys": 7,
+          "unique_constraints": 19,
+          "indexes": 153
+        }
+      },
+      "temporary_database_removed": true
+    },
+    "controles_adicionales": [
+      "migrate --plan: solo identity.0003",
+      "migrate --noinput correcto",
+      "makemigrations --check --dry-run sin cambios",
+      "check --database default --fail-level WARNING correcto",
+      "Ruff/formato final: 289 archivos",
+      "Arquitectura final: 146 fuentes, cero infracciones",
+      "git diff --check"
+    ],
+    "solapamiento": "Los 30 casos sin base nuevos están tanto en el dirigido como en los 794 del flujo general; no se suman como casos distintos."
+  },
+  "proveniencia": {
+    "fuentes_intactas": [
+      {
+        "archivo": "DSRM/03 - Diseno y desarrollo/07 - Arquitectura de la solucion/Registro de arquitectura.json",
+        "sha256": "c45eb8f21ad084f72996287688c3c29b2a375a77e553c7f69017dd3cfa125f4b",
+        "version_declarada": "2026-10-29 arquitectura v1"
+      },
+      {
+        "archivo": "DSRM/03 - Diseno y desarrollo/08 - Modelo logico de datos/Diccionario logico de datos.json",
+        "sha256": "94ce2f274e5b2ebe38b95941a839e102800833cb357d5e2b08d1949ebef59132",
+        "version_declarada": "2026-10-29 logico v1"
+      },
+      {
+        "archivo": "DSRM/03 - Diseno y desarrollo/09 - Contratos de API/Registro de contratos API.json",
+        "sha256": "aefa4713471fda3aeab7befd0149b79f6a18f96b3ceda78054abded32a948b05",
+        "version_declarada": "2026-10-29 API diseño 1"
+      },
+      {
+        "archivo": "DSRM/03 - Diseno y desarrollo/09 - Contratos de API/openapi.json",
+        "sha256": "aab95f98cbdc4451e003280021bf23938790fc20d7793ce0a3fa43670a10494d",
+        "version_declarada": null
+      },
+      {
+        "archivo": "DSRM/03 - Diseno y desarrollo/04 - Matriz de permisos/Matriz de permisos para revision.json",
+        "sha256": "66edb90ce00fc19c815775afb2e93d6c2766a62ba2ced3f77196099ec907411e",
+        "version_declarada": "2026-10-29"
+      },
+      {
+        "archivo": "DSRM/03 - Diseno y desarrollo/06 - Validacion de requisitos/Registro de validacion de requisitos.json",
+        "sha256": "6fd181ba6d623883c1e7ae59a29d38bdd9f9d903c26abc4a307dc33bef441467",
+        "version_declarada": "2026-10-29 v1"
+      },
+      {
+        "archivo": "DSRM/03 - Diseno y desarrollo/05 - Planificacion de iteraciones/Desglose por sprints/Plan de sprints y tareas.json",
+        "sha256": "3b3252ba77bcf64621b290cb1f4387b029e2b28b6f1959c38ae627376b562d9a",
+        "version_declarada": "2026-10-29 desglose v1"
+      }
+    ],
+    "bloqueos_sin_cambios": {
+      "uv.lock": "e45db5ed8ea4c9b42a5b2e46e82a556ff24bf00b4f9584062f891eea87119609",
+      "frontend/package-lock.json": "7c644d40a66d6583b22c59aec9e061dbf5f726a16147e7b44761526789bcc2a8"
+    },
+    "desarrollo": {
+      "tablas_antes": 45,
+      "tablas_despues": 46,
+      "migraciones_antes": 31,
+      "migraciones_despues": 32,
+      "nueva_migracion": "identity.0003_identity_rate_bucket",
+      "fechas_anteriores_intactas": true,
+      "views": 4,
+      "composite_fks": 7,
+      "databases": [
+        "entrepares_development",
+        "entrepares_test"
+      ],
+      "rows": {
+        "identity_account": 0,
+        "identity_email_challenge": 0,
+        "identity_recovery_request": 0,
+        "profiles_profile": 0,
+        "profiles_education": 0,
+        "profiles_contact": 0,
+        "profiles_merit": 0,
+        "academics_institution": 0,
+        "academics_scope": 0,
+        "academics_discipline": 0,
+        "academics_domain": 0,
+        "academics_personal_verification": 0,
+        "academics_researcher_request": 0,
+        "academics_researcher_award": 0,
+        "organizations_organization": 0,
+        "organizations_verification": 0,
+        "organizations_representation": 0,
+        "opportunities_opportunity": 0,
+        "opportunities_lifecycle_event": 0,
+        "opportunities_need": 0,
+        "opportunities_funding": 0,
+        "opportunities_contact": 0,
+        "publications_publication": 0,
+        "publications_event_detail": 0,
+        "publications_highlight": 0,
+        "moderation_report": 0,
+        "moderation_decision": 0,
+        "moderation_measure": 0,
+        "moderation_restriction": 0,
+        "moderation_review_request": 0,
+        "moderation_review_decision": 0,
+        "access_capability": 0,
+        "access_grant": 0,
+        "notifications_notice": 0,
+        "notifications_outbox": 0,
+        "notifications_delivery_attempt": 0,
+        "audit_event": 0
+      }
+    },
+    "estado_privado_antes": ".cache/sp03-t09/antes.json",
+    "estado_privado_despues": ".cache/sp03-t09/despues.json",
+    "artefactos": [
+      {
+        "archivo": ".env.example",
+        "sha256": "f93e552c3404ac6663caf222988c9aa7b50060851f8a63121f353a373a8a6c84"
+      },
+      {
+        "archivo": "README.md",
+        "sha256": "7e99ffda342227a13fefff953f096891c545d5383380c3f64989f6470d1d375a"
+      },
+      {
+        "archivo": "backend/api/identity_limits.py",
+        "sha256": "1b92ecdad33056c9bb3bf301394e09dd68ca2d8a80d9e9d90bb5fe0979bb09bf"
+      },
+      {
+        "archivo": "backend/api/tests/test_confirmation_postgresql.py",
+        "sha256": "302c3548157c7beaa84baaa536d610adc8da4313f39f6c62c8de61224e1d0133"
+      },
+      {
+        "archivo": "backend/api/tests/test_identity_limits_postgresql.py",
+        "sha256": "6b1e4081f5b3b8aec7a6211ccca1bd4a7f6b116499798f732fdf6e5f1f9d4d12"
+      },
+      {
+        "archivo": "backend/api/tests/test_password_reset_postgresql.py",
+        "sha256": "c0b24457c69f20308140cd6d2613412d3a80e1df5f2fad5381451b95a88ec362"
+      },
+      {
+        "archivo": "backend/api/tests/test_recovery_postgresql.py",
+        "sha256": "0fecc0d082f64e16d7d2d62a186e03b92ab685645175dbc15ceec03e1e6e24cf"
+      },
+      {
+        "archivo": "backend/api/tests/test_registration_postgresql.py",
+        "sha256": "b08b5b0fc907907366d6b599d0f7417f8bdd18d90f22ca648a2fd5bfbce923da"
+      },
+      {
+        "archivo": "backend/api/tests/test_sessions.py",
+        "sha256": "215ab7bfeae9daeb47a8f7ece8ceed1be93780ebd29c1c9b6f35c91fb237ab54"
+      },
+      {
+        "archivo": "backend/api/tests/test_sessions_postgresql.py",
+        "sha256": "e8fb597842759d0c91846d73f81e63e33848e1166f55fb01afeacfe94bb65733"
+      },
+      {
+        "archivo": "backend/api/v1/confirmation.py",
+        "sha256": "2bddd27c73ec3f8c7edae074170f9c05407303254ea1112940e142f706c7edef"
+      },
+      {
+        "archivo": "backend/api/v1/identity.py",
+        "sha256": "cc881cc98a533de4b2baacd0e649c6a1bdb01ad896302007640e46310b63d402"
+      },
+      {
+        "archivo": "backend/api/v1/identity_routes.py",
+        "sha256": "77de54fd458d7b6e736480428fe48ca0fdd777ae08608350da6c8e83c75dd28b"
+      },
+      {
+        "archivo": "backend/api/v1/password_reset.py",
+        "sha256": "58c05038adb0e43cedf6f1e5319c907b881ecf07b2d5a17183d1311f2e0bd992"
+      },
+      {
+        "archivo": "backend/api/v1/recovery.py",
+        "sha256": "aeb49d8cbeebb43f72c16d9ea311bf4feb4e56388077107071549b85f8daa0db"
+      },
+      {
+        "archivo": "backend/api/v1/sessions.py",
+        "sha256": "e464d057e9e5b21dab67fa8967f41aa33f0c8efb9fcf172ff8476965a7b067a6"
+      },
+      {
+        "archivo": "backend/api/v1/urls.py",
+        "sha256": "5a20622cc8d2ff54ef6c3a9c7dac819d984f1fa3f92cff7ec6561a012fdd4fc2"
+      },
+      {
+        "archivo": "backend/api/views.py",
+        "sha256": "ca39f0e15e307ea6f3a92448ade3299781afbdbd4fa177983f99b7103003cff4"
+      },
+      {
+        "archivo": "backend/application/identity/attempt_limits.py",
+        "sha256": "ac1279be232be9f4a95d0d0feb267ee52bfdb6c07a2de74089bf46dad4a23831"
+      },
+      {
+        "archivo": "backend/application/tests/test_attempt_limits.py",
+        "sha256": "f68263ca5b54eb295aa5fbbd6ebf19b0b674d504cdc20021091c52bc4622e0e0"
+      },
+      {
+        "archivo": "backend/application/tests/test_attempt_limits_postgresql.py",
+        "sha256": "34c209fdc684a1ae592757ca1d2e9cfebde1d559aee456b8d309d9e8bd304889"
+      },
+      {
+        "archivo": "backend/config/identity_limits.py",
+        "sha256": "c2dd8d61ad1be2fdfb99fc9e21933f0b1da74e0641dcb8fc267ab3230d55bef6"
+      },
+      {
+        "archivo": "backend/config/settings/base.py",
+        "sha256": "65e77eae0084ad199ffcff041b6ed9008bd4ac498bced1092e93fddc99fbab0a"
+      },
+      {
+        "archivo": "backend/modules/identity/commands/attempt_limits.py",
+        "sha256": "8af2c34e492164b8de1ae208dd7988aa031cd7aa435be5b2ca389d9251e11b7d"
+      },
+      {
+        "archivo": "backend/modules/identity/contracts/attempt_limits.py",
+        "sha256": "0f9e8bf2c2c2b210520c22f1a2e9b8a4007273406ff45bd1b10c049f7570f4d9"
+      },
+      {
+        "archivo": "backend/modules/identity/management/__init__.py",
+        "sha256": "ebc666160eeb7ee216a6ea108a1569c8bc1ffb49020ff26be7e0ea617a56f0bc"
+      },
+      {
+        "archivo": "backend/modules/identity/management/commands/__init__.py",
+        "sha256": "805ef6245dc36ae913063093035885f321c787a61c6ef8fcc02aaf407a751ab9"
+      },
+      {
+        "archivo": "backend/modules/identity/management/commands/prune_identity_limits.py",
+        "sha256": "148142efbcd61e16ee9cea303d4633958ee29f930acdd8ecfbdaa51cba0028f1"
+      },
+      {
+        "archivo": "backend/modules/identity/migrations/0003_identity_rate_bucket.py",
+        "sha256": "e52983cd21441b8b69462a79f1e6d3e31e954108c487d78ed66cf36457746a75"
+      },
+      {
+        "archivo": "backend/modules/identity/models.py",
+        "sha256": "7e1a28f519fafe86ebfae212b9a3c75eb6e179ac5aba5515540650f5fd0c6a8c"
+      },
+      {
+        "archivo": "backend/tests/support/schema.py",
+        "sha256": "5ccdba617feb4d3f06e6bf1b71be2dd1e55265d9c6ba60da381e602c0a8dc242"
+      },
+      {
+        "archivo": "backend/tests/test_schema_postgresql.py",
+        "sha256": "8a62135d99b9ac6e450f7cf5fb9440953ce927c6a8c46485aa22ccc7cadd6b1f"
+      },
+      {
+        "archivo": "docs/confirmacion-correo.md",
+        "sha256": "3468fd94c716f82d04cb772db749625669eb372c10c6300112d4030368a337da"
+      },
+      {
+        "archivo": "docs/decisiones/DA06-E04-limites-identidad.md",
+        "sha256": "7fc62eed0fd8145b4b7fac6788c50f4f95ba05018e6af8a28f53773834815b66"
+      },
+      {
+        "archivo": "docs/limites-identidad.md",
+        "sha256": "7c493e30d1f9ec9cbd792df45d0d0f6ec6910378e1c8cd6fd2b36db28d3ee066"
+      },
+      {
+        "archivo": "docs/recuperacion-manual.md",
+        "sha256": "d8b5b237e8c887a9af18808d707a395fc7690854ab79c89e564f03b2f8b407fb"
+      },
+      {
+        "archivo": "docs/registro-cuentas.md",
+        "sha256": "4b2145cd632e1658f6771fb52644aa99271d8a4cdaf5e8b1ce46ea1d730cf707"
+      },
+      {
+        "archivo": "docs/restablecimiento-contrasena.md",
+        "sha256": "204d29ac39d8d21366fdd44b8db18e714dfc2ea9632de2dafcd4646087457d95"
+      },
+      {
+        "archivo": "docs/seguimiento.md",
+        "sha256": "83b15c39060a0fa4df14d7476db275693b94bde0fa491ccfc600aac917b35208"
+      },
+      {
+        "archivo": "docs/sesion-y-csrf.md",
+        "sha256": "3bb47e08e4bdf14f872ae2b1bd25c7ea0ba8b1832cf08045250beb3df29970a6"
+      },
+      {
+        "archivo": "scripts/comprobar_proyecto.py",
+        "sha256": "73d3f2fe49010db505c00b2750aa60e31acdc2ff42ae2cafbe5683556445dcb4"
+      }
+    ]
+  },
+  "siguiente": "SP03-T10: conectar recorridos de cuenta a API real, renovar CSRF y limpiar datos privados al salir"
+}

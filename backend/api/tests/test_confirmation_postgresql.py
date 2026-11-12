@@ -163,11 +163,11 @@ def test_request_requires_authentication_and_default_views_remain_closed(browser
     )
 
 
-def test_production_routes_are_not_published_before_shared_limits(browser, settings, source):
+def test_published_confirmation_routes_reject_missing_csrf(browser, settings, source):
     settings.ROOT_URLCONF = "config.urls"
-    headers = csrf(browser)
-    problem(post(browser, REQUEST, {}, **headers), "NOT_FOUND", 404)
-    problem(post(browser, CONSUME, {"token": source[2]}, **headers), "NOT_FOUND", 404)
+    csrf(browser)
+    problem(post(browser, REQUEST, {}), "CSRF_FAILED", 403)
+    problem(post(browser, CONSUME, {"token": source[2]}), "CSRF_FAILED", 403)
 
 
 @pytest.mark.parametrize(

@@ -1,5 +1,7 @@
 # Restablecimiento de contraseña por correo: SP03-T05
 
+Actualización SP03-T09: se publican las variantes de API con permisos explícitos y [límites compartidos de identidad](limites-identidad.md). Las bases de los adaptadores conservan la denegación predeterminada; las condiciones de cada caso siguen vigentes. La conexión de las pantallas reales continúa en T10. Los resultados y estados descritos más abajo conservan su carácter histórico del incremento original.
+
 API008 y API009 se coordinan en `application/identity/password_reset.py`. M01 es propietario de cuenta, contraseña y comprobaciones T02; M09 conserva las intenciones T35 y M10 la evidencia T37. Se reutiliza el esquema existente, sin nuevas migraciones o dependencias.
 
 ## Solicitud y destino

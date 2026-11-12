@@ -47,6 +47,7 @@ def isolated_environment():
         "RECOVERY_",
         "INITIAL_AUTHORITY_",
         "ACCESS_",
+        "IDENTITY_",
         "PYTEST_",
         "VITE_",
         "ENTREPARES_",

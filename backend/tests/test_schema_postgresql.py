@@ -70,7 +70,7 @@ def test_global_catalog_and_predicates_match_identified_design_without_reading_r
         "foreign_keys": 85,
         "checks": 143,
         "views": 4,
-        "infrastructure_tables": 8,
+        "infrastructure_tables": 9,
         "primary_keys": 37,
         "composite_foreign_keys": 7,
         "unique_constraints": 19,

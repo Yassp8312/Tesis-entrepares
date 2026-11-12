@@ -1,4 +1,4 @@
-"""API008/009 preparados; habilitación pública pendiente de SP03-T09."""
+"""Bases API008/009 cerradas; identity_routes publica sus variantes limitadas."""
 
 from rest_framework import serializers
 from rest_framework.exceptions import ErrorDetail, ValidationError

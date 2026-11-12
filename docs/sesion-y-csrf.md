@@ -1,5 +1,7 @@
 # Sesión, CSRF y consulta de identidad propia
 
+Actualización SP03-T09: se publican las variantes de API con permisos explícitos y [límites compartidos de identidad](limites-identidad.md). Las bases de los adaptadores conservan la denegación predeterminada; las condiciones de cada caso siguen vigentes. La conexión de las pantallas reales continúa en T10. Los resultados y estados descritos más abajo conservan su carácter histórico del incremento original.
+
 **SP03-T03 · 10 de noviembre de 2026.** Se implementan los casos y adaptadores de API001, API003, API004 y API005 con Django 5.2 y sesiones de servidor. Se conservan el origen común, las cookies, los errores JSON y los diez propietarios del monolito.
 
 ## Operaciones y publicación

@@ -1,4 +1,4 @@
-"""API010/095–097 preparados; publicación y límites compartidos en SP03-T09."""
+"""Bases API010/095–097; identity_routes añade admisión y sesión de los revisores."""
 
 from rest_framework import serializers
 from rest_framework.exceptions import ErrorDetail, ValidationError

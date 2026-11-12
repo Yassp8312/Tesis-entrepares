@@ -238,7 +238,7 @@ def test_adapter_remains_closed_by_default_with_valid_csrf(browser):
     assert_empty()
 
 
-def test_production_urlconf_does_not_publish_registration_before_its_guards(browser, settings):
+def test_published_registration_requires_csrf_before_admission(browser, settings):
     settings.ROOT_URLCONF = "config.urls"
     assert_problem(
         browser.post(
@@ -246,7 +246,7 @@ def test_production_urlconf_does_not_publish_registration_before_its_guards(brow
             json.dumps({"email": ADDRESS, "password": PASSWORD}),
             content_type="application/json",
         ),
-        "NOT_FOUND",
-        404,
+        "CSRF_FAILED",
+        403,
     )
     assert_empty()

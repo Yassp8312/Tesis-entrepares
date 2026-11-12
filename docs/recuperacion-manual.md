@@ -1,5 +1,7 @@
 # Recuperación de acceso sin correo disponible
 
+Actualización SP03-T09: se publican las variantes de API con permisos explícitos y [límites compartidos de identidad](limites-identidad.md). Las bases de los adaptadores conservan la denegación predeterminada; las condiciones de cada caso siguen vigentes. La conexión de las pantallas reales continúa en T10. Los resultados y estados descritos más abajo conservan su carácter histórico del incremento original.
+
 SP03-T06 implementa API010, API095, API096 y API097 bajo la [decisión DR-SP03-T06-01](decisiones/DR-SP03-T06-01-recuperacion-manual.md), adoptada explícitamente por el promotor. RF07/RF56, CU12, RNF02/RNF04, WI07/WI13 y AP20/AT08/CT10 tienen un aporte parcial; no se acredita el piloto ni la ejecución de comprobaciones humanas reales.
 
 ## Recorrido y responsabilidades

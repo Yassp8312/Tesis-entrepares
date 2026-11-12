@@ -1,5 +1,7 @@
 # Confirmación del correo: SP03-T04
 
+Actualización SP03-T09: se publican las variantes de API con permisos explícitos y [límites compartidos de identidad](limites-identidad.md). Las bases de los adaptadores conservan la denegación predeterminada; las condiciones de cada caso siguen vigentes. La conexión de las pantallas reales continúa en T10. Los resultados y estados descritos más abajo conservan su carácter histórico del incremento original.
+
 Implementación de API006 y API007, coordinada por `application/identity/confirmation.py`. M01 escribe T02; M03 escribe T12 cuando corresponde; M09 conserva la intención T35 y M10 su evidencia mínima. No se añaden tablas, migraciones o dependencias.
 
 ## Solicitud y consumo

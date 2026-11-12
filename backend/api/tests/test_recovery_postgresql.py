@@ -237,14 +237,15 @@ def test_unconfigured_mail_does_not_prevent_rejection(browser, source, settings)
     assert not OutboxMessage.objects.exists()
 
 
-def test_closed_adapters_and_real_urlconf_remain_unpublished(browser, source, settings):
+def test_closed_base_adapters_and_authenticated_published_review(browser, source, settings):
     headers = csrf(browser)
     problem(post(browser, "/api/v1/_closed/recovery/", INPUT, **headers), "FORBIDDEN", 403)
     browser.force_login(source[1])
     problem(browser.get("/api/v1/_closed/recovery-review/"), "FORBIDDEN", 403)
     settings.ROOT_URLCONF = "config.urls"
-    for url in (INTAKE, QUEUE, decision_url(source)):
-        problem(browser.get(url), "NOT_FOUND", 404)
+    for url in (INTAKE, decision_url(source)):
+        problem(browser.get(url), "METHOD_NOT_ALLOWED", 405)
+    assert browser.get(QUEUE).status_code == 200
 
 
 def test_unexpected_errors_and_logs_do_not_echo_private_evidence(

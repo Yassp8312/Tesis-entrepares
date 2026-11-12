@@ -1,0 +1,17 @@
+# DA06 E04: admisión compartida de identidad
+
+Fecha del cliente: 11 de noviembre de 2026. SP03-T09, WI07/WI09, M01. Concreción técnica de seguridad, concurrencia y persistencia; conserva las siete fuentes históricas de diseño.
+
+Se adopta una tabla técnica PostgreSQL de contadores HMAC con transacciones independientes del caso de identidad. La instalación ya dispone de esta base y no requiere otro servicio. El intento debe sobrevivir al rollback de un login fallido y compartir presupuesto entre procesos. La documentación de [throttling de DRF](https://www.django-rest-framework.org/api-guide/throttling/) advierte que sus actualizaciones de caché no son atómicas y no constituyen protección completa frente a denegación de servicio; su implementación no se adopta como garantía estricta de concurrencia.
+
+`identity_rate_bucket` pertenece a M01, fuera de T01–T37. Contiene solo HMAC, recuento y vencimiento, CHECK de forma/rango e índice; no genera permisos Django automáticos. La migración 0003 no reescribe las anteriores. El contraste canónico admite el nombre exacto como infraestructura y sigue rechazando tablas desconocidas. No se inventa una T38 ni se altera retrospectivamente el diccionario original.
+
+Cada fase reserva sus filas mediante upsert en orden por clave, manteniendo el bloqueo también en conflicto para impedir su retirada por la limpieza entre inserción y lectura; consulta el reloj después de esperar y confirma conjuntamente los cargos. Los [bloqueos explícitos de PostgreSQL 17](https://www.postgresql.org/docs/17/explicit-locking.html) sustentan la exclusión entre transacciones sobre la misma fila. Una fase denegada se revierte sin extender expiraciones; fallo de almacenamiento cierra la admisión. La conexión independiente solo modifica contadores técnicos. Su coste es una conexión breve por fase y escrituras por solicitud: exige observar capacidad del despliegue, sin inferir rendimiento de las pruebas funcionales.
+
+La primera fase, tras CSRF nativo, cobra red global y red/operación antes de autenticar/analizar JSON, con cuerpo máximo de 64 KiB. La segunda cobra el sujeto validado; un rechazo posterior no devuelve la primera. Se cuentan todas las admisiones, no solo fallos. La denegación no sanciona una cuenta y conserva salida/consultas propias.
+
+Las cuotas iniciales son parámetros configurables positivos. Registro/entrada usan pares red/correo para evitar bloqueo global del acceso por conocer una dirección. Las solicitudes de envío/recuperación usan sujeto compartido para contener abuso dirigido, reconociendo el posible agotamiento temporal por terceros. NAT comparte cuota e IPv6 se agrupa por /64. Los proxies requieren CIDR explícitos. Base, reglas y secreto deben ser comunes a todos los procesos; rotar el secreto genera referencias nuevas.
+
+Los HMAC son seudónimos con finalidades separadas y no sustituyen la protección del secreto/base. El registro de fallos omite valores privados y trazas sensibles. El borrado físico se ofrece mediante comando acotado, pendiente de incorporar a la operación periódica del despliegue. Valores, comandos, rutas y pruebas están en [Límites de identidad](../limites-identidad.md).
+
+Se publican variantes protegidas de T02–T06; las bases permanecen cerradas. Revisión manual mantiene sesión y autorización T06; registro usa el origen y la versión activa del firmante. La publicación no satisface políticas institucionales pendientes, configura SMTP real o acredita validaciones humanas. La conexión visual sigue en T10 y la evaluación del piloto permanece pendiente.

@@ -1,5 +1,7 @@
 # Registro de cuentas y confirmación pendiente
 
+Actualización SP03-T09: se publican las variantes de API con permisos explícitos y [límites compartidos de identidad](limites-identidad.md). Las bases de los adaptadores conservan la denegación predeterminada; las condiciones de cada caso siguen vigentes. La conexión de las pantallas reales continúa en T10. Los resultados y estados descritos más abajo conservan su carácter histórico del incremento original.
+
 **SP03-T02 · 9 de noviembre de 2026.** Se implementa el caso de alta ordinaria de API002 y se prepara su adaptador HTTP. La publicación de `/api/v1/auth/register/` permanece cerrada hasta incorporar el arranque CSRF y los límites de abuso de SP03-T03/T09. Los recorridos visuales se conectarán en SP03-T10.
 
 ## Caso y propietarios

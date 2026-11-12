@@ -585,7 +585,7 @@ def test_default_login_stays_closed_and_production_only_exposes_completed_routes
     settings.ROOT_URLCONF = "config.urls"
     actual = Client(enforce_csrf_checks=True)
     assert token(actual)
-    assert_problem(actual.post(LOGIN, content_type="application/json"), "NOT_FOUND", 404)
+    assert_problem(actual.post(LOGIN, content_type="application/json"), "CSRF_FAILED", 403)
     assert_problem(actual.get(ME), "AUTH_REQUIRED", 403)
     assert (
         actual.post(

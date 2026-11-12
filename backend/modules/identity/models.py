@@ -1,4 +1,4 @@
-"""T01–T03: cuenta, metadatos de comprobación y alegación de recuperación."""
+"""T01–T03 e infraestructura técnica de límites; sin nuevas entidades del dominio."""
 
 import uuid
 
@@ -153,6 +153,27 @@ class EmailChallenge(models.Model):
 
     def __str__(self):
         return str(self.pk)
+
+
+class IdentityRateBucket(models.Model):
+    """Infraestructura de seguridad, fuera de T01–T37; no guarda sujetos en claro."""
+
+    key = models.CharField(max_length=64, primary_key=True)
+    used = models.IntegerField(default=0)
+    expires_at = models.DateTimeField()
+
+    class Meta:
+        db_table = "identity_rate_bucket"
+        default_permissions = ()
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(key__regex=r"^[0-9a-f]{64}$"), name="ck_identity_rate_key"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(used__gte=0, used__lte=1000000), name="ck_identity_rate_used"
+            ),
+        ]
+        indexes = [models.Index(fields=["expires_at"], name="ix_identity_rate_expiry")]
 
 
 class RecoveryRequest(models.Model):

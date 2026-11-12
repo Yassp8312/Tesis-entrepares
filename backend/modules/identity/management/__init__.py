@@ -1,0 +1,1 @@
+"""Entradas operativas de identidad."""

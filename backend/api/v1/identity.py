@@ -1,4 +1,4 @@
-"""Adaptador API002 preparado; publicación pendiente de CSRF/límites SP03-T03/T09."""
+"""Base API002 cerrada; identity_routes publica la variante protegida por límites."""
 
 from rest_framework import serializers
 from rest_framework.exceptions import ErrorDetail, ValidationError
@@ -37,8 +37,8 @@ class RegisterInput(JSONSerializer):
 
 
 class RegistrationView(JSONAPIView):
-    # Conserva DenyUnconfiguredAccess: la subclase de pruebas es la única que
-    # declara acceso anónimo. No se incorpora esta vista a urlpatterns todavía.
+    # Conserva DenyUnconfiguredAccess; solo la variante de identity_routes
+    # declara acceso anónimo junto con su admisión compartida obligatoria.
     input_serializer_class = RegisterInput
     registration_policy = EmailConfirmationPolicy()
 

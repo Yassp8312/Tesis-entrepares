@@ -22,6 +22,7 @@ INFRASTRUCTURE = frozenset(
         "django_session",
         "identity_account_groups",
         "identity_account_user_permissions",
+        "identity_rate_bucket",
     }
 )
 NOW = datetime(2026, 11, 8, 12, tzinfo=UTC)
