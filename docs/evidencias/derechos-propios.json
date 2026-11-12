@@ -1,0 +1,406 @@
+{
+  "tarea": "SP03-T08",
+  "fecha_cliente": "2026-11-11",
+  "estado": "Completada; SP03 abierto 8/13",
+  "base_git": "0394cccd996ae1695b6388d3958740f745b86981",
+  "trazabilidad": {
+    "WI": [
+      "WI08"
+    ],
+    "API": [
+      "API011"
+    ],
+    "modulos": [
+      "M03",
+      "M04",
+      "M07",
+      "M08"
+    ],
+    "apoyo": "M01: cuenta activa y revalidación de sesión nativa bajo ancla",
+    "RF": [
+      "RF14",
+      "RF21",
+      "RF22",
+      "RF23",
+      "RF46",
+      "RF47",
+      "RF53",
+      "RF54",
+      "RF57"
+    ],
+    "CU": [
+      "CU03",
+      "CU09",
+      "CU14",
+      "CU18",
+      "CU19"
+    ],
+    "RNF": [
+      "RNF01",
+      "RNF03",
+      "RNF06"
+    ],
+    "aporte_parcial": [
+      "AT04",
+      "AT06"
+    ],
+    "tablas": [
+      "T12",
+      "T16",
+      "T17",
+      "T28",
+      "T29",
+      "T32",
+      "T33"
+    ]
+  },
+  "decision": "DA06-E03-consulta-derechos-propios; se conserva AccessState/OrganizationContext de OpenAPI",
+  "funciones": [
+    "GET /api/v1/me/access/ publicado para sesión autenticada y activa; no-store y correlación",
+    "Sesión nativa revalidada después del bloqueo M01; consulta disponible ante restricciones del producto",
+    "Cuatro claves AccessState y cuatro por organización; sin roles, raíces o evidencia privada adicionales",
+    "Concesiones actuales con cierre de ancestros, ámbito y procedencia; condiciones pendientes afectan solo su rama",
+    "Representación organizacional no concede respaldo personal; vínculo sin respaldo de entidad puede permanecer sin capacidades",
+    "Facultades personales y organizacionales independientes; revocación retira contexto y derechos correspondientes",
+    "Restricciones por acción/contexto exactos; resumen con frases seguras sin motivos o identidades privadas",
+    "Confianza general y de recuperación separadas en ambos sentidos para reflejar exactamente el caso T06",
+    "Sin asignaciones por query/cuerpo/sesión alterada ni escrituras de derechos o auditoría de modificación"
+  ],
+  "limites": [
+    "Es orientación en el instante de evaluación, no permiso global o transferible; cada operación reevalúa actor/contexto/acción/recurso",
+    "Código de gobierno puede corresponder solo a un ámbito; no ofrece contactos ajenos ni autorización automática de sanciones",
+    "Configuración de confianza, referencias y tipos de auditoría vacía por defecto; no se aprueban políticas pendientes por inferencia",
+    "Cadena modificada fuera del cierre reunido se deniega conservadoramente hasta nueva consulta",
+    "Más de cien contextos actuales devuelve 503 sin truncamiento silencioso; es límite del contrato y no nueva prohibición de negocio",
+    "Sin modelos, migraciones, dependencias o datos reales nuevos; integración visual T10 pendiente",
+    "No se repitió la suite PostgreSQL completa: versión final con 106 casos afectados T08/T07 y flujo general sin base",
+    "Sin resultados del piloto o acreditación de rendimiento nacional"
+  ],
+  "comprobaciones": {
+    "dirigidas": {
+      "junit_privado": ".cache/sp03-t08/final2.xml",
+      "total": 106,
+      "nuevas": 67,
+      "por_clase_nueva": {
+        "backend.application.tests.test_access_state_postgresql": 13,
+        "backend.application.tests.test_access_state_concurrency_postgresql": 11,
+        "backend.api.tests.test_access_state_postgresql": 16,
+        "backend.application.tests.test_access_state": 27
+      },
+      "ensayos_previos": "13 PG iniciales y 67 del nuevo incremento correctos. Primer conjunto de 106 antes de alinear confianza en ambos sentidos; después se repitió completo con el código final."
+    },
+    "general_sin_base": {
+      "informe_privado": ".cache/comprobaciones/20261112T002213Z-6ae8a9af/informe.json",
+      "pruebas": {
+        "python": {
+          "tests": 764,
+          "failed": 0,
+          "skipped": 0
+        },
+        "frontend": {
+          "tests": 91,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "etapas": [
+        {
+          "name": "version-node",
+          "exit_code": 0,
+          "seconds": 0.027
+        },
+        {
+          "name": "version-npm",
+          "exit_code": 0,
+          "seconds": 0.407
+        },
+        {
+          "name": "version-uv",
+          "exit_code": 0,
+          "seconds": 0.039
+        },
+        {
+          "name": "arquitectura",
+          "exit_code": 0,
+          "seconds": 0.473
+        },
+        {
+          "name": "bloqueo-python",
+          "exit_code": 0,
+          "seconds": 0.036
+        },
+        {
+          "name": "compatibilidad-python",
+          "exit_code": 0,
+          "seconds": 0.039
+        },
+        {
+          "name": "dependencias-python",
+          "exit_code": 0,
+          "seconds": 2.346
+        },
+        {
+          "name": "analisis-python",
+          "exit_code": 0,
+          "seconds": 0.237
+        },
+        {
+          "name": "formato-python",
+          "exit_code": 0,
+          "seconds": 0.2
+        },
+        {
+          "name": "pruebas-python",
+          "exit_code": 0,
+          "seconds": 57.673
+        },
+        {
+          "name": "dependencias-node",
+          "exit_code": 0,
+          "seconds": 2.825
+        },
+        {
+          "name": "muestra-vue",
+          "exit_code": 0,
+          "seconds": 3.873
+        },
+        {
+          "name": "pruebas-vue",
+          "exit_code": 0,
+          "seconds": 1.755
+        },
+        {
+          "name": "tipos-y-build-vue",
+          "exit_code": 0,
+          "seconds": 6.087
+        },
+        {
+          "name": "preparar-web",
+          "exit_code": 0,
+          "seconds": 0.731
+        },
+        {
+          "name": "django-check",
+          "exit_code": 0,
+          "seconds": 3.019
+        },
+        {
+          "name": "collectstatic",
+          "exit_code": 0,
+          "seconds": 2.566
+        }
+      ]
+    },
+    "carreras_observadas": [
+      "retirada de respaldo personal",
+      "revocación de representación",
+      "retirada de respaldo organizacional",
+      "retirada de concesión",
+      "retirada de ancestro",
+      "vencimiento de concesión durante espera",
+      "cuenta inactiva",
+      "ciclo académico durante espera",
+      "vencimiento de medida durante espera",
+      "hash de sesión cambiado durante espera"
+    ],
+    "controles_adicionales": [
+      "makemigrations --check --dry-run",
+      "check --database default --fail-level WARNING",
+      "migrate --check",
+      "Ruff/formato final"
+    ]
+  },
+  "proveniencia": {
+    "fuentes_intactas": [
+      {
+        "archivo": "DSRM/03 - Diseno y desarrollo/07 - Arquitectura de la solucion/Registro de arquitectura.json",
+        "sha256": "c45eb8f21ad084f72996287688c3c29b2a375a77e553c7f69017dd3cfa125f4b",
+        "version_declarada": "2026-10-29 arquitectura v1"
+      },
+      {
+        "archivo": "DSRM/03 - Diseno y desarrollo/08 - Modelo logico de datos/Diccionario logico de datos.json",
+        "sha256": "94ce2f274e5b2ebe38b95941a839e102800833cb357d5e2b08d1949ebef59132",
+        "version_declarada": "2026-10-29 logico v1"
+      },
+      {
+        "archivo": "DSRM/03 - Diseno y desarrollo/09 - Contratos de API/Registro de contratos API.json",
+        "sha256": "aefa4713471fda3aeab7befd0149b79f6a18f96b3ceda78054abded32a948b05",
+        "version_declarada": "2026-10-29 API diseño 1"
+      },
+      {
+        "archivo": "DSRM/03 - Diseno y desarrollo/09 - Contratos de API/openapi.json",
+        "sha256": "aab95f98cbdc4451e003280021bf23938790fc20d7793ce0a3fa43670a10494d",
+        "version_declarada": null
+      },
+      {
+        "archivo": "DSRM/03 - Diseno y desarrollo/04 - Matriz de permisos/Matriz de permisos para revision.json",
+        "sha256": "66edb90ce00fc19c815775afb2e93d6c2766a62ba2ced3f77196099ec907411e",
+        "version_declarada": "2026-10-29"
+      },
+      {
+        "archivo": "DSRM/03 - Diseno y desarrollo/06 - Validacion de requisitos/Registro de validacion de requisitos.json",
+        "sha256": "6fd181ba6d623883c1e7ae59a29d38bdd9f9d903c26abc4a307dc33bef441467",
+        "version_declarada": "2026-10-29 v1"
+      },
+      {
+        "archivo": "DSRM/03 - Diseno y desarrollo/05 - Planificacion de iteraciones/Desglose por sprints/Plan de sprints y tareas.json",
+        "sha256": "3b3252ba77bcf64621b290cb1f4387b029e2b28b6f1959c38ae627376b562d9a",
+        "version_declarada": "2026-10-29 desglose v1"
+      }
+    ],
+    "bloqueos_sin_cambios": {
+      "uv.lock": "e45db5ed8ea4c9b42a5b2e46e82a556ff24bf00b4f9584062f891eea87119609",
+      "frontend/package-lock.json": "7c644d40a66d6583b22c59aec9e061dbf5f726a16147e7b44761526789bcc2a8"
+    },
+    "desarrollo_sin_cambios": {
+      "tables": 45,
+      "views": 4,
+      "composite_fks": 7,
+      "databases": [
+        "entrepares_development",
+        "entrepares_test"
+      ],
+      "rows": {
+        "identity_account": 0,
+        "identity_email_challenge": 0,
+        "identity_recovery_request": 0,
+        "profiles_profile": 0,
+        "profiles_education": 0,
+        "profiles_contact": 0,
+        "profiles_merit": 0,
+        "academics_institution": 0,
+        "academics_scope": 0,
+        "academics_discipline": 0,
+        "academics_domain": 0,
+        "academics_personal_verification": 0,
+        "academics_researcher_request": 0,
+        "academics_researcher_award": 0,
+        "organizations_organization": 0,
+        "organizations_verification": 0,
+        "organizations_representation": 0,
+        "opportunities_opportunity": 0,
+        "opportunities_lifecycle_event": 0,
+        "opportunities_need": 0,
+        "opportunities_funding": 0,
+        "opportunities_contact": 0,
+        "publications_publication": 0,
+        "publications_event_detail": 0,
+        "publications_highlight": 0,
+        "moderation_report": 0,
+        "moderation_decision": 0,
+        "moderation_measure": 0,
+        "moderation_restriction": 0,
+        "moderation_review_request": 0,
+        "moderation_review_decision": 0,
+        "access_capability": 0,
+        "access_grant": 0,
+        "notifications_notice": 0,
+        "notifications_outbox": 0,
+        "notifications_delivery_attempt": 0,
+        "audit_event": 0
+      }
+    },
+    "migraciones": 31,
+    "estado_privado_antes": ".cache/sp03-t08/antes.json",
+    "estado_privado_despues": ".cache/sp03-t08/despues.json",
+    "artefactos": [
+      {
+        "archivo": "backend/api/tests/test_access_state_postgresql.py",
+        "sha256": "d275e29166a2dc7f1f1b63ef821049fb0e9b0b25221e00946247b09449122dce"
+      },
+      {
+        "archivo": "backend/api/v1/access_state.py",
+        "sha256": "28f49b4a7f3941721039445b06a89ff499b3176cbdae9182d6c300bf5036b133"
+      },
+      {
+        "archivo": "backend/application/access_state.py",
+        "sha256": "b6c508a20efb12a3d1a84a4e59aeb22e530759401572f020a0bac9d2aca52331"
+      },
+      {
+        "archivo": "backend/application/tests/test_access_state.py",
+        "sha256": "9f7252cf82df083b7d5ff6bf2b595572b05f5f8183705d225c07e4abce537deb"
+      },
+      {
+        "archivo": "backend/application/tests/test_access_state_concurrency_postgresql.py",
+        "sha256": "94b43bedb5cec073243b087868f81928454ba783228f205e5d7ffab9276f0ea4"
+      },
+      {
+        "archivo": "backend/application/tests/test_access_state_postgresql.py",
+        "sha256": "d9a306b1d711d03fafef1ce846ce32e0df3718dcd70d133e414eb0cefd42ca9a"
+      },
+      {
+        "archivo": "backend/config/access_state.py",
+        "sha256": "234e4f2e9751a39a8f5ba203527851ee354e683724dedff50d8cb0646885e9a7"
+      },
+      {
+        "archivo": "backend/modules/academics/selectors/access.py",
+        "sha256": "da66525d57897c4d87765262097c803f3fde835afdaa3fc33b737bc16d7867f8"
+      },
+      {
+        "archivo": "backend/modules/access/contracts/projection.py",
+        "sha256": "b3307e1b3b89d48772b1b0359742d9c400e6789c09555de20416cb4a4c7de347"
+      },
+      {
+        "archivo": "backend/modules/access/projection.py",
+        "sha256": "65a63e5473cdc021b719a4b0e9152a7b60f469631c527dc3eac5f71f5ff1cd3d"
+      },
+      {
+        "archivo": "backend/modules/access/selectors/state.py",
+        "sha256": "6a0675177e0f08b837613f62ad931d15761fa65b6e9e9c017a7646f36760f817"
+      },
+      {
+        "archivo": "backend/modules/organizations/contracts/access.py",
+        "sha256": "ebaa4734cbe6711ccb6024bb2a40973c5de5bfc7c70be0108bf21d4d29422639"
+      },
+      {
+        "archivo": "backend/modules/organizations/selectors/access.py",
+        "sha256": "34354ab064b94220d87ce52161059902b84fef45dcdd6a5ad85bbf9155da6a65"
+      },
+      {
+        "archivo": "docs/decisiones/DA06-E03-consulta-derechos-propios.md",
+        "sha256": "b60f951741cb8522289e1c5d73296c49659ce6c6b6b19f46395f9aabb741830e"
+      },
+      {
+        "archivo": "docs/derechos-propios.md",
+        "sha256": "d98ac4445bbba7363153ed2c34c4a47bf79e625977a712f9ed8d4b56af24da71"
+      },
+      {
+        "archivo": ".env.example",
+        "sha256": "301598c279634433b4937338697a3fb38b715a1d85ea11b977c96ba4db2bf6b7"
+      },
+      {
+        "archivo": "README.md",
+        "sha256": "34947e4a0cdb004258728df6a5459c35e6726d1985b30d7c4a639d684b069d4a"
+      },
+      {
+        "archivo": "backend/api/v1/urls.py",
+        "sha256": "33d6d17e11a61685995589ce1bd8b4ffd684cce640c49440adb989138f3c6549"
+      },
+      {
+        "archivo": "backend/config/settings/base.py",
+        "sha256": "1befc63fa362097038bb80c0e3bb9e2398c6c0520c04db07490630b60c6e1d50"
+      },
+      {
+        "archivo": "backend/modules/access/policies.py",
+        "sha256": "f2ae333edf3b619977bafb726460a44567d8bdf4ead5c6335b75316420038e7f"
+      },
+      {
+        "archivo": "backend/modules/moderation/selectors/__init__.py",
+        "sha256": "d11624c74ee333904abf90a83078411ff0ae7c75d54764f6cf0782bdae1d4ed5"
+      },
+      {
+        "archivo": "docs/politicas-de-acceso.md",
+        "sha256": "5264235cfabf8746b1c1a4328d7770fb1dad6711a5f3fce9eb086c0073d0a891"
+      },
+      {
+        "archivo": "docs/seguimiento.md",
+        "sha256": "f76ed5699f0da5630bbde47bd99f42316780535259c77a4f7590d42ccf9f4a1c"
+      },
+      {
+        "archivo": "scripts/comprobar_proyecto.py",
+        "sha256": "5f657c3e55beff0294cf3006e07c44ae3a6beb19f9424cb2c2ebb0a7ad136ab9"
+      }
+    ]
+  },
+  "siguiente": "SP03-T09: limitar intentos de identidad con mecanismo compartido entre procesos y sin secretos en registros"
+}

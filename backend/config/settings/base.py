@@ -142,3 +142,8 @@ RECOVERY_TRUSTED_ROOT_IDS = env_list("RECOVERY_TRUSTED_ROOT_IDS")
 # SYS03: ruta absoluta a registro privado y huella de sus bytes aprobados.
 INITIAL_AUTHORITY_MANIFEST = env_string("INITIAL_AUTHORITY_MANIFEST")
 INITIAL_AUTHORITY_SHA256 = env_string("INITIAL_AUTHORITY_SHA256")
+
+# API011: confianza y condiciones explícitas; no proceden de la sesión o cliente.
+ACCESS_TRUSTED_ROOT_IDS = env_list("ACCESS_TRUSTED_ROOT_IDS")
+ACCESS_POLICY_REFERENCES = env_string("ACCESS_POLICY_REFERENCES", "{}")
+ACCESS_ALLOWED_AUDIT_TYPES = env_list("ACCESS_ALLOWED_AUDIT_TYPES")

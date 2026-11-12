@@ -370,6 +370,41 @@ def _government(action, actor, context, resource, facts, now):
     return _conditions(facts, *conditions)
 
 
+def summarize_government_capabilities(*, actor, facts, now):
+    """Elegibilidad orientativa por algún ámbito; jamás autoriza un recurso.
+
+    Conserva el catálogo de gobierno, procedencia, condiciones y restricciones
+    de este mismo módulo. No convierte un código plano en facultad global.
+    """
+    now = as_utc(now)
+    result = set()
+    context = ContextFacts(ContextKind.PERSONAL)
+    if not _authenticated(actor):
+        return ()
+    for action, (_, capability, scopes, conditions) in _GOVERNMENT.items():
+        # moderation.ban.apply comparte concesión con moderation.review; el
+        # código plano no ofrece el derecho específico de aplicar sanciones.
+        if action.value != capability:
+            continue
+        if not _restriction(actor, context, action, facts, now) or not _conditions(
+            facts, *conditions
+        ):
+            continue
+        if action is Action.AUDIT_READ and not facts.allowed_audit_types:
+            continue
+        for grant in facts.grants:
+            if grant.account_id != actor.account_id or grant.capability_code != capability:
+                continue
+            if grant.scope.kind is not ScopeKind.GLOBAL and grant.scope.kind not in scopes:
+                continue
+            if check_capability(
+                actor=actor, capability_code=capability, scope=grant.scope, facts=facts, now=now
+            ):
+                result.add(capability)
+                break
+    return tuple(sorted(result))
+
+
 def authorize(
     *,
     action: Action | str,
