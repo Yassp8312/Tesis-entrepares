@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { nextTick, ref, watch } from 'vue';
+import { inject, nextTick, ref, watch } from 'vue';
 import { RouterLink, RouterView, useRoute } from 'vue-router';
 import BrandIcon from './components/BrandIcon.vue';
 import logo from './assets/brand/logo.svg';
 import logoWhite from './assets/brand/logo-white.svg';
+import { identityContext } from './features/identity/context.ts';
 
 const route = useRoute();
+const identity = inject(identityContext, null);
 const menuOpen = ref(false);
 const main = ref<HTMLElement | null>(null);
 const menuButton = ref<HTMLButtonElement | null>(null);
@@ -33,7 +35,9 @@ async function selectNavigation() {
       <nav id="navegacion" class="navigation" :class="{ 'is-open': menuOpen }" aria-label="Navegación principal">
         <RouterLink to="/" exact-active-class="is-active" @click="selectNavigation">Inicio</RouterLink>
         <RouterLink to="/acerca-de" active-class="is-active" @click="selectNavigation">La idea</RouterLink>
-        <span class="stage"><span aria-hidden="true"></span>En preparación</span>
+        <RouterLink v-if="identity?.session.state.status === 'authenticated'" to="/mi-cuenta" active-class="is-active" @click="selectNavigation">Mi cuenta</RouterLink>
+        <template v-else><RouterLink to="/entrar" active-class="is-active" @click="selectNavigation">Entrar</RouterLink><RouterLink to="/registro" active-class="is-active" @click="selectNavigation">Crear cuenta</RouterLink></template>
+        <span class="stage"><span aria-hidden="true"></span>En construcción</span>
       </nav>
     </div>
   </header>

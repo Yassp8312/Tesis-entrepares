@@ -12,11 +12,13 @@ test('el router resuelve inicio, presentación, anclas y una página inexistente
   assert.equal(router.resolve('/no-existe').name, 'not-found');
 });
 
-test('las pantallas de diseño no habilitan recorridos de identidad en la aplicación pública', () => {
+test('los recorridos conectados de identidad y cuenta se publican con alias de los correos', () => {
   const router = createAppRouter(createMemoryHistory());
   for (const path of ['/registro', '/entrar', '/confirmar-correo', '/recuperar-acceso', '/restablecer-contrasena', '/recuperacion-sin-correo']) {
-    assert.equal(router.resolve(path).name, 'not-found');
+    assert.match(String(router.resolve(path).name), /^identity-/);
   }
+  assert.equal(router.resolve('/nueva-contrasena').name, 'identity-reset-password');
+  assert.equal(router.resolve('/mi-cuenta').name, 'account');
 });
 
 test('el proxy es local, mantiene el origen y excluye espacios del servidor del fallback Vue', () => {

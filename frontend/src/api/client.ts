@@ -10,10 +10,11 @@ export interface RequestOptions {
   timeoutMs?: number;
 }
 type Fetcher = (input: string, init: RequestInit) => Promise<Response>;
+export interface ApiResult { status: number; data: unknown }
 const SAFE = new Set(['GET', 'HEAD', 'OPTIONS']);
 const TOKEN = /^[A-Za-z0-9]+$/;
 
-function isToken(value: unknown): value is string {
+export function isCsrfToken(value: unknown): value is string {
   return typeof value === 'string' && value.length >= 1 && value.length <= 512 && TOKEN.test(value);
 }
 
@@ -48,7 +49,7 @@ export function createApiClient(fetcher: Fetcher = (url, init) => fetch(url, ini
 
   function resetCsrf() { generation++; csrfToken = null; csrfFlight = null; }
   function setCsrfToken(token: string) {
-    if (!isToken(token)) throw new TypeError('Token CSRF no válido.');
+    if (!isCsrfToken(token)) throw new TypeError('Token CSRF no válido.');
     resetCsrf(); csrfToken = token;
   }
 
@@ -59,7 +60,7 @@ export function createApiClient(fetcher: Fetcher = (url, init) => fetch(url, ini
     const task = (async () => {
       const data = await request('auth/csrf/');
       if (typeof data !== 'object' || data === null || Array.isArray(data)
-        || Object.keys(data).length !== 1 || !('csrf_token' in data) || !isToken(data.csrf_token)) {
+        || Object.keys(data).length !== 1 || !('csrf_token' in data) || !isCsrfToken(data.csrf_token)) {
         throw new ApiClientError('invalid-response');
       }
       if (current !== generation) throw new ApiClientError('csrf-reset');
@@ -70,7 +71,7 @@ export function createApiClient(fetcher: Fetcher = (url, init) => fetch(url, ini
     return task;
   }
 
-  async function request(path: string, options: RequestOptions = {}): Promise<unknown> {
+  async function requestResult(path: string, options: RequestOptions = {}): Promise<ApiResult> {
     const method = options.method ?? 'GET';
     const url = apiUrl(path, options.query);
     if (SAFE.has(method) && options.body !== undefined) throw new TypeError('El método no admite cuerpo.');
@@ -100,7 +101,7 @@ export function createApiClient(fetcher: Fetcher = (url, init) => fetch(url, ini
       const headerId = response.headers.get('X-Request-ID');
       const requestId = isUuid(headerId) ? headerId : null;
       if (!requestId) throw new ApiClientError('invalid-response', response.status);
-      if (response.status === 204 || method === 'HEAD' && response.ok) return undefined;
+      if (response.status === 204 || method === 'HEAD' && response.ok) return { status: response.status, data: undefined };
       if (response.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase() !== 'application/json') {
         throw new ApiClientError('invalid-response', response.status, requestId);
       }
@@ -112,7 +113,7 @@ export function createApiClient(fetcher: Fetcher = (url, init) => fetch(url, ini
         if (data.code === 'CSRF_FAILED') resetCsrf();
         throw new ApiClientError('api', response.status, requestId, data);
       }
-      return data;
+      return { status: response.status, data };
     } catch (error) {
       if (timedOut) throw new ApiClientError('timeout');
       if (controller.signal.aborted) throw new ApiClientError('aborted');
@@ -124,7 +125,13 @@ export function createApiClient(fetcher: Fetcher = (url, init) => fetch(url, ini
     }
   }
 
-  return { request, prepareCsrf, resetCsrf, setCsrfToken };
+  async function request(path: string, options: RequestOptions = {}): Promise<unknown> {
+    return (await requestResult(path, options)).data;
+  }
+
+  return { request, requestResult, prepareCsrf, resetCsrf, setCsrfToken };
 }
+
+export type ApiClient = ReturnType<typeof createApiClient>;
 
 export const api = createApiClient();

@@ -31,6 +31,18 @@
 .identity-context { display: flex; gap: 12px; font-size: 16px; color: var(--ep-muted); }
 .identity-context .brand-icon { color: var(--ep-terra); margin-top: 2px; }
 .identity-visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.account-details { display: grid; gap: 24px; margin-top: 30px; }
+.account-address { display: grid; gap: 6px; overflow-wrap: anywhere; }
+.account-address > span { color: var(--ep-muted); font-size: 15px; }
+.account-facts { margin: 0; display: grid; gap: 16px; }
+.account-facts > div { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; align-items: center; }
+.account-facts dd { margin: 0; }
+.account-organizations { border-top: 1px solid var(--ep-line); padding-top: 24px; display: grid; gap: 16px; }
+.account-organizations h2 { font-size: 25px; }
+.account-organizations ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 18px; }
+.account-organizations li { display: grid; gap: 4px; overflow-wrap: anywhere; }
+.account-organizations li > span,.account-organizations > p { color: var(--ep-muted); }
+.account-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 @media(max-width: 960px) {
   .identity-story,.identity-panel { padding: 30px; }
 }

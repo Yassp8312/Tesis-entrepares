@@ -1,0 +1,13 @@
+# DA06 E05: integración de recorridos de cuenta
+
+12 de noviembre de 2026. SP03-T10, WI07/WI10, M01. Se conservan los contratos de API y las siete fuentes de diseño; las decisiones siguientes concretan la adaptación Vue.
+
+Se añade `requestResult` al transporte común para validar conjuntamente estado HTTP y proyección. `request` conserva compatibilidad. Los servicios de identidad rechazan estructuras o estados inesperados antes de mostrar éxito o instalar cuenta/CSRF. La sesión nativa del servidor continúa siendo la única fuente de identidad; AccessState orienta la interfaz y no es una autorización transferible.
+
+El estado de cuenta se proporciona por instancia de aplicación, siguiendo [provide/inject de Vue](https://vuejs.org/guide/components/provide-inject.html). Las generaciones de lectura descartan respuestas antiguas; login/logout se serializan. Se retiran las proyecciones privadas al empezar el cierre y solo un 204 permite confirmarlo. Si la respuesta es incierta se ofrece consulta/reintento explícito, conservando los datos retirados. Las contraseñas, tokens y contextos no se guardan en almacenamiento web.
+
+Se captura el fragmento privado antes del historial inicial y se limpia la navegación interna mediante un [guard previo de Vue Router](https://router.vuejs.org/guide/advanced/navigation-guards.html). El token vive en un cierre y nunca en props/campos ocultos. No se consume al abrir. La firma, identidad destinataria y vigencia siguen comprobándose en servidor. `/nueva-contrasena` es alias del formulario previsto `/restablecer-contrasena`, compatible con los correos ya emitidos, sin modificar el firmante. El ancla de accesibilidad se conserva.
+
+Confirmación y contraseña actualizan la consulta propia, sin copiar al usuario abierto los hechos del destinatario del enlace ni deducir una sesión nueva. La invalidación de memoria al abandonar el documento y la lectura al recuperar foco/restaurar historial atienden el ciclo de la página; [pageshow](https://developer.mozilla.org/en-US/docs/Web/API/Window/pageshow_event) puede ocurrir durante una restauración desde caché de navegación. No se afirma revocación instantánea entre pestañas o cobertura exhaustiva de navegadores.
+
+La recuperación manual muestra el formulario de alegación y conserva la decisión de disponibilidad en servidor. Un 503 no se convierte en aceptación o designación de revisores. La navegación cuenta/registro no habilita bolsas, publicación, permisos institucionales o SMTP. No se añaden servicios, dependencias de producto, modelos, migraciones o cambios en políticas pendientes. Las comprobaciones y sus límites están en [Recorridos de cuenta](../recorridos-cuenta.md).

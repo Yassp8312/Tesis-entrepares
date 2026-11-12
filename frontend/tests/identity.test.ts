@@ -88,9 +88,11 @@ test('los acuses uniformes no prometen entrega, nueva cuenta o recuperación con
 
 let server: ViteDevServer;
 let render: (props: Record<string, unknown>) => Promise<string>;
+let inspectRoute: (path: string) => Promise<{ fullPath: string; name: string; confirmation: string | null; reset: string | null }>;
+let renderAccount: (account: unknown, access: unknown) => Promise<string>;
 before(async () => {
   server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false, watch: null }, appType: 'custom' });
-  ({ renderIdentity: render } = await server.ssrLoadModule('/tests/render-identity.ts'));
+  ({ renderIdentity: render, inspectIdentityRoute: inspectRoute, renderAccount } = await server.ssrLoadModule('/tests/render-identity.ts'));
 });
 after(async () => { await server?.close(); });
 
@@ -145,4 +147,28 @@ test('aceptación y confirmación son estados distintos sin sesión o verificaci
   assert.match(accepted, /Solicitud recibida/); assert.doesNotMatch(accepted, /<form/);
   const confirmed = await render({ flow: 'confirm-email', state: 'success', hasLink: true });
   assert.match(confirmed, /Correo confirmado/); assert.match(confirmed, /no inicia una sesión/);
+});
+
+test('el guard real del router retira el fragmento antes de publicar la ruta y no consume', async () => {
+  const result = await inspectRoute('/confirmar-correo#token=synthetic%3Aprivate');
+  assert.deepEqual(result, { fullPath: '/confirmar-correo', name: 'identity-confirm-email', confirmation: 'synthetic:private', reset: null });
+  assert.equal((await inspectRoute('/nueva-contrasena#token=synthetic')).reset, 'synthetic');
+  assert.equal((await inspectRoute('/confirmar-correo?token=ignored')).confirmation, null);
+});
+test('mi cuenta distingue correo y respaldo, escapa organización/restricción y conserva una salida', async () => {
+  const html = await renderAccount({ id: requestId, email: 'account-synthetic@example.invalid', email_confirmed: true, personal_verified: false }, {
+    personal_verified: false, personal_capabilities: [], organization_contexts: [{ organization_id: requestId, representation_id: requestId, name: '<script>Entidad</script>', capabilities: [] }], restriction_summary: ['<img onerror="malicioso">'],
+  });
+  assert.match(html, /account-synthetic@example.invalid/); assert.match(html, /Confirmado/); assert.match(html, /Sin respaldo todavía/);
+  assert.match(html, /Cerrar sesión/); assert.doesNotMatch(html, /Solicitar confirmación de correo/);
+  assert.match(html, /&lt;script&gt;/); assert.match(html, /&lt;img/); assert.doesNotMatch(html, /<script>|<img onerror/);
+});
+test('mi cuenta no muestra una proyección de cuenta inesperada ni concede derechos por defecto', async () => {
+  const html = await renderAccount({ email: 'private@example.invalid', is_staff: true }, {});
+  assert.match(html, /No pudimos comprobar tu sesión/); assert.doesNotMatch(html, /private@example.invalid|is_staff|Correo de acceso/);
+});
+test('descartar el secreto después de un conflicto conserva la explicación de enlace no disponible', async () => {
+  const html = await render({ flow: 'confirm-email', state: 'unavailable-link', hasLink: false });
+  assert.match(html, /Este enlace ya no está disponible/); assert.match(html, /No se ha completado la operación/);
+  assert.doesNotMatch(html, /Necesitas el enlace de tu correo|<form/);
 });

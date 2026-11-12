@@ -3,6 +3,9 @@ import { RouterLink } from 'vue-router';
 import BrandIcon from '../../components/BrandIcon.vue';
 import ActionLink from '../../components/ActionLink.vue';
 import symbol from '../../assets/brand/symbol.svg';
+import { inject } from 'vue';
+import { identityContext } from '../identity/context.ts';
+const identity = inject(identityContext, null);
 </script>
 
 <template>
@@ -12,8 +15,8 @@ import symbol from '../../assets/brand/symbol.svg';
         <p class="eyebrow">COLABORACIÓN ACADÉMICA Y PROFESIONAL · CUBA</p>
         <h1 id="hero-title">Tu proyecto necesita <em>otras disciplinas.</em></h1>
         <p class="lead">Las buenas ideas crecen cuando encuentran con quién. Estamos construyendo un espacio para conectar personas con conocimientos complementarios y proyectos que necesitan distintas miradas.</p>
-        <ActionLink to="/acerca-de" label="Conoce la propuesta" icon="flecha" />
-        <p class="availability">La comunidad se está preparando. El registro aún no está disponible.</p>
+        <ActionLink :to="identity?.session.state.status === 'authenticated' ? '/mi-cuenta' : '/registro'" :label="identity?.session.state.status === 'authenticated' ? 'Ir a mi cuenta' : 'Crear mi cuenta'" icon="flecha" />
+        <p class="availability">El primer paso es tu cuenta. Los espacios de personas y proyectos se están preparando.</p>
       </div>
       <div class="meeting-panel" aria-label="Un punto de encuentro entre disciplinas">
         <div class="panel-top"><span class="eyebrow">PUNTO DE ENCUENTRO</span><span class="small-index">01 — ∞</span></div>

@@ -27,6 +27,7 @@ const emitting = ref(false);
 const busy = computed(() => props.state === 'submitting' || emitting.value);
 const linked = computed(() => ['confirm-email', 'reset-password'].includes(props.flow));
 const linkFailed = computed(() => ['invalid-link', 'expired-link', 'unavailable-link'].includes(props.state));
+const missingLink = computed(() => linked.value && !props.hasLink && !linkFailed.value);
 const unavailable = computed(() => props.flow === 'recover-account' && !props.manualRecoveryAvailable);
 const done = computed(() => !unavailable.value && ['accepted', 'success'].includes(props.state));
 const errors = computed(() => ({ ...(edited.value ? {} : props.problem?.fields), ...localErrors.value }));
@@ -70,13 +71,13 @@ async function submit() {
 
     <div v-if="done" ref="summary" tabindex="-1" class="identity-result" role="status" aria-live="polite">
       <BrandIcon name="comprobar" /><h2>{{ successTitle }}</h2><p>{{ successText }}</p>
-      <RouterLink class="ep-button ep-button--primary" :to="flow === 'login' ? '/' : '/entrar'">{{ flow === 'login' ? 'Volver al inicio' : 'Ir a entrar' }}</RouterLink>
+      <RouterLink class="ep-button ep-button--primary" :to="flow === 'login' ? '/mi-cuenta' : '/entrar'">{{ flow === 'login' ? 'Ver mi cuenta' : 'Ir a entrar' }}</RouterLink>
       <RouterLink v-if="state === 'accepted' && flow === 'register'" class="text-link" to="/recuperar-acceso">Opciones para recuperar el acceso</RouterLink>
     </div>
 
     <div v-else-if="linkFailed || (linked && !hasLink)" class="identity-result">
-      <BrandIcon name="tiempo" /><h2>{{ linked && !hasLink ? 'Necesitas el enlace de tu correo' : linkTitle }}</h2>
-      <p>{{ linked && !hasLink ? 'Abre el enlace que recibiste por correo para continuar. Visitar esta página por sí solo no confirma el correo ni cambia la contraseña.' : 'No se ha completado la operación con este enlace. Puede haber caducado, haberse utilizado o haber sido sustituido.' }}</p>
+      <BrandIcon name="tiempo" /><h2>{{ missingLink ? 'Necesitas el enlace de tu correo' : linkTitle }}</h2>
+      <p>{{ missingLink ? 'Abre el enlace que recibiste por correo para continuar. Visitar esta página por sí solo no confirma el correo ni cambia la contraseña.' : 'No se ha completado la operación con este enlace. Puede haber caducado, haberse utilizado o haber sido sustituido.' }}</p>
       <RouterLink class="ep-button ep-button--primary" :to="flow === 'reset-password' ? '/recuperar-acceso' : '/entrar'">{{ flow === 'reset-password' ? 'Solicitar otro enlace' : 'Volver a entrar' }}</RouterLink>
     </div>
 

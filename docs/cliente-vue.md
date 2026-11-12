@@ -1,5 +1,7 @@
 # Cliente Vue y solicitudes comunes
 
+Actualización SP03-T10: los [recorridos de cuenta](recorridos-cuenta.md) ya conectan las pantallas con API real, sesión nativa, renovación CSRF y limpieza de datos privados. La vista previa conserva sus datos simulados; los resultados históricos del incremento original permanecen identificados más abajo.
+
 SP01-T07, 3 de noviembre de 2026. Aplicación Vue 3 y TypeScript con navegación HTML5, cliente HTTP y proxy local al servidor Django. Se conservan las dependencias fijadas y el monolito modular.
 
 ## Ejecutar localmente

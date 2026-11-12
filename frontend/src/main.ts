@@ -1,12 +1,24 @@
 import { createApp } from 'vue';
 import App from './App.vue';
 import { createAppRouter } from './router.ts';
+import { api } from './api/client.ts';
+import { createPrivateLinks } from './features/identity/private-links.ts';
+import { createIdentitySession } from './features/identity/session.ts';
+import { identityContext } from './features/identity/context.ts';
 import './assets/tokens.css';
 import './assets/app.css';
 import './components/components.css';
 
-const router = createAppRouter();
+const links = createPrivateLinks();
+links.scrubInitial(window.location, window.history);
+const session = createIdentitySession(api, links.clear);
+const router = createAppRouter(undefined, links);
 const app = createApp(App);
+app.provide(identityContext, { session, links });
 app.use(router);
 await router.isReady();
 app.mount('#app');
+void session.refresh();
+window.addEventListener('pagehide', () => session.invalidate());
+window.addEventListener('pageshow', event => { if (event.persisted) void session.refresh(); });
+window.addEventListener('focus', () => { void session.refresh(); });
