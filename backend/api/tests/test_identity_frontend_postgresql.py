@@ -133,7 +133,10 @@ def test_typescript_journeys_use_real_http_csrf_sessions_and_single_use_links(
                 challenge_id=browser_reset.pk, account_id=browser_account.pk
             )
             browser_reset_token = password_reset_signer().issue(data, credentials)
-        output = root / ".cache/sp03-t10/browser"
+        output = Path(
+            os.environ.get("ENTREPARES_BROWSER_OUTPUT", root / ".cache/sp03-t10/browser")
+        ).resolve()
+        assert output.is_relative_to((root / ".cache").resolve())
         browser_check = subprocess.run(
             [executable, "frontend/tests/integration/identity-browser.mjs"],
             input=json.dumps(

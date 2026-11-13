@@ -53,8 +53,8 @@ export function validateIdentity(flow: IdentityFlow, values: IdentityValues): Id
     if (flow !== 'login' && values.password !== values.repeat_password) errors.repeat_password = 'Las contraseñas deben coincidir.';
   }
   if (flow === 'recover-account') {
-    if (!values.reply_contact.trim()) errors.reply_contact = 'Indica una vía por la que puedan responderte.';
-    else if (values.reply_contact.length > 1000) errors.reply_contact = 'Usa hasta 1000 caracteres para el contacto.';
+    if (!values.reply_contact.trim()) errors.reply_contact = 'Indica un nuevo correo al que tengas acceso.';
+    else if (values.reply_contact.trim().length > 254 || !/^[^\s@]+@[^\s@]+$/.test(values.reply_contact.trim())) errors.reply_contact = 'Revisa el formato del nuevo correo. Admite hasta 254 caracteres.';
     if (!values.statement.trim()) errors.statement = 'Explica brevemente por qué necesitas recuperar el acceso.';
     else if (values.statement.length > 5000) errors.statement = 'Usa hasta 5000 caracteres para la explicación.';
   }

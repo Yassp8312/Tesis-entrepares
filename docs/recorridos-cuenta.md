@@ -4,7 +4,7 @@ SP03-T10. Fecha del cliente: 12 de noviembre de 2026. WI07/WI10, DV06, M01, RNF0
 
 ## Disponibilidad y recorridos
 
-Las seis pantallas de T01 se conectan a las variantes de API protegidas de T09. La navegación ofrece entrada, creación y consulta propia de cuenta, conservando tipografía, colores, recursos locales, foco y pie «Apoyar a Jorge». La portada no presenta las funciones futuras de comunidad/publicación como disponibles.
+Las seis pantallas de T01 se conectan a las variantes de API protegidas de T09. La navegación ofrece entrada, creación y consulta propia de cuenta, conservando tipografía, colores, recursos locales, foco y pie del proyecto. La portada no presenta las funciones futuras de comunidad/publicación como disponibles.
 
 | Pantalla | Acción explícita y resultado requerido |
 | --- | --- |
@@ -18,7 +18,7 @@ Las seis pantallas de T01 se conectan a las variantes de API protegidas de T09. 
 
 El alias de contraseña admite la ruta que los correos de T05 ya emiten. No se reescriben las fuentes DSRM, los enlaces del servidor o sus firmas. Abrir una pantalla nunca consume el enlace: confirmación y contraseña necesitan el envío explícito del formulario. La repetición de contraseña es local y no se envía; los secretos conservan sus caracteres exactos. El campo interno `flow` y propiedades adicionales tampoco pasan al JSON de la operación.
 
-El formulario manual puede presentar la alegación al servidor, que decide si existe procedimiento configurado. Mostrarlo no declara habilitado ese procedimiento ni identifica un revisor. Un 503 se presenta como vía no disponible y no se transforma en aceptación. Registro y correo también conservan sus requisitos de origen, firmante y configuración del despliegue. Este incremento no modifica el `.env` privado, configura SMTP o concede respaldos académicos.
+El formulario manual permite registrar una alegación. El servidor comprueba el procedimiento y la autoridad al revisar el expediente. La recepción de la alegación no declara habilitada su revisión ni identifica un revisor. La configuración se comprueba en las operaciones de revisión; un 202 de recepción no acredita disponibilidad del encargado o aprobación. Registro y correo también conservan sus requisitos de origen, firmante y configuración del despliegue. Este incremento no modifica el `.env` privado, configura SMTP o concede respaldos académicos.
 
 ## Transporte y respuestas
 

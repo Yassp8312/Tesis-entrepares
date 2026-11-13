@@ -102,7 +102,7 @@ async function submit() {
           <button type="button" class="identity-password-toggle" :aria-pressed="showPassword" :aria-controls="`identity-${passwordField}${newPassword ? ' identity-repeat_password' : ''}`" @click="showPassword = !showPassword">{{ showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña' }}</button>
         </template>
         <template v-if="flow === 'recover-account'">
-          <TextField v-model="values.reply_contact" id="identity-reply_contact" name="reply_contact" label="Contacto para recibir una respuesta" maxlength="1000" required hint="Una vía privada a la que todavía tengas acceso. Aportarla no autoriza un cambio de cuenta." :error="errors.reply_contact" />
+          <TextField v-model="values.reply_contact" id="identity-reply_contact" name="reply_contact" label="Nuevo correo para recuperar el acceso" type="email" autocomplete="email" inputmode="email" autocapitalize="none" :spellcheck="false" maxlength="254" required hint="Un correo al que tengas acceso. Su control deberá comprobarse durante la revisión privada; aportarlo no autoriza el cambio de cuenta." :error="errors.reply_contact" />
           <TextAreaField v-model="values.statement" id="identity-statement" name="statement" label="¿Qué ha ocurrido?" maxlength="5000" required hint="Explica tu situación. No incluyas contraseñas, códigos de acceso o documentos privados. Hasta 5000 caracteres." :error="errors.statement" />
         </template>
         <p v-if="flow === 'confirm-email'" class="identity-context"><BrandIcon name="correo" />Al continuar se comprobará el enlace de tu correo. Abrirlo no confirma automáticamente la cuenta.</p>

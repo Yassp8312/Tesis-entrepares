@@ -52,7 +52,7 @@ async function showErrors() { errors.value = true; await nextTick(); emailContro
       <TextField v-model="modalNote" label="Nota de ejemplo" hint="No se guarda ni se envía." />
       <template #footer><BaseButton label="Volver al ejemplo" variant="secondary" @click="modal = false" /><BaseButton label="Confirmar ejemplo" @click="modal = false; count++" /><BaseButton label="Desmontar ejemplo" variant="text" @click="removed = true; modal = false" /></template>
     </ModalDialog>
-    <footer class="example-footer"><a href="https://jorge-coffee.onrender.com/" target="_blank" rel="noopener noreferrer">Apoyar a Jorge</a></footer>
+    <footer class="example-footer">Entrepares · Biblioteca de componentes.</footer>
   </main>
 </template>
 
@@ -70,6 +70,5 @@ async function showErrors() { errors.value = true; await nextTick(); emailContro
 .examples .ep-notice + .ep-notice { margin-top: 16px; }
 .example-dialog-controls { border-top: 1px solid var(--ep-control); margin-top: 36px; }
 .example-footer { margin-top: 44px; font-size: 14px; }
-.example-footer a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 4px; }
 @media(max-width: 800px) { .example-grid { grid-template-columns: 1fr; gap: 12px; } }
 </style>

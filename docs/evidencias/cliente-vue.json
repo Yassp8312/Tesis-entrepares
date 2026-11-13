@@ -22,8 +22,7 @@
     "estado": "Presentación inicial; sin funciones de negocio ni datos ficticios del producto",
     "marca": "Propuesta v1 integrada inicialmente; SP01-T08 pendiente",
     "recursos_locales_verificados": 12,
-    "fuentes_y_licencias": "TTF locales y licencias incluidas en dist/licenses",
-    "enlace_pie": "https://jorge-coffee.onrender.com/"
+    "fuentes_y_licencias": "TTF locales y licencias incluidas en dist/licenses"
   },
   "cliente_http": {
     "espacio": "/api/v1/",
@@ -80,7 +79,6 @@
       "height": 844,
       "horizontalOverflow": false,
       "imagesLoaded": true,
-      "supportHref": "https://jorge-coffee.onrender.com/",
       "titleFontLoaded": true,
       "width": 390
     },
@@ -123,5 +121,6 @@
     "Sin collectstatic y retorno de navegación Django de SP01-T09, HTTPS del piloto o despliegue Linux",
     "Sin medición de rendimiento, compatibilidad exhaustiva o certificación WCAG",
     "La compilación no se publica ni se registra en Sites; trabajo únicamente local"
-  ]
+  ],
+  "edicion_academica_2026_11_13": "Se retiraron referencias de promoción personal de esta copia de consulta. Las huellas de artefactos corresponden a sus commits originales; se conservan los resultados de las pruebas."
 }

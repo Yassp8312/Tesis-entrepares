@@ -1,6 +1,6 @@
 # Compilación y entrega web
 
-SP01-T09, 3 de noviembre de 2026. Django sirve el documento Vue compilado y WhiteNoise entrega sus recursos en el mismo origen que `/api/v1/`. La identidad y el enlace «Apoyar a Jorge» se conservan.
+SP01-T09, 3 de noviembre de 2026. Django sirve el documento Vue compilado y WhiteNoise entrega sus recursos en el mismo origen que `/api/v1/`. Se conserva la identidad visual del proyecto académico.
 
 Para instalar desde una copia nueva, seguir primero [Instalación y arranque](instalacion-y-arranque.md), verificada en SP01-T11. Esta guía amplía la etapa de entrega y mantiene la evidencia de T09.
 

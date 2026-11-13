@@ -26,4 +26,4 @@ La decisión técnica `docs/decisiones/DA03-E01-dependencias.md` actualiza DRF 3
 
 ## Interfaz pública
 
-Usar los recursos de identidad visual de Entrepares y adaptar los componentes a móvil y computadora. Incluir en el pie un enlace pequeño, visible y funcional a `https://jorge-coffee.onrender.com/` con el texto «Apoyar a Jorge».
+Usar los recursos de identidad visual de Entrepares y adaptar los componentes a móvil y computadora. Entrepares es un proyecto académico: sus entregables no incluyen enlaces de donación ni promociones personales.

@@ -45,7 +45,7 @@ async function selectNavigation() {
   <footer class="site-footer">
     <div class="container footer-inner">
       <div><RouterLink to="/" aria-label="Entrepares, inicio"><img :src="logoWhite" width="180" height="34" alt="Entrepares" /></RouterLink><p>Personas y proyectos para colaborar.</p></div>
-      <div class="footer-note"><p>Un punto de encuentro entre disciplinas.</p><a href="https://jorge-coffee.onrender.com/" target="_blank" rel="noopener noreferrer">Apoyar a Jorge <BrandIcon name="externo" /></a></div>
+      <div class="footer-note"><p>Un punto de encuentro entre disciplinas.</p></div>
     </div>
   </footer>
 </template>

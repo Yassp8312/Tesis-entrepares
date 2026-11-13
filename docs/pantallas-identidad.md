@@ -1,8 +1,10 @@
 # Pantallas de identidad
 
+Actualización SP03-T11: el contacto privado de recuperación es un nuevo correo, con tipo email y hasta 254 caracteres, conforme al procedimiento DR-SP03-T06-01 y a la API vigente. Las referencias genéricas de contacto de T01 conservan su carácter histórico.
+
 Actualización SP03-T10: los [recorridos de cuenta](recorridos-cuenta.md) ya conectan las pantallas con API real, sesión nativa, renovación CSRF y limpieza de datos privados. La vista previa conserva sus datos simulados; los resultados históricos del incremento original permanecen identificados más abajo.
 
-**SP03-T01 · 9 de noviembre de 2026.** Se completa el diseño de seis pantallas reutilizables con la identidad de Entrepares. Se mantienen la tipografía local, papel/terracota/tinta, símbolo, componentes comunes y pie con «Apoyar a Jorge».
+**SP03-T01 · 9 de noviembre de 2026.** Se completa el diseño de seis pantallas reutilizables con la identidad de Entrepares. Se mantienen la tipografía local, papel/terracota/tinta, símbolo, componentes comunes y pie del proyecto.
 
 Esta entrega es de presentación: las pantallas emiten intenciones internas y reciben estados de su coordinador. Los casos reales de cuenta, CSRF, firma y recuperación corresponden a SP03-T02–T09; la conexión de los recorridos a la API corresponde a **SP03-T10**. La portada y las rutas públicas continúan describiendo la disponibilidad real del producto.
 

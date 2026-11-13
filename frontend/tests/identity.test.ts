@@ -40,10 +40,15 @@ test('los límites de correo y contraseña respetan el contrato y las contraseñ
 
 test('recuperación privada exige sus tres campos y acota contacto y explicación', () => {
   assert.deepEqual(Object.keys(validateIdentity('recover-account', emptyValues())), ['claimed_email', 'reply_contact', 'statement']);
-  const values = { ...emptyValues(), email: 'prueba@example.invalid', reply_contact: 'a'.repeat(1000), statement: 'b'.repeat(5000) };
+  const values = { ...emptyValues(), email: 'prueba@example.invalid', reply_contact: 'a'.repeat(238) + '@example.invalid', statement: 'b'.repeat(5000) };
   assert.deepEqual(validateIdentity('recover-account', values), {});
   const errors = validateIdentity('recover-account', { ...values, reply_contact: values.reply_contact + 'a', statement: values.statement + 'b' });
   assert.ok(errors.reply_contact); assert.ok(errors.statement);
+});
+
+test('la recuperación manual pide un nuevo correo y no acepta un contacto de otra clase', async () => {
+  const values = { ...emptyValues(), email: 'prueba@example.invalid', reply_contact: '@usuario-telegram', statement: 'Caso sintético.' };
+  assert.ok(validateIdentity('recover-account', values).reply_contact);
 });
 
 test('los errores de acceso no revelan existencia de cuentas ni deshabilitación', () => {
