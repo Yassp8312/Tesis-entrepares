@@ -4,6 +4,8 @@ from uuid import UUID, uuid5
 
 NAMESPACE = UUID("5b0f5f0e-6c1c-4f5e-9d0a-8f3f1c0d2e10")
 REFERENCE = "DR-E01 decisiones operativas provisionales, 27 de diciembre de 2026"
+# La recuperación solo admite su procedimiento ya adoptado, no una referencia libre.
+RECOVERY_PROCEDURE = "DR-SP03-T06-01"
 CONDITIONS = (
     "Q03_Q08_opportunity_calendar",
     "RF45_publication_mutation",
