@@ -31,3 +31,9 @@ def lock_delivery_opportunity(*, opportunity_id) -> OpportunityDeliveryState | N
         .first()
     )
     return OpportunityDeliveryState(*row) if row else None
+
+
+def get_reminder_content(*, opportunity_id):
+    return Opportunity.objects.values("title", "expires_at", "owner_organization_id").get(
+        pk=opportunity_id
+    )

@@ -31,3 +31,6 @@ class ConfirmationOutboxState:
 
 class ConfirmationOutboxConflict(Exception):
     """La salida ya no admite la transición del ejemplo; no incluye su destino."""
+
+
+EXPIRY_REMINDER_TEMPLATE = "opportunities.expiry_reminder.v1"

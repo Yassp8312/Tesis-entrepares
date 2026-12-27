@@ -6,6 +6,7 @@ from collections import Counter
 from django.core.management.base import BaseCommand, CommandError
 
 from application.delivery.confirmation import email_confirmation_template
+from application.delivery.expiry_reminder import expiry_reminder_template
 from application.delivery.password_reset import password_reset_template
 from application.delivery.transports import DjangoEmailTransport
 from application.delivery.worker import OutboxWorker
@@ -35,6 +36,7 @@ class Command(BaseCommand):
                 password_reset_template(
                     signer=password_reset_signer(), origin=password_reset_origin()
                 ),
+                expiry_reminder_template(origin=confirmation_origin()),
             )
             worker = OutboxWorker(transport=DjangoEmailTransport(), templates=templates)
             for _ in range(limit):
