@@ -10,7 +10,7 @@ from modules.academics.models import (
     Institution,
     ResearcherAward,
 )
-from modules.text_search import Fold, pattern
+from modules.text_search import matches
 
 
 def _discipline(row):
@@ -23,7 +23,7 @@ def _institution(row):
 
 def _listing(rows, project, *, q, page, page_size):
     if q:
-        rows = rows.alias(search=Fold("name")).filter(search__contains=pattern(q))
+        rows = rows.filter(matches(q, "name"))
     rows = rows.order_by(Lower("name"), "pk")
     return paginate(
         count=rows.count(),

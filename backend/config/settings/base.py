@@ -120,6 +120,7 @@ WHITENOISE_ALLOW_ALL_ORIGINS = False
 WHITENOISE_IMMUTABLE_FILE_TEST = immutable_frontend_file
 WHITENOISE_ADD_HEADERS_FUNCTION = frontend_static_headers
 EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"
+DEFAULT_FROM_EMAIL = env_string("DEFAULT_FROM_EMAIL", "no-reply@entrepares.invalid")
 
 # Claves solo en memoria/configuración. Cambiar SECRET_KEY invalida los enlaces v1
 # pendientes salvo que se configure un anillo explícito con la clave anterior.

@@ -1,12 +1,12 @@
 """M02: perfil propio y bolsa. Las proyecciones ajenas excluyen contactos ocultos."""
 
-from django.db.models import Exists, OuterRef, Q
+from django.db.models import Exists, OuterRef
 from django.db.models.functions import Lower
 
 from core.contacts import external_url
 from core.paging import paginate
 from modules.profiles.models import Contact, Education, Profile
-from modules.text_search import Fold, pattern
+from modules.text_search import matches
 
 
 def _contact(row):
@@ -106,15 +106,9 @@ def list_directory(
     if account_ids is not None:
         rows = rows.filter(account_id__in=account_ids)
     if q:
-        text = pattern(q)
-        rows = rows.alias(name_text=Fold("full_name"), interest_text=Fold("interests")).filter(
-            Q(name_text__contains=text)
-            | Q(interest_text__contains=text)
-            | Exists(
-                education.alias(discipline_text=Fold("discipline__name")).filter(
-                    discipline_text__contains=text
-                )
-            )
+        rows = rows.filter(
+            matches(q, "full_name", "interests")
+            | Exists(education.filter(matches(q, "discipline__name")))
         )
     rows = rows.order_by(Lower("full_name"), "pk")
 

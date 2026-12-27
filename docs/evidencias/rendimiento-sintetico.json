@@ -1,0 +1,161 @@
+{
+  "volume": {
+    "profiles": 5000,
+    "opportunities": 3000,
+    "publications": 2000
+  },
+  "environment": {
+    "python": "3.13.17",
+    "cpu": 2,
+    "gunicorn_workers": 3,
+    "network": "local, sin latencia",
+    "postgresql": 170011
+  },
+  "requests_per_case": 100,
+  "concurrency": {
+    "1": {
+      "oportunidades, primera página": {
+        "median_ms": 15.6,
+        "p95_ms": 17.8,
+        "max_ms": 97.9,
+        "per_second": 59.7,
+        "bytes": 15158
+      },
+      "oportunidades, búsqueda": {
+        "median_ms": 22.9,
+        "p95_ms": 25.2,
+        "max_ms": 26.8,
+        "per_second": 43.3,
+        "bytes": 15140
+      },
+      "oportunidades, última página": {
+        "median_ms": 18.6,
+        "p95_ms": 21.9,
+        "max_ms": 49.6,
+        "per_second": 50.4,
+        "bytes": 16174
+      },
+      "oportunidad, detalle": {
+        "median_ms": 10.5,
+        "p95_ms": 11.9,
+        "max_ms": 14.2,
+        "per_second": 93.0,
+        "bytes": 739
+      },
+      "novedades, primera página": {
+        "median_ms": 12.1,
+        "p95_ms": 14.0,
+        "max_ms": 15.8,
+        "per_second": 80.4,
+        "bytes": 18649
+      },
+      "novedades, búsqueda": {
+        "median_ms": 21.1,
+        "p95_ms": 24.7,
+        "max_ms": 28.1,
+        "per_second": 46.0,
+        "bytes": 18616
+      },
+      "bolsa, primera página": {
+        "median_ms": 39.8,
+        "p95_ms": 45.0,
+        "max_ms": 46.8,
+        "per_second": 24.6,
+        "bytes": 13266
+      },
+      "bolsa, búsqueda": {
+        "median_ms": 47.1,
+        "p95_ms": 50.8,
+        "max_ms": 56.3,
+        "per_second": 21.0,
+        "bytes": 13122
+      },
+      "bolsa, perfil": {
+        "median_ms": 29.6,
+        "p95_ms": 32.5,
+        "max_ms": 36.2,
+        "per_second": 33.4,
+        "bytes": 895
+      },
+      "cuenta propia": {
+        "median_ms": 17.1,
+        "p95_ms": 19.0,
+        "max_ms": 20.2,
+        "per_second": 57.7,
+        "bytes": 319
+      }
+    },
+    "10": {
+      "oportunidades, primera página": {
+        "median_ms": 69.4,
+        "p95_ms": 79.9,
+        "max_ms": 85.9,
+        "per_second": 141.4,
+        "bytes": 15158
+      },
+      "oportunidades, búsqueda": {
+        "median_ms": 102.2,
+        "p95_ms": 116.8,
+        "max_ms": 126.5,
+        "per_second": 96.3,
+        "bytes": 15140
+      },
+      "oportunidades, última página": {
+        "median_ms": 86.9,
+        "p95_ms": 101.6,
+        "max_ms": 118.3,
+        "per_second": 112.1,
+        "bytes": 16174
+      },
+      "oportunidad, detalle": {
+        "median_ms": 49.6,
+        "p95_ms": 56.9,
+        "max_ms": 61.4,
+        "per_second": 197.3,
+        "bytes": 739
+      },
+      "novedades, primera página": {
+        "median_ms": 51.6,
+        "p95_ms": 60.9,
+        "max_ms": 64.1,
+        "per_second": 186.4,
+        "bytes": 18649
+      },
+      "novedades, búsqueda": {
+        "median_ms": 98.1,
+        "p95_ms": 116.0,
+        "max_ms": 122.8,
+        "per_second": 98.5,
+        "bytes": 18616
+      },
+      "bolsa, primera página": {
+        "median_ms": 197.8,
+        "p95_ms": 220.7,
+        "max_ms": 231.4,
+        "per_second": 50.0,
+        "bytes": 13266
+      },
+      "bolsa, búsqueda": {
+        "median_ms": 250.1,
+        "p95_ms": 283.0,
+        "max_ms": 293.0,
+        "per_second": 39.8,
+        "bytes": 13122
+      },
+      "bolsa, perfil": {
+        "median_ms": 171.1,
+        "p95_ms": 192.7,
+        "max_ms": 201.1,
+        "per_second": 57.7,
+        "bytes": 895
+      },
+      "cuenta propia": {
+        "median_ms": 109.5,
+        "p95_ms": 116.2,
+        "max_ms": 121.6,
+        "per_second": 90.2,
+        "bytes": 319
+      }
+    }
+  }
+}

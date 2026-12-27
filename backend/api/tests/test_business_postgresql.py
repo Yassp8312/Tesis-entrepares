@@ -1068,3 +1068,26 @@ def test_business_operations_were_checked_against_the_contract():
     expected = {f"API{n:03}" for n in [*range(12, 95), 98, 99]}
     if len(EXERCISED) > 60:
         assert expected - EXERCISED == set()
+
+
+@pytest.mark.parametrize(
+    ("query", "expected"),
+    [
+        ("ANÁLISIS de energia", 1),
+        ("ano 100% (beta)", 1),
+        ("a.lisis", 0),
+        (".*", 0),
+        ("(", 1),
+        ("[", 0),
+        ("\\", 0),
+        ("***:(?i)a", 0),
+        ("(a+)+$", 0),
+    ],
+)
+def test_search_ignores_accents_and_takes_every_symbol_literally(world, query, expected):
+    world["ana"].post(
+        "me/opportunities/",
+        opportunity(title="Análisis de ENERGÍA", description="Año 100% (beta)"),
+    )
+    found = world["visitante"].get("opportunities/", q=query)["results"]
+    assert len([row for row in found if row["title"] == "Análisis de ENERGÍA"]) == expected

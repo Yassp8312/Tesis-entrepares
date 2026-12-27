@@ -4,7 +4,7 @@ from django.db.models import Q
 
 from core.paging import paginate
 from modules.publications.models import Publication
-from modules.text_search import Fold, pattern
+from modules.text_search import matches
 
 
 def _public(row):
@@ -66,10 +66,7 @@ def list_public(*, kind=None, q=None, now, page, page_size):
     if kind:
         rows = rows.filter(kind=kind)
     if q:
-        text = pattern(q)
-        rows = rows.alias(title_text=Fold("title"), body_text=Fold("body")).filter(
-            Q(title_text__contains=text) | Q(body_text__contains=text)
-        )
+        rows = rows.filter(matches(q, "title", "body"))
     return _page(rows, _public, page, page_size)
 
 

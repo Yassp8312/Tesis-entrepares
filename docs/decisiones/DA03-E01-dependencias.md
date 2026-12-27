@@ -23,3 +23,7 @@ PostgreSQL local es 17.5. La preparación de una base del proyecto y la revisió
 - [Aviso del proyecto sobre AdminRenderer](https://github.com/encode/django-rest-framework/security/advisories/GHSA-g47c-3xmw-q6m2).
 - [Metadatos de DRF 3.18.3 en PyPI](https://pypi.org/pypi/djangorestframework/3.18.3/json).
 - [Requisitos de PostgreSQL en Django 5.2](https://docs.djangoproject.com/en/5.2/ref/databases/#postgresql-notes).
+
+## Actualización del 27 de diciembre de 2026
+
+Django pasa de 5.2.18 a **5.2.20**, sqlparse de 0.6.0 a **0.6.1** y Vite de 8.3.5 a **8.3.7**, dentro de las mismas series, porque las anteriores tenían avisos de seguridad publicados. Después, `pip-audit` y `npm audit` no informan de vulnerabilidades conocidas. Se añade `jsonschema` solo para las pruebas de contrato.

@@ -1037,7 +1037,7 @@ code {
   gap: 16px;
   align-items: stretch
 }
-.row-card>.ep-button {
+.row-card>.ep-button,.long-form section>.ep-button,.stack>.ep-button {
   align-self: flex-start
 }
 .row-card legend,.check-group legend {

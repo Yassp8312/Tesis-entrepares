@@ -24,6 +24,9 @@ for variable, field in [
 ]:
     DATABASES["default"][field] = env_string(variable, required=True)  # noqa: F405
 
+# Cifrar el tramo hasta la base salvo decisión expresa, por ejemplo con un socket local.
+DATABASES["default"]["OPTIONS"]["sslmode"] = env_string("POSTGRES_SSLMODE", "require")  # noqa: F405
+
 for origin in CSRF_TRUSTED_ORIGINS:  # noqa: F405
     parsed = urlsplit(origin)
     if parsed.scheme != "https" or not parsed.hostname or parsed.path or "*" in origin:
@@ -39,7 +42,9 @@ if env_bool("DJANGO_TRUST_PROXY_SSL_HEADER", False):
 
 EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
 EMAIL_HOST = env_string("EMAIL_HOST")
-EMAIL_PORT = 587
+EMAIL_PORT = int(env_string("EMAIL_PORT", "587"))
 EMAIL_USE_TLS = True
 EMAIL_HOST_USER = env_string("EMAIL_HOST_USER")
 EMAIL_HOST_PASSWORD = env_string("EMAIL_HOST_PASSWORD")
+if EMAIL_HOST and DEFAULT_FROM_EMAIL.endswith(".invalid"):  # noqa: F405
+    raise ImproperlyConfigured("El envío de correo requiere DEFAULT_FROM_EMAIL.")

@@ -616,3 +616,37 @@ Se aplica la instrucción vigente para proyectos académicos: pie, maqueta, inst
 Los estados de desarrollo antes/después son idénticos: **46 tablas, 32 migraciones con fechas, cuatro vistas, siete FK compuestas y cero filas en las 37 tablas de negocio**. Solo persisten `entrepares_development` y `entrepares_test`; las bases efímeras se eliminan. PostgreSQL privado 17.11/55432 estaba detenido, se inició para estas pruebas y se dejó detenido. Sin SMTP externo, cuentas reales, datos de participantes o cambios a servicios del usuario. No se acreditan recepción de correo externo, revisión humana ejecutada, conformidad WCAG completa, capacidad nacional o resultados del piloto.
 
 Guía [Comprobación de identidad](comprobacion-identidad.md) y evidencia [comprobacion-identidad.json](evidencias/comprobacion-identidad.json). Aporte a WI07/WI08/WI09, M01/M03/M08/M09/M10, AT02/AT07/AT08/AT18, CT01/CT10/VD04 y RNF01/02/03/04/06/14 en el alcance implementado; CT11 conserva sus límites externos. **SP03: once de 13 tareas completadas**, con commit local, sin push o etiqueta. Siguiente **SP03-T12: ensayar publicación y revocación tempranas**, integración interna aislada de M04/M05/M08/M10 con datos sintéticos, orden de bloqueos PostgreSQL y denegación posterior a la retirada; no añade endpoints de publicación.
+
+## 27 de diciembre de 2026
+
+### SP03-T12 a SP15 completados en código; SP16 y SP17 parciales
+
+El promotor delega las decisiones pendientes para completar el sistema. Se registran en [DR-E01](decisiones/DR-E01-decisiones-operativas-provisionales.md) como provisionales. Todo el trabajo está en la rama `desarrollo`, con commits por grupo de sprints en vez de una rama por sprint.
+
+| Sprint | Resultado |
+| --- | --- |
+| SP03 | T12 cubierto con los casos reales y sus pruebas de concurrencia. T13: identidad y CSP comprobadas en navegador. |
+| SP04 | Catálogos, perfil propio con historial, bolsa y filtros |
+| SP05 | Verificación manual, ámbitos, dominios, distinciones y delegaciones |
+| SP06–SP07 | Solicitud y revisión de entidades, datos públicos, representantes |
+| SP08–SP11 | Oportunidades personales y de entidad, edición con versión, cierre, extensión, reactivación, historial, vencimiento y aviso |
+| SP12–SP13 | Novedades, eventos y destacados |
+| SP14–SP15 | Reportes, decisiones, medidas, revisión e historial |
+| SP16 | Regresión, contrato, seguridad y recorrido de navegador. **Falta** revisión externa y lector de pantalla. |
+| SP17 | Copias ensayadas, modo producción local, rendimiento sintético, manuales. **Falta** servidor real, SMTP real y medición desde Cuba. |
+| SP18–SP19 | **Sin iniciar.** Requieren personas y acuerdos institucionales. |
+
+No se cambió ningún modelo ni migración.
+
+**Comprobaciones:**
+
+- Servidor: 818 pruebas sin base y 1576 con PostgreSQL 17, correctas. Las operaciones de negocio se contrastan con OpenAPI en cada respuesta.
+- Cliente: 160 pruebas, tipos y compilación. `frontend/e2e/recorrido.mjs` recorre once etapas con cinco cuentas en Chromium, a 1280, 390 y 320 píxeles, sin errores de consola, CSP, desbordes ni controles sin nombre.
+- Dependencias: se corrigieron avisos de Django, sqlparse y Vite ([DA03 E01](decisiones/DA03-E01-dependencias.md)).
+- Copia: 46 tablas restauradas en una base efímera con los mismos recuentos. Se rechazan una copia alterada y una base ocupada.
+- Rendimiento: con 5 000 perfiles, 3 000 oportunidades, 2 000 novedades y diez solicitudes simultáneas, el p95 más alto fue de 283 ms (búsqueda en la bolsa). La medición descubrió una búsqueda de 1 146 ms que bajó a 117 ms. Son cifras locales, sin red: [rendimiento-sintetico.json](evidencias/rendimiento-sintetico.json).
+
+**Defectos encontrados y corregidos:** una prueba previa dependía de fechas fijas ya pasadas; el remitente y el puerto de correo no se podían configurar en producción; la conexión de producción a PostgreSQL no exigía cifrado.
+
+**Límites:** se trabajó en Linux con Python 3.13.17/3.13.18 y Node 24.24.0, así que `scripts/comprobar.ps1` y la comprobación de dependencias, que exigen Node 24.18.0, quedan por ejecutar en la máquina del promotor. La revisión automática de accesibilidad no acredita conformidad WCAG. Los límites funcionales están en DR-E01.
+

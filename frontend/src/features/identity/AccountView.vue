@@ -64,6 +64,7 @@ async function logout() {
         <InlineNotice v-else-if="confirmationSent" title="Solicitud recibida" message="Si procede, recibirás indicaciones en tu correo actual. La solicitud no garantiza su entrega ni concede un respaldo." tone="success" announce="polite" />
       </div>
       <BaseButton v-if="!session.state.account.email_confirmed" label="Solicitar confirmación de correo" :loading="confirmationBusy" :disabled="session.state.busy" loading-label="Procesando la solicitud…" @click="confirm" />
+      <p class="identity-fine-print">Identificador de tu cuenta, por si una organización o tu facultad te lo pide: <code class="id-code">{{ session.state.account.id }}</code></p>
       <section class="account-organizations" aria-labelledby="account-org-title">
         <h2 id="account-org-title">Tus organizaciones</h2>
         <template v-if="session.state.access">

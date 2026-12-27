@@ -5,7 +5,7 @@ from django.db.models import Exists, OuterRef, Q
 from core.contacts import external_url
 from core.paging import paginate
 from modules.opportunities.models import Funding, LifecycleEvent, Opportunity
-from modules.text_search import Fold, pattern
+from modules.text_search import matches
 
 
 def effective_lifecycle(row, now):
@@ -88,19 +88,12 @@ def _page(rows, project, now, page, page_size):
 def list_public(*, q=None, area=None, funded=None, now, page, page_size):
     rows = _visible(now).order_by("-published_at", "pk")
     if area:
-        rows = rows.alias(area_text=Fold("area")).filter(area_text__contains=pattern(area))
+        rows = rows.filter(matches(area, "area"))
     if funded is not None:
         exists = Exists(Funding.objects.filter(opportunity_id=OuterRef("pk")))
         rows = rows.filter(exists if funded else ~exists)
     if q:
-        text = pattern(q)
-        rows = rows.alias(
-            title_text=Fold("title"), body_text=Fold("description"), area_match=Fold("area")
-        ).filter(
-            Q(title_text__contains=text)
-            | Q(body_text__contains=text)
-            | Q(area_match__contains=text)
-        )
+        rows = rows.filter(matches(q, "title", "description", "area"))
     return _page(rows, _public, now, page, page_size)
 
 

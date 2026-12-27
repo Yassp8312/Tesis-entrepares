@@ -8,7 +8,7 @@ Preparación de SP01-T02, 30 de octubre de 2026. El conjunto se comprueba en Win
 | --- | --- | --- |
 | Python | 3.13.17 | Intérprete del servidor |
 | uv | 0.13.6 | Resolución, bloqueo y entorno virtual |
-| Django | 5.2.18 | Framework web |
+| Django | 5.2.20 | Framework web |
 | Django REST Framework | 3.18.3 | Adaptación HTTP de la API |
 | psycopg y psycopg-binary | 3.3.6 | Adaptador PostgreSQL |
 | WhiteNoise | 6.12.0 | Archivos estáticos públicos |
@@ -18,7 +18,7 @@ Preparación de SP01-T02, 30 de octubre de 2026. El conjunto se comprueba en Win
 | Node y npm | 24.18.0 y 11.16.0 | Entorno y gestor del cliente |
 | Vue y Vue Router | 3.5.44 y 4.6.4 | Componentes y navegación |
 | TypeScript | 5.9.3 | Comprobación de tipos |
-| Vite y plugin-vue | 8.3.5 y 6.0.10 | Construcción del cliente |
+| Vite y plugin-vue | 8.3.7 y 6.0.10 | Construcción del cliente |
 | vue-tsc | 3.3.14 | Tipos en componentes Vue |
 | Tipos de Node | 24.19.2 | Declaraciones de desarrollo |
 

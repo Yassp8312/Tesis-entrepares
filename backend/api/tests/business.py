@@ -133,7 +133,7 @@ def configure(settings):
     settings.ACCESS_TRUSTED_ROOT_IDS = list(demo.ROOT_IDS)
     settings.ACCESS_POLICY_REFERENCES = json.dumps(dict.fromkeys(demo.CONDITIONS, demo.REFERENCE))
     settings.ACCESS_ALLOWED_AUDIT_TYPES = list(demo.AUDIT_TYPES)
-    settings.RECOVERY_PROCEDURE = demo.REFERENCE
+    settings.RECOVERY_PROCEDURE = demo.RECOVERY_PROCEDURE
     settings.RECOVERY_TRUSTED_ROOT_IDS = list(demo.RECOVERY_ROOT_IDS)
     settings.ORGANIZATION_ONBOARDING_KINDS = ["university", "private"]
     # Los contadores viven fuera de la transacción de prueba y se ensayan por separado.

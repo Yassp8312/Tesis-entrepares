@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Plataforma para el descubrimiento de colaboradores y oportunidades académicas"
 requires-python = ">=3.13,<3.14"
 dependencies = [
-    "Django==5.2.18",
+    "Django==5.2.20",
     "djangorestframework==3.18.3",
     "psycopg[binary]==3.3.6",
     "whitenoise==6.12.0",
