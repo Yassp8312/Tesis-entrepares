@@ -9,6 +9,7 @@ from modules.access.contracts.bootstrap import (
     BootstrapFailure,
     BootstrapReceipt,
 )
+from modules.access.contracts.catalog import DELEGABLE
 from modules.access.models import Capability, Grant
 
 
@@ -25,7 +26,8 @@ def create_bootstrap_grant(*, authorization: BootstrapAuthorization, operation):
         defaults={"description": CAPABILITIES[spec.capability_code], "is_delegable": False},
     )
     capability = Capability.objects.select_for_update().get(pk=capability.pk)
-    if capability.is_delegable:
+    # Delegable solo si el catálogo adoptado lo declara para esa capacidad.
+    if capability.is_delegable and spec.capability_code not in DELEGABLE:
         raise BootstrapFailure("state")
     fields = dict(
         account_id=spec.account_id,
