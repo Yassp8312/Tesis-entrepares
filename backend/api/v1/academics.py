@@ -110,12 +110,26 @@ class ResearcherAwardInput(ResearcherRequestInput):
     source_request_id = serializers.UUIDField(allow_null=True)
 
 
-class ResearcherAwardView(CaseView):
+class AwardsQuery(PageQuerySerializer):
+    academic_scope_id = serializers.UUIDField(required=False)
+
+
+class ResearcherAwardsView(ListCreateView):
+    query_serializer_class = AwardsQuery
     input_serializer_class = ResearcherAwardInput
-    success_status = 201
+
+    def get(self, request):
+        return self.run(academics.researcher_awards, **self.validated_query)
 
     def post(self, request):
         return self.run(academics.award_researcher, **self.validated_input)
+
+
+class ResearcherAwardEndView(CaseView):
+    input_serializer_class = ReasonInput
+
+    def post(self, request, award_id):
+        return self.run(academics.end_researcher_award, award_id=award_id, **self.validated_input)
 
 
 class DelegableCapabilitiesView(PageView):

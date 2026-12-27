@@ -94,6 +94,17 @@ def set_visibility(*, publication_id, visibility):
     row.save(update_fields=("visibility", "row_version"))
 
 
+def restore_visibility(*, publication_id):
+    """Solo desde oculto: ni lo visible ni lo retirado admiten esta transición."""
+    _atomic()
+    row = Publication.objects.select_for_update().get(pk=publication_id)
+    if row.visibility != "hidden":
+        raise Problem("STATE_CONFLICT")
+    row.visibility = "visible"
+    row.row_version += 1
+    row.save(update_fields=("visibility", "row_version"))
+
+
 def create_highlight(*, kind, target_id, granted_by, source_grant_id, ends_at, now):
     """No duplica uno vigente; uno cuyo plazo terminó se cierra al renovarlo."""
     _atomic()

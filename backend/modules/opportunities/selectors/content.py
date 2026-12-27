@@ -1,6 +1,6 @@
 """M05: consulta pública con vencimiento efectivo y proyección de gestión del titular."""
 
-from django.db.models import Exists, OuterRef, Q
+from django.db.models import Exists, F, OuterRef, Q
 
 from core.contacts import external_url
 from core.paging import paginate
@@ -123,6 +123,21 @@ def list_managed(*, account_id, organization_id, now, page, page_size):
 def get_managed(opportunity_id, *, now):
     row = _rows().filter(pk=opportunity_id).exclude(lifecycle="draft").first()
     return managed_projection(row, now) if row else None
+
+
+def list_hidden(*, page, page_size):
+    """Contenido que moderación puede volver a mostrar; lo retirado no figura."""
+    rows = (
+        Opportunity.objects.filter(visibility="hidden")
+        .order_by("-updated_at", "pk")
+        .values("id", "title", text=F("description"))
+    )
+    return paginate(
+        count=rows.count(),
+        page=page,
+        page_size=page_size,
+        fetch=lambda start, stop: list(rows[start:stop]),
+    )
 
 
 def get_responsibles(opportunity_id):

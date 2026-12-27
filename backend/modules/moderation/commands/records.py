@@ -61,6 +61,14 @@ def decide_report(*, report_id, decided_by, outcome, reason, content_action):
     return decision_projection(row)
 
 
+def note_restoration(*, decision_id, reason):
+    """El motivo queda junto a la decisión que ocultó; su resultado y autor no cambian."""
+    _atomic()
+    row = Decision.objects.select_for_update().get(pk=decision_id)
+    row.reason = f"{row.reason}\n\n[Restaurado] {reason}"
+    row.save(update_fields=("reason",))
+
+
 def create_measure(*, decision_id, data, now, path="measures"):
     """Las capacidades ya existen en M08; la vía de revisión nunca es restringible."""
     _atomic()

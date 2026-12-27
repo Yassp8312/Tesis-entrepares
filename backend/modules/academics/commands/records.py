@@ -14,6 +14,7 @@ from modules.academics.models import (
 )
 from modules.academics.selectors.catalog import badge_projection
 from modules.academics.selectors.records import (
+    award_projection,
     domain_projection,
     has_award,
     own_verification_projection,
@@ -191,3 +192,14 @@ def award_researcher(
         ):
             raise Problem("STATE_CONFLICT")
     return _award(account_id, academic_scope_id, source_request_id, justification, awarded_by)
+
+
+def end_award(*, award_id, reason, ended_by, now):
+    """Termina la distinción sin borrar su concesión; el motivo queda en el mismo expediente."""
+    row = ResearcherAward.objects.select_for_update().get(pk=award_id)
+    if row.ended_at is not None:
+        raise Problem("STATE_CONFLICT")
+    row.justification = f"{row.justification}\n\n[Retirada] {reason}"
+    row.ended_at, row.ended_by_id = now, ended_by
+    row.save()
+    return award_projection(row)

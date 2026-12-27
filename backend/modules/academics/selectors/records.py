@@ -107,6 +107,34 @@ def get_request(request_id):
     return request_projection(row) if row else None
 
 
+def award_projection(row):
+    return {
+        "id": row.pk,
+        "account_id": row.account_id,
+        "academic_scope_id": row.academic_scope_id,
+        "awarded_by": row.awarded_by_id,
+        "justification": row.justification,
+        "awarded_at": row.created_at,
+        "ended_at": row.ended_at,
+        "ended_by": row.ended_by_id,
+    }
+
+
+def list_awards(*, scopes, academic_scope_id=None, page, page_size):
+    """`scopes=None` corresponde a una facultad global."""
+    rows = ResearcherAward.objects.order_by("-created_at", "pk")
+    if scopes is not None:
+        rows = rows.filter(academic_scope_id__in=scopes)
+    if academic_scope_id:
+        rows = rows.filter(academic_scope_id=academic_scope_id)
+    return _page(rows, award_projection, page, page_size)
+
+
+def get_award(award_id):
+    row = ResearcherAward.objects.filter(pk=award_id).first()
+    return award_projection(row) if row else None
+
+
 def has_award(*, account_id, academic_scope_id):
     return ResearcherAward.objects.filter(
         account_id=account_id, academic_scope_id=academic_scope_id, ended_at__isnull=True

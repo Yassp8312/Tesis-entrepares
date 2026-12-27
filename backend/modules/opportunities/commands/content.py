@@ -172,3 +172,14 @@ def set_visibility(*, opportunity_id, visibility):
     row.visibility = visibility
     row.row_version += 1
     row.save(update_fields=("visibility", "row_version"))
+
+
+def restore_visibility(*, opportunity_id):
+    """Solo desde oculto: ni lo visible ni lo retirado admiten esta transición."""
+    _atomic()
+    row = Opportunity.objects.select_for_update().get(pk=opportunity_id)
+    if row.visibility != "hidden":
+        raise Problem("STATE_CONFLICT")
+    row.visibility = "visible"
+    row.row_version += 1
+    row.save(update_fields=("visibility", "row_version"))

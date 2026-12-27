@@ -1,4 +1,4 @@
-"""Rutas de negocio API012–094 y API098–099; identidad conserva las suyas en `urls`."""
+"""Rutas de negocio API012–094 y API098–103; identidad conserva las suyas en `urls`."""
 
 from django.urls import path
 
@@ -90,8 +90,13 @@ urlpatterns = [
     ),
     path(
         "academic/researcher-awards/",
-        academics.ResearcherAwardView.as_view(),
-        name="researcher_award",
+        academics.ResearcherAwardsView.as_view(),
+        name="researcher_awards",
+    ),
+    path(
+        "academic/researcher-awards/<uuid:award_id>/end/",
+        academics.ResearcherAwardEndView.as_view(),
+        name="researcher_award_end",
     ),
     path(
         "me/organization-requests/",
@@ -166,6 +171,16 @@ urlpatterns = [
         "administration/reports/<uuid:report_id>/decision/",
         moderation.ReportDecisionView.as_view(),
         name="report_decide",
+    ),
+    path(
+        "administration/hidden-content/",
+        moderation.HiddenContentView.as_view(),
+        name="hidden_content",
+    ),
+    path(
+        "administration/hidden-content/restore/",
+        moderation.HiddenContentRestoreView.as_view(),
+        name="hidden_content_restore",
     ),
     path("me/measures/", moderation.OwnMeasuresView.as_view(), name="own_measures"),
     path("me/measures/<uuid:measure_id>/", moderation.OwnMeasureView.as_view(), name="own_measure"),

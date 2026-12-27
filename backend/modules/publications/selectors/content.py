@@ -1,6 +1,6 @@
 """M06: divulgación pública y de gestión; la retirada conserva el registro."""
 
-from django.db.models import Q
+from django.db.models import F, Q
 
 from core.paging import paginate
 from modules.publications.models import Publication
@@ -88,6 +88,21 @@ def list_managed(*, account_id, organization_id, page, page_size):
 def get_managed(publication_id):
     row = _rows().filter(pk=publication_id).exclude(status="draft").first()
     return managed_projection(row) if row else None
+
+
+def list_hidden(*, page, page_size):
+    """Contenido que moderación puede volver a mostrar; lo retirado no figura."""
+    rows = (
+        Publication.objects.filter(visibility="hidden")
+        .order_by("-updated_at", "pk")
+        .values("id", "title", text=F("body"))
+    )
+    return paginate(
+        count=rows.count(),
+        page=page,
+        page_size=page_size,
+        fetch=lambda start, stop: list(rows[start:stop]),
+    )
 
 
 def get_responsibles(publication_id):

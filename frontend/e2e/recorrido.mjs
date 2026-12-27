@@ -144,6 +144,10 @@ try {
   await ana.go('/mis-avisos'); await said(ana, 'La medida se retiró');
   admin.step('reporte resuelto, contenido oculto, medida aplicada y retirada tras revisión');
 
+  await admin.go('/gestion/ocultos'); await admin.getByRole('listitem').filter({ hasText: mark }).getByRole('button', { name: /Volver a mostrar/ }).click(); await admin.getByRole('dialog').getByLabel(/Motivo/).fill('Se ocultó por error.'); await admin.shot('22b-restaurar'); await admin.getByRole('dialog').getByRole('button', { name: 'Volver a mostrar' }).click(); await said(admin, 'Contenido restaurado');
+  await guest.go(`/oportunidades/${opportunity}`); await said(guest, 'Sociología');
+  admin.step('contenido oculto por error, visible otra vez');
+
   await admin.go('/oportunidades'); await admin.getByRole('link', { name: 'Material accesible para personas sordas', exact: true }).click(); await said(admin, 'Qué necesita el proyecto'); await admin.waitForLoadState('networkidle');
   if (await button(admin, 'Destacar').count()) { await button(admin, 'Destacar').click(); await said(admin, 'Destacada'); }
   for (const [slug, name] of [['destacados', '23-destacados'], ['historial', '24-historial'], ['organizaciones', '25-solicitudes'], ['dominios', '26-dominios'], ['ambitos', '27-ambitos'], ['recuperaciones', '28-recuperaciones'], ['delegaciones', '29-delegaciones']]) { await admin.go(`/gestion/${slug}`); assert.equal(await admin.getByText('No tienes acceso').count(), 0, slug); await admin.shot(name); }
@@ -154,6 +158,10 @@ try {
   await faculty.go('/gestion/verificaciones'); const review = button(faculty, 'Revisar').first();
   if (await review.count()) { await review.click(); const dialog = faculty.getByRole('dialog'); await dialog.getByLabel(/Decisión/).selectOption('approved'); await dialog.getByLabel(/Motivo/).fill('Matrícula comprobada.'); await dialog.getByLabel(/Respaldo revisado/).fill('Consulta ficticia a secretaría.'); await faculty.shot('30-decidir-verificacion'); await dialog.getByRole('button', { name: 'Registrar decisión' }).click(); await said(faculty, 'Decisión registrada'); }
   await faculty.go('/gestion/investigadores'); await field(faculty, 'Persona').fill('Daniel'); await button(faculty, 'Buscar').click(); await said(faculty, /Daniel Vega|No puedes buscar por nombre/); await faculty.shot('31-investigadores');
+  const award = faculty.getByRole('listitem').filter({ hasText: 'Vigente' }).first(); await award.getByRole('button', { name: 'Retirar distinción' }).click(); await faculty.getByRole('dialog').getByLabel(/Motivo/).fill('Se otorgó por error.'); await faculty.getByRole('dialog').getByRole('button', { name: 'Retirar' }).click(); await said(faculty, 'Distinción retirada'); await faculty.shot('31b-distinciones');
+  await ana.go('/mi-perfil'); await said(ana, 'Sobre ti'); assert.equal(await ana.getByText(/^Investigación ·/).count(), 0);
+  await field(faculty, 'Persona').fill(await ana.go('/mi-cuenta').then(() => ana.locator('.id-code').first().innerText())); await button(faculty, 'Buscar').click(); await field(faculty, 'Ámbito').selectOption({ label: 'Facultad de demostración · Facultad' }); await field(faculty, 'Qué quieres hacer').selectOption('award'); await field(faculty, 'Justificación').fill('Concedida de nuevo.'); await button(faculty, 'Enviar').click(); await said(faculty, 'Distinción concedida');
+  faculty.step('distinción retirada y concedida de nuevo');
   await faculty.go('/gestion/delegaciones'); await faculty.shot('32-delegaciones-facultad');
   const luis = await login('luis'); await luis.go('/mi-verificacion'); await said(luis, 'Tu cuenta está verificada'); await luis.shot('33-verificacion');
   await luis.go('/gestion/reportes'); await said(luis, 'No tienes acceso');

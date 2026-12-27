@@ -28,8 +28,8 @@ Fecha: 27 de diciembre de 2026. Alcance: SP03-T12 a SP15. Adoptadas por delegaci
 ## Diferencias y límites conocidos
 
 - **API012:** el contrato describe 404 en el texto del permiso y lo omite en las respuestas. Se aplica el texto.
-- **Restaurar contenido:** ninguna operación del contrato vuelve a mostrar lo que se ocultó, aunque la revisión retire la medida.
-- **Distinción de investigador:** el contrato no ofrece una operación para terminarla.
+- **Restaurar contenido y terminar distinciones:** resuelto en [DR-E02](DR-E02-restaurar-contenido-y-retirar-distincion.md).
+- **Motivo al retirar un destacado:** el contrato lo exige, pero la tabla no tiene dónde guardar el texto. Quedan persona, fecha y acción, no la explicación.
 - **Reportes:** la cola muestra solo los abiertos. El reporte no identifica al autor; la interfaz lo obtiene del historial si quien modera también tiene `audit.read`.
 - **SP03-T12:** el ensayo temprano de publicación y revocación se cubre con los casos reales y sus pruebas de concurrencia, no con una versión interna aparte.
 - **SP17:** las medidas de rendimiento son de una máquina de desarrollo. La medición desde Cuba sigue pendiente.

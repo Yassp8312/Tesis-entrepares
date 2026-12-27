@@ -506,3 +506,47 @@ def award_researcher(session, *, account_id, academic_scope_id, source_request_i
             related_id=account_id,
         )
         return result
+
+
+def researcher_awards(session, *, academic_scope_id=None, page, page_size):
+    authority = load_authority(session)
+    _reach(authority, AWARD)
+    return records.list_awards(
+        scopes=authority.academic_reach(AWARD),
+        academic_scope_id=academic_scope_id,
+        page=page,
+        page_size=page_size,
+    )
+
+
+def end_researcher_award(session, *, award_id, reason):
+    """No exige una cuenta activa: la distinción también se retira a quien ya no participa."""
+    _reach(load_authority(session), AWARD)
+    before = records.get_award(award_id)
+    if before is None:
+        raise Problem("NOT_FOUND")
+    with transaction.atomic():
+        scope_id = before["academic_scope_id"]
+        authority = load_authority(
+            session, lock=True, accounts=(before["account_id"],), scopes=(scope_id,)
+        )
+        authority.require(
+            Action.RESEARCHER_AWARD,
+            ResourceFacts(ResourceKind.RESEARCHER_REQUEST, scope=academic_scope(scope_id)),
+        )
+        if before["account_id"] == authority.account_id:
+            raise Problem("FORBIDDEN")
+        result = commands.end_award(
+            award_id=award_id, reason=reason, ended_by=authority.account_id, now=authority.now()
+        )
+        authority.audit(
+            "academics.researcher.end",
+            "academics.researcher_award",
+            award_id,
+            reason=AuditReason.REVOKED,
+            before=AuditState.ACTIVE,
+            after=AuditState.CLOSED,
+            academic_scope_id=scope_id,
+            related_id=before["account_id"],
+        )
+        return result

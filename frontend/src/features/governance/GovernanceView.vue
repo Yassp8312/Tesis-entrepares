@@ -14,7 +14,7 @@ const views: Record<SectionSlug, Component> = {
   verificaciones: defineAsyncComponent(() => import('./VerificationsPanel.vue')), investigadores: defineAsyncComponent(() => import('./ResearchersPanel.vue')),
   delegaciones: defineAsyncComponent(() => import('./GrantsPanel.vue')), ambitos: defineAsyncComponent(() => import('./ScopesPanel.vue')),
   dominios: defineAsyncComponent(() => import('./DomainsPanel.vue')), organizaciones: defineAsyncComponent(() => import('./OrganizationsPanel.vue')),
-  reportes: defineAsyncComponent(() => import('./ReportsPanel.vue')), revisiones: defineAsyncComponent(() => import('./ReviewsPanel.vue')),
+  reportes: defineAsyncComponent(() => import('./ReportsPanel.vue')), ocultos: defineAsyncComponent(() => import('./HiddenPanel.vue')), revisiones: defineAsyncComponent(() => import('./ReviewsPanel.vue')),
   destacados: defineAsyncComponent(() => import('./HighlightsPanel.vue')), recuperaciones: defineAsyncComponent(() => import('./RecoveriesPanel.vue')),
   historial: defineAsyncComponent(() => import('./AuditPanel.vue')),
 };

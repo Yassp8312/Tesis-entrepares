@@ -650,3 +650,7 @@ No se cambió ningún modelo ni migración.
 
 **Límites:** se trabajó en Linux con Python 3.13.17/3.13.18 y Node 24.24.0, así que `scripts/comprobar.ps1` y la comprobación de dependencias, que exigen Node 24.18.0, quedan por ejecutar en la máquina del promotor. La revisión automática de accesibilidad no acredita conformidad WCAG. Los límites funcionales están en DR-E01.
 
+### Restaurar contenido y retirar distinciones
+
+Se resuelven dos límites de DR-E01 con cuatro operaciones nuevas (API100–103) y sus pantallas en «Contenido oculto» y «Distinción de investigador», según [DR-E02](decisiones/DR-E02-restaurar-contenido-y-retirar-distincion.md). Sin migraciones. Seis pruebas nuevas cubren permisos, ámbito propio y ajeno, repetición, contenido retirado, medidas, historial y nueva concesión. Regresión: 818 pruebas sin base, 1582 con PostgreSQL y 160 del cliente, más el recorrido de navegador, ahora de trece etapas.
+

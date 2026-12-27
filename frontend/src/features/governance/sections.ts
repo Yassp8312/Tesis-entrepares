@@ -7,6 +7,7 @@ export const sections = [
   { slug: 'dominios', title: 'Dominios institucionales', text: 'Reconoce los correos que acreditan pertenencia.', capabilities: ['academics.domain.manage'] },
   { slug: 'organizaciones', title: 'Organizaciones', text: 'Revisa las solicitudes de entidades.', capabilities: ['organizations.verification.review'] },
   { slug: 'reportes', title: 'Reportes de contenido', text: 'Decide sobre reportes y aplica medidas.', capabilities: ['moderation.review'] },
+  { slug: 'ocultos', title: 'Contenido oculto', text: 'Vuelve a mostrar lo que se ocultó por error.', capabilities: ['moderation.review'] },
   { slug: 'revisiones', title: 'Revisión de medidas', text: 'Atiende a quien no está de acuerdo con una medida.', capabilities: ['moderation.review'] },
   { slug: 'destacados', title: 'Destacados', text: 'Consulta y retira contenido destacado.', capabilities: ['publications.highlight'] },
   { slug: 'recuperaciones', title: 'Recuperación de cuentas', text: 'Atiende a quien perdió el acceso a su correo.', capabilities: ['identity.recovery.review'] },

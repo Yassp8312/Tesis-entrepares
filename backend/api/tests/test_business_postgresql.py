@@ -13,6 +13,7 @@ from application.demo import seed
 from config.policies import operational_policy
 from core.clock import SystemClock
 from core.correlation import OperationContext
+from modules.academics.models import AcademicScope, ResearcherAward
 from modules.access.models import Grant
 from modules.audit.models import AuditEvent
 from modules.identity.models import Account
@@ -469,6 +470,54 @@ def test_researcher_distinction_request_decision_and_direct_award(world):
     own = {**direct, "account_id": str(faculty.account_id)}
     faculty.post("academic/researcher-awards/", own, 403, "FORBIDDEN")
     assert faculty.get("academic/researcher-requests/")["count"] == 1
+
+
+def test_researcher_award_ends_with_history_and_can_be_granted_again(world):
+    faculty, url = world["facultad"], "academic/researcher-awards/"
+    row = next(
+        item
+        for item in faculty.get(url)["results"]
+        if item["account_id"] == str(world["ana"].account_id)
+    )
+    assert row["ended_at"] is None
+    for name in ("ana", "admin"):
+        world[name].get(url, 403, "FORBIDDEN")
+        world[name].post(f"{url}{row['id']}/end/", {"reason": "Ajeno"}, 403, "FORBIDDEN")
+    faculty.post(f"{url}{uuid4()}/end/", {"reason": "Nada"}, 404, "NOT_FOUND")
+    ended = faculty.post(f"{url}{row['id']}/end/", {"reason": "Se otorgó por error"}, 200)
+    assert ended["ended_by"] == str(faculty.account_id)
+    assert ended["justification"].startswith(row["justification"])
+    assert "Se otorgó por error" in ended["justification"]
+    faculty.post(f"{url}{row['id']}/end/", {"reason": "Otra vez"}, 409, "STATE_CONFLICT")
+    assert world["ana"].get("me/profile/")["researcher_badges"] == []
+    assert world["ana"].get("directory/profiles/", researcher="true")["count"] == 0
+    grant = {
+        "account_id": row["account_id"],
+        "academic_scope_id": row["academic_scope_id"],
+        "source_request_id": None,
+        "justification": "Nueva revisión",
+    }
+    faculty.post(url, grant)
+    assert len(world["ana"].get("me/profile/")["researcher_badges"]) == 1
+    assert faculty.get(url, academic_scope_id=row["academic_scope_id"])["count"] == 2
+
+
+def test_nobody_ends_their_own_award_nor_one_from_another_scope(world):
+    faculty, url = world["facultad"], "academic/researcher-awards/"
+    row = ResearcherAward.objects.get()
+    ResearcherAward.objects.filter(pk=row.pk).update(account_id=faculty.account_id)
+    faculty.post(f"{url}{row.pk}/end/", {"reason": "Propia"}, 403, "FORBIDDEN")
+    other = AcademicScope.objects.create(
+        institution=row.academic_scope.institution,
+        parent=row.academic_scope.parent,
+        name="Otra facultad",
+        kind="faculty",
+    )
+    ResearcherAward.objects.filter(pk=row.pk).update(
+        account_id=world["ana"].account_id, academic_scope=other
+    )
+    assert faculty.get(url)["count"] == 0
+    faculty.post(f"{url}{row.pk}/end/", {"reason": "Otro ámbito"}, 403, "FORBIDDEN")
 
 
 # SP07 y SP08 ----------------------------------------------------------------------
@@ -954,6 +1003,80 @@ def test_ban_requires_defined_scope_and_working_review(world, settings):
     assert not Measure.objects.exists()
 
 
+def hide(world, content_action="hide"):
+    row, receipt = make_report(world)
+    world["admin"].post(
+        f"administration/reports/{receipt['id']}/decision/",
+        decision(content_action=content_action),
+        200,
+    )
+    return {"target": {"kind": "opportunity", "id": row["id"]}, "reason": "Fue un error"}
+
+
+def test_hidden_content_can_be_shown_again_and_keeps_both_reasons(world):
+    admin, listing = world["admin"], "administration/hidden-content/"
+    body = hide(world)
+    url = f"opportunities/{body['target']['id']}/"
+    for name in ("ana", "daniel", "facultad"):
+        world[name].get(listing, 403, "FORBIDDEN")
+        world[name].post(listing + "restore/", body, 403, "FORBIDDEN")
+    assert admin.get(listing, kind="publication")["count"] == 0
+    row = admin.get(listing)["results"][0]
+    assert row["id"] == body["target"]["id"] and row["reason"] == "Infracción sintética"
+    before = world["ana"].get("me/" + url)
+    admin.post(listing + "restore/", {**body, "reason": " "}, 400)
+    admin.post(listing + "restore/", body, 200)
+    admin.post(listing + "restore/", body, 409, "STATE_CONFLICT")
+    assert world["visitante"].get(url)["expires_at"] == before["expires_at"]
+    assert admin.get(listing)["count"] == 0
+    kept = Report.objects.get().decisions.get()
+    assert kept.content_action == "hide"
+    assert "Infracción sintética" in kept.reason and "Fue un error" in kept.reason
+    assert AuditEvent.objects.filter(action_code="moderation.restore").count() == 1
+    # Una edición abierta antes de restaurar no pisa el estado nuevo.
+    stale = {"title": "Tardía", "expected_version": before["row_version"]}
+    world["ana"]("PATCH", "me/" + url, stale, 409, "VERSION_CONFLICT")
+
+
+def test_hidden_publication_is_restored_too(world):
+    row = world["ana"].post("me/publications/", publication())
+    target = {"kind": "publication", "id": row["id"]}
+    receipt = world["daniel"].post("reports/", {"target": target, "reason": "Motivo"})
+    world["admin"].post(
+        f"administration/reports/{receipt['id']}/decision/", decision(content_action="hide"), 200
+    )
+    world["visitante"].get(f"publications/{row['id']}/", 404)
+    assert world["admin"].get("administration/hidden-content/", kind="publication")["count"] == 1
+    body = {"target": target, "reason": "Fue un error"}
+    world["admin"].post("administration/hidden-content/restore/", body, 200)
+    world["visitante"].get(f"publications/{row['id']}/")
+
+
+def test_removed_own_or_unknown_content_is_not_restored(world):
+    body, url = hide(world, "remove"), "administration/hidden-content/restore/"
+    assert world["admin"].get("administration/hidden-content/")["count"] == 0
+    world["admin"].post(url, body, 409, "STATE_CONFLICT")
+    unknown = {**body, "target": {"kind": "opportunity", "id": str(uuid4())}}
+    world["admin"].post(url, unknown, 400, "VALIDATION_ERROR")
+    admin = person("admin")
+    Opportunity.objects.filter(pk=body["target"]["id"]).update(
+        owner_account=admin, author=admin, visibility="hidden"
+    )
+    world["admin"].post(url, body, 403, "FORBIDDEN")
+
+
+def test_restoring_content_does_not_lift_the_measure(world):
+    row, receipt = make_report(world)
+    world["admin"].post(
+        f"administration/reports/{receipt['id']}/decision/",
+        decision(content_action="hide", measures=[ban(world)]),
+        200,
+    )
+    body = {"target": {"kind": "opportunity", "id": row["id"]}, "reason": "Fue un error"}
+    world["admin"].post("administration/hidden-content/restore/", body, 200)
+    world["ana"].post("me/opportunities/", opportunity(), 403, "FORBIDDEN")
+
+
 def test_moderators_do_not_judge_their_own_content(world):
     admin = person("admin")
     row = Opportunity.objects.filter(owner_account__isnull=False).first()
@@ -1065,7 +1188,7 @@ def test_stored_markup_is_returned_as_inert_json(world):
 
 def test_business_operations_were_checked_against_the_contract():
     """Se ejecuta al final del módulo: cada operación de negocio devolvió una forma válida."""
-    expected = {f"API{n:03}" for n in [*range(12, 95), 98, 99]}
+    expected = {f"API{n:03}" for n in [*range(12, 95), *range(98, 104)]}
     if len(EXERCISED) > 60:
         assert expected - EXERCISED == set()
 

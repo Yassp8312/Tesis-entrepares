@@ -3448,6 +3448,127 @@
             }
           }
         }
+      },
+      "get": {
+        "operationId": "researcher_award_list",
+        "summary": "Consultar distinciones del ámbito",
+        "tags": [
+          "Verificación"
+        ],
+        "description": "Capacidad academics.researcher.award en el ámbito.",
+        "security": [
+          {
+            "SessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "description": "Página a partir de 1."
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            },
+            "description": "Límite inicial de elementos por página."
+          },
+          {
+            "name": "academic_scope_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Identificador UUID."
+            },
+            "description": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resultado de la operación.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResearcherAwardPage"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid",
+                  "description": "Identificador UUID."
+                },
+                "description": "Correlación de servidor."
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                },
+                "description": "No conservar datos de sesión o proyecciones privadas en cachés compartidas."
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-contract-id": "API102",
+        "x-permission-rule": "Capacidad academics.researcher.award en el ámbito.",
+        "x-requirements": [
+          "RF17",
+          "RF49"
+        ],
+        "x-use-cases": [
+          "CU09"
+        ],
+        "x-data-tables": [
+          "T14"
+        ],
+        "x-pending-policies": [],
+        "x-feature-condition": null,
+        "x-transaction-effects": "",
+        "x-design-status": "Ampliación DR-E02",
+        "x-error-codes": [
+          "AUTH_REQUIRED",
+          "CSRF_FAILED",
+          "FORBIDDEN",
+          "NOT_FOUND",
+          "VALIDATION_ERROR",
+          "STATE_CONFLICT",
+          "VERSION_CONFLICT",
+          "POLICY_NOT_CONFIGURED",
+          "THROTTLED",
+          "INTERNAL_ERROR"
+        ]
       }
     },
     "/me/organization-requests/": {
@@ -11949,6 +12070,370 @@
           "INTERNAL_ERROR"
         ]
       }
+    },
+    "/administration/hidden-content/": {
+      "get": {
+        "operationId": "hidden_content_list",
+        "summary": "Consultar contenido oculto",
+        "tags": [
+          "Moderación"
+        ],
+        "description": "Capacidad moderation.review.",
+        "security": [
+          {
+            "SessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "description": "Página a partir de 1."
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            },
+            "description": "Límite inicial de elementos por página."
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "opportunity",
+                "publication"
+              ],
+              "default": "opportunity"
+            },
+            "description": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resultado de la operación.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HiddenContentPage"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid",
+                  "description": "Identificador UUID."
+                },
+                "description": "Correlación de servidor."
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                },
+                "description": "No conservar datos de sesión o proyecciones privadas en cachés compartidas."
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-contract-id": "API100",
+        "x-permission-rule": "Capacidad moderation.review.",
+        "x-requirements": [
+          "RF51",
+          "RF55"
+        ],
+        "x-use-cases": [
+          "CU09"
+        ],
+        "x-data-tables": [
+          "T18",
+          "T22",
+          "T26",
+          "T27"
+        ],
+        "x-pending-policies": [],
+        "x-feature-condition": null,
+        "x-transaction-effects": "",
+        "x-design-status": "Ampliación DR-E02",
+        "x-error-codes": [
+          "AUTH_REQUIRED",
+          "CSRF_FAILED",
+          "FORBIDDEN",
+          "NOT_FOUND",
+          "VALIDATION_ERROR",
+          "STATE_CONFLICT",
+          "VERSION_CONFLICT",
+          "POLICY_NOT_CONFIGURED",
+          "THROTTLED",
+          "INTERNAL_ERROR"
+        ]
+      }
+    },
+    "/administration/hidden-content/restore/": {
+      "post": {
+        "operationId": "hidden_content_restore",
+        "summary": "Volver a mostrar contenido oculto",
+        "tags": [
+          "Moderación"
+        ],
+        "description": "Capacidad moderation.review; nunca sobre contenido propio. Solo desde oculto; lo retirado es definitivo. No cambia vigencia, medidas ni historial. Añade el motivo a la decisión que lo ocultó.",
+        "security": [
+          {
+            "SessionCookie": [],
+            "CsrfCookie": [],
+            "CsrfHeader": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Resultado de la operación.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RestoredContent"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid",
+                  "description": "Identificador UUID."
+                },
+                "description": "Correlación de servidor."
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                },
+                "description": "No conservar datos de sesión o proyecciones privadas en cachés compartidas."
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-contract-id": "API101",
+        "x-permission-rule": "Capacidad moderation.review; nunca sobre contenido propio.",
+        "x-requirements": [
+          "RF51",
+          "RF55"
+        ],
+        "x-use-cases": [
+          "CU17"
+        ],
+        "x-data-tables": [
+          "T18",
+          "T22",
+          "T27",
+          "T33"
+        ],
+        "x-pending-policies": [],
+        "x-feature-condition": null,
+        "x-transaction-effects": "Solo desde oculto; lo retirado es definitivo. No cambia vigencia, medidas ni historial. Añade el motivo a la decisión que lo ocultó.",
+        "x-design-status": "Ampliación DR-E02",
+        "x-error-codes": [
+          "AUTH_REQUIRED",
+          "CSRF_FAILED",
+          "FORBIDDEN",
+          "NOT_FOUND",
+          "VALIDATION_ERROR",
+          "STATE_CONFLICT",
+          "VERSION_CONFLICT",
+          "POLICY_NOT_CONFIGURED",
+          "THROTTLED",
+          "INTERNAL_ERROR"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HiddenContentRestoreInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/academic/researcher-awards/{award_id}/end/": {
+      "post": {
+        "operationId": "researcher_award_end",
+        "summary": "Retirar distinción de investigador",
+        "tags": [
+          "Verificación"
+        ],
+        "description": "Capacidad academics.researcher.award en el ámbito; nunca sobre la propia. Conserva concesión, actor y fechas; añade el motivo. Permite concederla de nuevo.",
+        "security": [
+          {
+            "SessionCookie": [],
+            "CsrfCookie": [],
+            "CsrfHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "award_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Identificador UUID."
+            },
+            "description": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resultado de la operación.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResearcherAward"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid",
+                  "description": "Identificador UUID."
+                },
+                "description": "Correlación de servidor."
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                },
+                "description": "No conservar datos de sesión o proyecciones privadas en cachés compartidas."
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-contract-id": "API103",
+        "x-permission-rule": "Capacidad academics.researcher.award en el ámbito; nunca sobre la propia.",
+        "x-requirements": [
+          "RF17",
+          "RF49",
+          "RF55"
+        ],
+        "x-use-cases": [
+          "CU17"
+        ],
+        "x-data-tables": [
+          "T14",
+          "T33"
+        ],
+        "x-pending-policies": [],
+        "x-feature-condition": null,
+        "x-transaction-effects": "Conserva concesión, actor y fechas; añade el motivo. Permite concederla de nuevo.",
+        "x-design-status": "Ampliación DR-E02",
+        "x-error-codes": [
+          "AUTH_REQUIRED",
+          "CSRF_FAILED",
+          "FORBIDDEN",
+          "NOT_FOUND",
+          "VALIDATION_ERROR",
+          "STATE_CONFLICT",
+          "VERSION_CONFLICT",
+          "POLICY_NOT_CONFIGURED",
+          "THROTTLED",
+          "INTERNAL_ERROR"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReasonInput"
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -17870,6 +18355,248 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/AuditEvent"
+            },
+            "minItems": 0,
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "count",
+          "page",
+          "page_size",
+          "results"
+        ],
+        "additionalProperties": false,
+        "description": ""
+      },
+      "HiddenContent": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "opportunity",
+              "publication"
+            ],
+            "description": ""
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Identificador UUID."
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "\\S",
+            "description": "Título del contenido."
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 10000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "description": "Contenido oculto, para decidir con conocimiento."
+          },
+          "hidden_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Instante de la decisión que lo ocultó."
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 10000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "description": "Motivo de esa decisión."
+          }
+        },
+        "required": [
+          "kind",
+          "id",
+          "title",
+          "text",
+          "hidden_at",
+          "reason"
+        ],
+        "additionalProperties": false,
+        "description": "Contenido oculto por moderación; no identifica a quien reportó."
+      },
+      "RestoredContent": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "opportunity",
+              "publication"
+            ],
+            "description": ""
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Identificador UUID."
+          },
+          "visibility": {
+            "type": "string",
+            "const": "visible",
+            "description": ""
+          }
+        },
+        "required": [
+          "kind",
+          "id",
+          "visibility"
+        ],
+        "additionalProperties": false,
+        "description": "Resultado de restaurar la visibilidad."
+      },
+      "HiddenContentRestoreInput": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "$ref": "#/components/schemas/ContentTarget"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 5000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "description": "Motivo de la acción."
+          }
+        },
+        "required": [
+          "target",
+          "reason"
+        ],
+        "additionalProperties": false,
+        "description": ""
+      },
+      "ResearcherAward": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Identificador UUID."
+          },
+          "account_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Identificador UUID."
+          },
+          "academic_scope_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Identificador UUID."
+          },
+          "awarded_by": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Identificador UUID."
+          },
+          "justification": {
+            "type": "string",
+            "maxLength": 10000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "description": "Justificación y, si terminó, motivo de la retirada."
+          },
+          "awarded_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Instante de concesión."
+          },
+          "ended_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "Instante de retirada."
+          },
+          "ended_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Identificador UUID."
+          }
+        },
+        "required": [
+          "id",
+          "account_id",
+          "academic_scope_id",
+          "awarded_by",
+          "justification",
+          "awarded_at",
+          "ended_at",
+          "ended_by"
+        ],
+        "additionalProperties": false,
+        "description": "Proyección de T14 para quien gobierna el ámbito."
+      },
+      "HiddenContentPage": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "minimum": 0,
+            "description": ""
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "description": ""
+          },
+          "page_size": {
+            "type": "integer",
+            "minimum": 1,
+            "description": ""
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HiddenContent"
+            },
+            "minItems": 0,
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "count",
+          "page",
+          "page_size",
+          "results"
+        ],
+        "additionalProperties": false,
+        "description": ""
+      },
+      "ResearcherAwardPage": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "minimum": 0,
+            "description": ""
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "description": ""
+          },
+          "page_size": {
+            "type": "integer",
+            "minimum": 1,
+            "description": ""
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResearcherAward"
             },
             "minItems": 0,
             "maxItems": 100

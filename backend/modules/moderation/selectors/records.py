@@ -1,7 +1,7 @@
 """M07: acuse del reportante, expediente del revisor y medidas de la persona afectada."""
 
 from core.paging import paginate
-from modules.moderation.models import Measure, Report, ReviewRequest
+from modules.moderation.models import Decision, Measure, Report, ReviewRequest
 
 
 def _page(rows, project, page, page_size):
@@ -100,6 +100,22 @@ def open_reports(*, page, page_size):
 def get_report(report_id):
     row = Report.objects.filter(pk=report_id).first()
     return report_projection(row) if row else None
+
+
+def _hiding(kind, target_ids):
+    return (
+        Decision.objects.filter(**{f"report__{kind}_id__in": target_ids}, content_action="hide")
+        .select_related("report")
+        .order_by("created_at", "pk")
+    )
+
+
+def hiding_decisions(*, kind, target_ids):
+    """La última decisión que ocultó cada contenido."""
+    return {
+        getattr(row.report, f"{kind}_id"): decision_projection(row)
+        for row in _hiding(kind, target_ids)
+    }
 
 
 def _measures():

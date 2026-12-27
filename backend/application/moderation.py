@@ -1,5 +1,7 @@
 """SP14 y SP15: reportes, decisiones, medidas, revisión e historial autorizado."""
 
+from dataclasses import replace
+
 from django.db import transaction
 
 from application.authority import load_authority
@@ -149,6 +151,56 @@ def decide_report(session, *, report_id, outcome, reason, content_action, measur
             related_id=target_id,
         )
         return result
+
+
+def hidden_content(session, *, kind="opportunity", page, page_size):
+    _moderator(session)
+    result = _source(kind).list_hidden(page=page, page_size=page_size)
+    decisions = records.hiding_decisions(
+        kind=kind, target_ids=[row["id"] for row in result.results]
+    )
+    return replace(
+        result,
+        results=tuple(
+            {
+                "kind": kind,
+                **row,
+                "hidden_at": decisions[row["id"]]["created_at"],
+                "reason": decisions[row["id"]]["reason"],
+            }
+            for row in result.results
+        ),
+    )
+
+
+def restore_content(session, *, target, reason):
+    """Corrige una ocultación; no toca la vigencia ni las medidas, que tienen su propia vía."""
+    kind, target_id = target["kind"], target["id"]
+    _moderator(session)
+    responsible = _source(kind).get_responsibles(target_id)
+    if responsible is None:
+        raise invalid("target.id", "not_found", "El contenido no existe.")
+    accountable = {responsible["owner_account_id"], responsible["author_id"]} - {None}
+    with transaction.atomic():
+        authority = _moderator(session, lock=True, accounts=tuple(accountable))
+        if authority.account_id in accountable:
+            raise Problem("FORBIDDEN")
+        if kind == "opportunity":
+            opportunity_commands.restore_visibility(opportunity_id=target_id)
+        else:
+            publication_commands.restore_visibility(publication_id=target_id)
+        hiding = records.hiding_decisions(kind=kind, target_ids=[target_id])[target_id]
+        commands.note_restoration(decision_id=hiding["id"], reason=reason)
+        authority.audit(
+            "moderation.restore",
+            "moderation.report",
+            hiding["report_id"],
+            reason=AuditReason.REACTIVATED,
+            before=AuditState.CLOSED,
+            after=AuditState.ACTIVE,
+            related_id=target_id,
+        )
+        return {"kind": kind, "id": target_id, "visibility": "visible"}
 
 
 # Persona afectada -----------------------------------------------------------------

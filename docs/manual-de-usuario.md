@@ -48,5 +48,7 @@ Solo aparecen si alguien te las asignó, en **Mi espacio → Gestión**. Cada de
 
 - **Verificaciones y distinciones:** solo dentro de tu ámbito.
 - **Reportes:** decide si hay infracción, qué ocurre con el contenido y si corresponde una medida. Empieza por la menor que resuelva el problema.
+- **Contenido oculto:** lo que ocultaste por error se puede volver a mostrar. Lo que retiraste, no.
+- **Distinción de investigador:** se concede y se retira con un motivo. Puede concederse de nuevo.
 - **Delegaciones:** autoriza a otra persona y ponle fecha de fin cuando sea temporal.
 - **Recuperación de cuentas:** comprueba la identidad por otra vía antes de aprobar; entrega el acceso a la cuenta.

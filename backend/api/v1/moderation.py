@@ -1,4 +1,4 @@
-"""API076–087 y API098–099: reportes, medidas, revisión e historial autorizado."""
+"""API076–087 y API098–101: reportes, medidas, revisión e historial autorizado."""
 
 from rest_framework import serializers
 
@@ -82,6 +82,24 @@ class ReportDecisionView(CaseView):
 
     def post(self, request, report_id):
         return self.run(moderation.decide_report, report_id=report_id, **self.validated_input)
+
+
+class HiddenContentQuery(PageQuerySerializer):
+    kind = serializers.ChoiceField(choices=("opportunity", "publication"), required=False)
+
+
+class HiddenContentView(PageView):
+    query_serializer_class = HiddenContentQuery
+
+    def get(self, request):
+        return self.run(moderation.hidden_content, **self.validated_query)
+
+
+class HiddenContentRestoreView(CaseView):
+    input_serializer_class = ReportInput
+
+    def post(self, request):
+        return self.run(moderation.restore_content, **self.validated_input)
 
 
 class OwnMeasuresView(PageView):
