@@ -1,8 +1,9 @@
-"""Operaciones de identidad con permisos explícitos y límites compartidos."""
+"""Identidad con límites compartidos y rutas de negocio con permiso por caso."""
 
 from django.urls import path
 
 from api.v1.access_state import OwnAccessStateView
+from api.v1.business_urls import urlpatterns as business_urls
 from api.v1.identity_routes import (
     AuthorizedRecoveryDecision,
     AuthorizedRecoveryDetail,
@@ -55,4 +56,5 @@ urlpatterns = [
         AuthorizedRecoveryDecision.as_view(),
         name="recovery_decide",
     ),
+    *business_urls,
 ]
