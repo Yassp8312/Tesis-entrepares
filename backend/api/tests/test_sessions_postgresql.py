@@ -16,6 +16,7 @@ from django.contrib.sessions.models import Session
 from django.db import DatabaseError, connection, connections, transaction
 from django.test import Client
 from django.urls import include, path
+from django.utils import timezone
 from rest_framework.permissions import AllowAny
 
 from api.v1.sessions import LoginView
@@ -495,9 +496,10 @@ def test_email_confirmation_requires_valid_consumption_of_the_current_address(
         "late": {"consumed_at": NOW + timedelta(hours=2)},
         "before-creation": {"consumed_at": NOW - timedelta(hours=2)},
         "future": {
-            "created_at": NOW + timedelta(days=40),
-            "expires_at": NOW + timedelta(days=42),
-            "consumed_at": NOW + timedelta(days=41),
+            # Relativo al reloj real: una fecha fija deja de ser futura con el tiempo.
+            "created_at": timezone.now() + timedelta(days=40),
+            "expires_at": timezone.now() + timedelta(days=42),
+            "consumed_at": timezone.now() + timedelta(days=41),
         },
     }[case]
     consumed_challenge(account, **changes)

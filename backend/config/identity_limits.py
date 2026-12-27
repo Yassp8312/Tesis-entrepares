@@ -21,6 +21,9 @@ DEFAULT_RULES = MappingProxyType(
         "reset_consume": (120, 600, 5, 600, "token"),
         "recovery_request": (30, 3600, 3, 3600, "email"),
         "recovery_decision": (60, 600, 30, 600, "account"),
+        # Escrituras de negocio por cuenta y lectura de contactos de la bolsa.
+        "business_write": (600, 600, 60, 600, "account"),
+        "directory_detail": (600, 600, 120, 600, "account"),
     }
 )
 

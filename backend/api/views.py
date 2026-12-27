@@ -35,4 +35,4 @@ class JSONAPIView(APIView):
             body = self.input_serializer_class(data=request.data)
             body.is_valid(raise_exception=True)
             self.validated_input = body.validated_data
-            after_identity_input(self, request)
+        after_identity_input(self, request)

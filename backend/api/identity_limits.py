@@ -19,10 +19,23 @@ def _enforce(callback, **kwargs):
         raise Throttled(wait=decision.retry_after)
 
 
+BODY_LIMIT = 65536
+
+
+def limited_flow(view, request):
+    """Las lecturas solo se limitan si la vista lo declara de forma expresa."""
+    if request.method in {"GET", "HEAD"}:
+        return getattr(view, "read_rate_flow", None)
+    if request.method in {"POST", "PUT", "PATCH", "DELETE"}:
+        return getattr(view, "identity_rate_flow", None)
+    return None
+
+
 def before_identity_input(view, request):
-    flow = getattr(view, "identity_rate_flow", None)
-    if request.method != "POST" or flow is None:
+    flow = limited_flow(view, request)
+    if flow is None:
         return
+    limit = getattr(view, "body_limit", BODY_LIMIT)
     try:
         configuration = limit_configuration()
         network = client_network(
@@ -39,19 +52,19 @@ def before_identity_input(view, request):
     raw = request._request
     try:
         size = int(raw.META.get("CONTENT_LENGTH") or 0)
-        if not 0 <= size <= 65536:
+        if not 0 <= size <= limit:
             raise ValueError
     except (ValueError, TypeError):
         raise ApiProblem("VALIDATION_ERROR") from None
-    # Leer como máximo 64 KiB + 1 antes incluso del CSRF adicional que hace
+    # Leer como máximo el límite + 1 antes incluso del CSRF adicional que hace
     # SessionAuthentication: DRF puede analizar JSON al consultar request.POST.
     if hasattr(raw, "_body"):
         body = raw._body
     else:
         if raw._read_started:
             raise ApiProblem("VALIDATION_ERROR")
-        body = raw.read(65537)
-    if len(body) > 65536:
+        body = raw.read(limit + 1)
+    if len(body) > limit:
         raise ApiProblem("VALIDATION_ERROR")
     raw._body = body
     raw._stream = BytesIO(body)

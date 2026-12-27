@@ -22,7 +22,7 @@ def _grant(row):
     )
 
 
-def get_access_grants(*, account_id, lock=False):
+def get_access_grants(*, account_id, lock=False, catalog=False):
     if lock and not connection.in_atomic_block:
         raise RuntimeError("Los hechos de acceso requieren transacción explícita.")
     rows = {
@@ -49,4 +49,11 @@ def get_access_grants(*, account_id, lock=False):
         return tuple(CapabilityFacts(row.pk, row.is_delegable) for row in capabilities), tuple(
             _grant(row) for row in current
         )
-    return (), tuple(_grant(rows[key]) for key in sorted(rows))
+    capabilities = ()
+    if catalog:
+        codes = {row.capability_id for row in rows.values()}
+        capabilities = tuple(
+            CapabilityFacts(row.pk, row.is_delegable)
+            for row in Capability.objects.filter(pk__in=codes).order_by("pk")
+        )
+    return capabilities, tuple(_grant(rows[key]) for key in sorted(rows))
